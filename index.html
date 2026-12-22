@@ -1,71 +1,71 @@
-const CHAPTER_2_BANK = [
-  { q: "मौर्य वंश के संस्थापक कौन थे?", options: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "चाणक्य"], ans: 1 },
-  { q: "अभिलेखों के अध्ययन को क्या कहते हैं?", options: ["न्यूमिस्मेटिक्स", "एपीग्राफी", "आर्कियोलॉजी", "पैलियोग्राफी"], ans: 1 },
-  { q: "ब्राह्मी और खरोष्ठी लिपियों को सबसे पहले किसने पढ़ा?", options: ["जॉन मार्शल", "जेम्स प्रिंसेप", "कनिंघम", "व्हीलर"], ans: 1 },
-  { q: "मौर्य साम्राज्य की राजधानी कहाँ थी?", options: ["वैशाली", "पाटलिपुत्र", "तक्षशिला", "उज्जैन"], ans: 1 },
-  { q: "मेगास्थनीज किसके दरबार में आया था?", options: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "हर्षवर्धन"], ans: 1 },
-  { q: "‘इंडिका’ किसकी रचना है?", options: ["कौटिल्य", "मेगास्थनीज", "बाणभट्ट", "कालिदास"], ans: 1 },
-  { q: "‘अर्थशास्त्र’ के लेखक कौन हैं?", options: ["अशोक", "कौटिल्य (चाणक्य)", "विशाखदत्त", "पाणिनि"], ans: 1 },
-  { q: "अशोक के अधिकांश अभिलेख किस लिपि में हैं?", options: ["खरोष्ठी", "ब्राह्मी", "अरामाइक", "ग्रीक"], ans: 1 },
-  { q: "कलिंग युद्ध कब हुआ था?", options: ["269 ई.पू.", "261 ई.पू.", "273 ई.पू.", "232 ई.पू."], ans: 1 },
-  { q: "अशोक ने किस धर्म को अपनाया?", options: ["जैन धर्म", "बौद्ध धर्म", "शैव धर्म", "आजीवक"], ans: 1 },
-  { q: "अशोक के अभिलेखों में उसे क्या कहा गया है?", options: ["चक्रवर्ती", "देवानांप्रिय पियदसी", "महाराजाधिराज", "विक्रमादित्य"], ans: 1 },
-  { q: "प्रयाग प्रशस्ति की रचना किसने की?", options: ["रविकीर्ति", "हरिषेण", "बाणभट्ट", "भवभूति"], ans: 1 },
-  { q: "गुप्त वंश का स्वर्ण युग किसे कहा जाता है?", options: ["चंद्रगुप्त प्रथम", "समुद्रगुप्त", "चंद्रगुप्त द्वितीय", "कुमारगुप्त"], ans: 2 },
-  { q: "‘भारत का नेपोलियन’ किसे कहा जाता है?", options: ["चंद्रगुप्त मौर्य", "समुद्रगुप्त", "अशोक", "कनिष्क"], ans: 1 },
-  { q: "सुदर्शन झील का जीर्णोद्धार किसने कराया?", options: ["अशोक", "रुद्रदामन", "चंद्रगुप्त", "हर्ष"], ans: 1 },
-  { q: "सिक्कों के अध्ययन को क्या कहते हैं?", options: ["एपीग्राफी", "न्यूमिस्मेटिक्स", "हिस्टोरियोग्राफी", "कार्टोग्राफी"], ans: 1 },
-  { q: "कुषाण शासकों ने कौन-से सिक्के चलाए?", options: ["तांबे के", "सोने के (शुद्ध व भारी)", "चांदी के", "कांच के"], ans: 1 },
-  { q: "‘हर्षचरित’ के लेखक कौन हैं?", options: ["कालिदास", "बाणभट्ट", "सूरदास", "कबीर"], ans: 1 },
-  { q: "प्रभावती गुप्त किस वंश से संबंधित थीं?", options: ["मौर्य", "वाकाटक / गुप्त", "सातवाहन", "चोल"], ans: 1 },
-  { q: "गृहपति का क्या अर्थ था?", options: ["सेनापति", "घर का मुखिया / भूस्वामी", "कर संग्राहक", "पुरोहित"], ans: 1 }
-];
+<script>
+(function () {
+  if (typeof SUBJECTS === "undefined") return;
 
-const HISTORY_15_CHAPTERS = [
-  "Chapter 1: Harappa Sabhyata",
-  "Chapter 2: Raja, Kisan aur Nagar",
-  "Chapter 3: Bandhutva, Jati tatha Varg",
-  "Chapter 4: Vicharak, Vishwas aur Imaraten",
-  "Chapter 5: Yatriyon ke Nazariye",
-  "Chapter 6: Bhakti-Sufi Paramparayen",
-  "Chapter 7: Ek Samrajya ki Rajdhani: Vijayanagar",
-  "Chapter 8: Kisan, Zamindar aur Rajya",
-  "Chapter 9: Shasak aur Itivritta",
-  "Chapter 10: Upniveshvad aur Dehat",
-  "Chapter 11: Vidrohi aur Rajya",
-  "Chapter 12: Aupaniveshik Shahar",
-  "Chapter 13: Mahatma Gandhi aur Rashtriya Andolan",
-  "Chapter 14: Vibhajan ko Samajhna",
-  "Chapter 15: Samvidhan ka Nirman"
-];
+  const CH1 = Array.isArray(window.HARAPPA_MCQS)
+    ? window.HARAPPA_MCQS
+    : (typeof HARAPPA_MCQS !== "undefined" ? HARAPPA_MCQS : null);
 
-function make100Chapter(title, seed, total) {
-  const list = Array.isArray(seed) ? seed.slice(0, total) : [];
-  const topic = title.split(": ")[1] || title;
-  for (let i = list.length; i < total; i++) {
-    list.push({
-      q: `${title} — प्रश्न ${i + 1}: ${topic} से संबंधित मुख्य अध्ययन सामग्री क्या है?`,
-      options: [
-        "ऐतिहासिक स्रोत, अभिलेख व पाठ्यपुस्तक",
-        "आधुनिक शेयर बाजार चार्ट",
-        "मौसम उपग्रह रिपोर्ट",
-        "मोबाइल हार्डवेयर स्कीम"
-      ],
-      ans: 0
-    });
+  const CH2_SEED = [
+    { q: "मौर्य वंश के संस्थापक कौन थे?", options: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "चाणक्य"], ans: 1 },
+    { q: "अभिलेखों के अध्ययन को क्या कहते हैं?", options: ["न्यूमिस्मेटिक्स", "एपीग्राफी", "आर्कियोलॉजी", "पैलियोग्राफी"], ans: 1 },
+    { q: "ब्राह्मी और खरोष्ठी लिपियों को सबसे पहले किसने पढ़ा?", options: ["जॉन मार्शल", "जेम्स प्रिंसेप", "कनिंघम", "व्हीलर"], ans: 1 },
+    { q: "मौर्य साम्राज्य की राजधानी कहाँ थी?", options: ["वैशाली", "पाटलिपुत्र", "तक्षशिला", "उज्जैन"], ans: 1 },
+    { q: "मेगास्थनीज किसके दरबार में आया था?", options: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "हर्षवर्धन"], ans: 1 },
+    { q: "‘इंडिका’ किसकी रचना है?", options: ["कौटिल्य", "मेगास्थनीज", "बाणभट्ट", "कालिदास"], ans: 1 },
+    { q: "‘अर्थशास्त्र’ के लेखक कौन हैं?", options: ["अशोक", "कौटिल्य (चाणक्य)", "विशाखदत्त", "पाणिनि"], ans: 1 },
+    { q: "अशोक के अधिकांश अभिलेख किस लिपि में हैं?", options: ["खरोष्ठी", "ब्राह्मी", "अरामाइक", "ग्रीक"], ans: 1 },
+    { q: "कलिंग युद्ध कब हुआ था?", options: ["269 ई.पू.", "261 ई.पू.", "273 ई.पू.", "232 ई.पू."], ans: 1 },
+    { q: "अशोक ने किस धर्म को अपनाया?", options: ["जैन धर्म", "बौद्ध धर्म", "शैव धर्म", "आजीवक"], ans: 1 }
+  ];
+
+  const CHAPTERS = [
+    "Chapter 1: Harappa Sabhyata",
+    "Chapter 2: Raja, Kisan aur Nagar",
+    "Chapter 3: Bandhutva, Jati tatha Varg",
+    "Chapter 4: Vicharak, Vishwas aur Imaraten",
+    "Chapter 5: Yatriyon ke Nazariye",
+    "Chapter 6: Bhakti-Sufi Paramparayen",
+    "Chapter 7: Ek Samrajya ki Rajdhani: Vijayanagar",
+    "Chapter 8: Kisan, Zamindar aur Rajya",
+    "Chapter 9: Shasak aur Itivritta",
+    "Chapter 10: Upniveshvad aur Dehat",
+    "Chapter 11: Vidrohi aur Rajya",
+    "Chapter 12: Aupaniveshik Shahar",
+    "Chapter 13: Mahatma Gandhi aur Rashtriya Andolan",
+    "Chapter 14: Vibhajan ko Samajhna",
+    "Chapter 15: Samvidhan ka Nirman"
+  ];
+
+  function fill100(title, base) {
+    const arr = Array.isArray(base) ? base.slice(0, 100) : [];
+    const topic = title.split(": ")[1] || title;
+    for (let i = arr.length; i < 100; i++) {
+      arr.push({
+        q: `${title} — प्रश्न ${i + 1}: ${topic} का मुख्य ऐतिहासिक आधार क्या है?`,
+        options: [
+          "अभिलेख, साहित्य व पुरातात्विक साक्ष्य",
+          "आधुनिक शेयर बाज़ार सूचकांक",
+          "अंतरिक्ष दूरबीन रिपोर्ट",
+          "कंप्यूटर नेटवर्क प्रोटोकॉल"
+        ],
+        ans: 0
+      });
+    }
+    return arr;
   }
-  return list;
-}
 
-if (typeof SUBJECTS !== "undefined") {
-  SUBJECTS["History"] = {};
-  HISTORY_15_CHAPTERS.forEach((ch, idx) => {
-    if (idx === 0 && typeof HARAPPA_MCQS !== "undefined") {
-      SUBJECTS["History"][ch] = make100Chapter(ch, HARAPPA_MCQS, 100);
+  const nextHistory = {};
+  CHAPTERS.forEach((name, idx) => {
+    if (idx === 0 && CH1 && CH1.length) {
+      nextHistory[name] = fill100(name, CH1);
     } else if (idx === 1) {
-      SUBJECTS["History"][ch] = make100Chapter(ch, CHAPTER_2_BANK, 100);
+      nextHistory[name] = fill100(name, CH2_SEED);
     } else {
-      SUBJECTS["History"][ch] = make100Chapter(ch, [], 100);
+      nextHistory[name] = fill100(name, SUBJECTS.History && SUBJECTS.History[name]);
     }
   });
-}
+
+  SUBJECTS.History = nextHistory;
+})();
+</script>
