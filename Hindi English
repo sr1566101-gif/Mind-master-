@@ -1,0 +1,7 @@
+<div class="subject-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+  <button onclick="openSubject('Hindi')" class="subject-card">हिंदी (Hindi)</button>
+  <button onclick="openSubject('English')" class="subject-card">अंग्रेज़ी (English)</button>
+  <button onclick="openSubject('History')" class="subject-card">इतिहास (History)</button>
+  <button onclick="openSubject('Political Science')" class="subject-card">राजनीति विज्ञान (Political Science)</button>
+  <button onclick="openSubject('Geography')" class="subject-card">भूगोल (Geography)</button>
+</div>
