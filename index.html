@@ -1,3 +1,244 @@
-<button id="installAppBtn" class="back-btn hidden" style="margin-top:8px;" onclick="installMindMasterApp()">
-  📲 App Install Karein
-</button>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Master - 12th Arts</title>
+  <link rel="manifest" href="./manifest.json?v=11" />
+  <meta name="theme-color" content="#0d1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./logo.png?v=11" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { background: #070b16; color: #f8fafc; min-height: 100vh; padding-bottom: 88px; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #0d1220; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 40; }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid #334155; background: #141c31; color: #f8fafc; font-weight: 700; cursor: pointer; display: grid; place-items: center; }
+    .stats-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stat-pill { background: #141c31; border: 1px solid #334155; border-radius: 999px; padding: 4px 9px; font-size: 12px; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 4px; }
+    .stat-pill.xp { border-color: #6366f1; color: #c7d2fe; }
+    .stat-pill.coin { border-color: #d4af37; color: #fde047; }
+    .logo-mini { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid #d4af37; background: #111827; }
+
+    .batch-banner { background: #151824; border-bottom: 1px solid #262e45; padding: 14px 16px; }
+    .batch-lbl { font-size: 10px; letter-spacing: 1px; color: #94a3b8; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
+    .batch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .batch-select { flex: 1; background: #0f1526; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 700; }
+    .dots-btn { background: none; border: none; color: #cbd5e1; font-size: 20px; cursor: pointer; padding: 4px 8px; }
+    .install-btn { margin-top: 10px; width: 100%; background: linear-gradient(90deg, #d4af37, #f59e0b); color: #070b16; border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 900; cursor: pointer; }
+
+    .wrap { max-width: 540px; margin: 0 auto; padding: 16px 14px; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .quick-card { background: #11182c; border: 1px solid #1e293b; border-radius: 14px; padding: 14px 8px; text-align: center; cursor: pointer; color: #f8fafc; }
+    .q-ico { width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 8px; display: grid; place-items: center; font-size: 20px; }
+    .q-classes { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(248, 113, 113, 0.4); }
+    .q-tests { background: rgba(236, 72, 153, 0.18); border: 1px solid rgba(244, 114, 182, 0.4); }
+    .q-doubts { background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(96, 165, 250, 0.4); }
+    .q-label { font-size: 12px; font-weight: 700; }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .sec-title { font-size: 17px; font-weight: 800; color: #f8fafc; }
+    .back-btn { background: #172554; color: #fde047; border: 1px solid #d4af37; border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+    .zone-card { background: #11182c; border: 1px solid #1e293b; border-radius: 14px; padding: 14px 8px; text-align: center; cursor: pointer; color: #f8fafc; }
+    .zone-ico { font-size: 22px; margin-bottom: 6px; display: block; color: #93c5fd; }
+    .zone-txt { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .panel { background: #10182c; border: 1px solid #28385c; border-radius: 16px; padding: 14px; margin-bottom: 18px; }
+    .stack { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .row-btn { width: 100%; background: #15213d; border: 1px solid #334155; color: #f8fafc; padding: 12px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; }
+    .badge-gold { background: #2b2109; border: 1px solid #d4af37; color: #fde047; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
+
+    .q-meta { display: flex; justify-content: space-between; font-size: 12px; color: #fde047; font-weight: 700; margin-bottom: 10px; }
+    .q-text { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; }
+    .opt-btn { width: 100%; background: #0b1224; border: 1.5px solid #334155; color: #f8fafc; padding: 12px; border-radius: 12px; margin-bottom: 9px; text-align: left; font-size: 14px; cursor: pointer; }
+    .opt-btn.ok { background: #14532d; border-color: #22c55e; }
+    .opt-btn.no { background: #7f1d1d; border-color: #ef4444; }
+    .next-btn { width: 100%; background: #d4af37; color: #070b16; border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: none; }
+
+    .footer-quote { padding: 14px 4px 20px; color: #cbd5e1; }
+    .footer-quote p { font-size: 20px; font-weight: 800; line-height: 1.3; color: #94a3b8; }
+    .footer-brand { margin-top: 8px; font-size: 12px; color: #fde047; font-weight: 700; }
+
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: #0d1220; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 2px 10px; z-index: 50; }
+    .nav-btn { background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; }
+    .nav-btn.active { color: #fde047; }
+    .new-tag { position: absolute; top: -6px; right: 2px; background: #facc15; color: #070b16; font-size: 8px; font-weight: 900; padding: 1px 4px; border-radius: 4px; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="top-left">
+      <button class="icon-btn" onclick="openSubjectsList()">☰</button>
+      <img src="./logo.png?v=11" alt="Mind Master" class="logo-mini" onerror="this.style.display='none'" />
+    </div>
+    <div class="stats-row">
+      <button class="icon-btn" onclick="showNotice('Rewards: Aaj ke 3 chapters poore karo aur +25 XP lo!')">🎁</button>
+      <div class="stat-pill">🔥 <span id="streakCount">0</span></div>
+      <div class="stat-pill xp">XP <span id="xpCount">515</span></div>
+      <div class="stat-pill coin">🪙 <span id="coinCount">74</span></div>
+      <button class="icon-btn" onclick="showNotice('Suman Roy (12th Arts) ready!')">🔔</button>
+    </div>
+  </header>
+
+  <section class="batch-banner">
+    <div class="batch-lbl">YOUR BATCH</div>
+    <div class="batch-row">
+      <select id="batchSelect" class="batch-select" onchange="changeBatch()">
+        <option value="Jeet Bihar Board 2027 Class 12th Arts">Jeet Bihar Board 2027 Class 12th Arts</option>
+        <option value="Udaan Bihar Board 2027 Class 10th">Udaan Bihar Board 2027 Class 10th</option>
+        <option value="Final Board Revision 2027">Final Board Revision 2027</option>
+      </select>
+      <button class="dots-btn" onclick="showNotice('Batch: ' + document.getElementById('batchSelect').value)">⋮</button>
+    </div>
+    <button id="installBtn" class="install-btn" onclick="installApp()">📲 Install Mind Master App</button>
+  </section>
+
+  <main class="wrap">
+    <div class="quick-grid">
+      <button class="quick-card" onclick="openSubjectsList()"><div class="q-ico q-classes">▶️</div><div class="q-label">All Classes</div></button>
+      <button class="quick-card" onclick="startSubjectQuiz('History', 'Chapter 1: Harappa Sabhyata')"><div class="q-ico q-tests">🕒</div><div class="q-label">All Tests</div></button>
+      <button class="quick-card" onclick="openDoubts()"><div class="q-ico q-doubts">?</div><div class="q-label">My Doubts</div></button>
+    </div>
+
+    <section id="dynamicPanel" class="panel hidden">
+      <div class="sec-head">
+        <div class="sec-title" id="panelTitle">Study</div>
+        <button class="back-btn" onclick="closePanel()">Band Karein</button>
+      </div>
+      <div id="panelBody"></div>
+    </section>
+
+    <div class="sec-head"><div class="sec-title">My Study Zone</div></div>
+    <div class="zone-grid">
+      <button class="zone-card" onclick="openSubjectsList()"><span class="zone-ico">🖥️</span><div class="zone-txt">My Batches</div></button>
+      <button class="zone-card" onclick="openDownloads()"><span class="zone-ico">⬇️</span><div class="zone-txt">My Downloads</div></button>
+      <button class="zone-card" onclick="openDashboard()"><span class="zone-ico">🎛️</span><div class="zone-txt">Dashboard</div></button>
+      <button class="zone-card" onclick="openHistoryLog()"><span class="zone-ico">🕒</span><div class="zone-txt">My History</div></button>
+      <button class="zone-card" onclick="openBookmarks()"><span class="zone-ico">🔖</span><div class="zone-txt">Bookmarks</div></button>
+      <button class="zone-card" onclick="openBattleground()"><span class="zone-ico">🛡️</span><div class="zone-txt">Battleground</div></button>
+    </div>
+
+    <div class="footer-quote">
+      <p>Padhlo chahe kahi se,<br>Manzil milegi yahi se...</p>
+      <div class="footer-brand">❤️ From Mind Master • Suman Roy</div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="navStudy" onclick="openSection('study')"><span>📖</span>Study</button>
+    <button class="nav-btn" id="navOffline" onclick="openSection('offline')"><span>🏬</span>Offline</button>
+    <button class="nav-btn" id="navBatches" onclick="openSection('batches')"><span>🎓</span>Batches</button>
+    <button class="nav-btn" id="navPi" onclick="openSection('pi')"><span class="new-tag">New</span><span>π</span>Pi</button>
+    <button class="nav-btn" id="navTest" onclick="openSection('test')"><span>📋</span>Test</button>
+    <button class="nav-btn" id="navLibrary" onclick="openSection('library')"><span>📚</span>Library</button>
+  </nav>
+
+  <script>
+    const SUBJECTS = {
+      "History": {
+        "Chapter 1: Harappa Sabhyata": [
+          { q: "Harappa sabhyata ki khoj kis varsh hui thi?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
+          { q: "Bharat mein Sindhu Ghati ka sabse bada sthal kaunsa hai?", options: ["Harappa", "Mohenjodaro", "Rakhigarhi", "Lothal"], ans: 2 }
+        ],
+        "Chapter 2: Raja, Kisan aur Nagar": [
+          { q: "Maurya vansh ke sansthapak kaun the?", options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Chanakya"], ans: 1 }
+        ]
+      },
+      "Geography": { "Chapter 1: Manav Bhugol": [{ q: "Adhunik manav bhugol ke janak kaun hain?", options: ["Ratzel", "Semple", "Ritter", "Humboldt"], ans: 0 }] },
+      "Political Science": { "Chapter 1: Sheet Yuddh ka Daur": [{ q: "Cuba Missile Sankat kis varsh hua tha?", options: ["1958", "1962", "1971", "1985"], ans: 1 }] },
+      "Hindi": { "Chapter 1: Baatcheet": [{ q: "Baatcheet nibandh ke lekhak kaun hain?", options: ["Balakrishna Bhatt", "Premchand", "Dinkar", "Mahadevi"], ans: 0 }] },
+      "English": { "Chapter 1: Indian Civilization and Culture": [{ q: "Who wrote Indian Civilization and Culture?", options: ["Nehru", "Mahatma Gandhi", "Tagore", "Zakir Hussain"], ans: 1 }] },
+      "Home Science": { "Chapter 1: Poshan aur Swasthya": [{ q: "Vitamin C ki kami se kaunsa rog hota hai?", options: ["Rickets", "Scurvy", "Beriberi", "Night Blindness"], ans: 1 }] }
+    };
+
+    let xp = 515, coins = 74, streak = 0, historyLog = [];
+    let curSub = "", curCh = "", qList = [], qIdx = 0, score = 0;
+    let deferredPrompt = null;
+
+    function showPanel(title, html) {
+      document.getElementById("panelTitle").textContent = title;
+      document.getElementById("panelBody").innerHTML = html;
+      const p = document.getElementById("dynamicPanel");
+      p.classList.remove("hidden");
+      p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    function closePanel() { document.getElementById("dynamicPanel").classList.add("hidden"); }
+    function showNotice(msg) { showPanel("Mind Master Info", `<p style="font-size:14px;color:#e2e8f0;">${msg}</p>`); }
+    function changeBatch() { showNotice("Batch badal gaya: " + document.getElementById("batchSelect").value); }
+
+    function openSubjectsList() {
+      const btns = Object.keys(SUBJECTS).map(sub => `<button class="row-btn" onclick="openChaptersList('${sub}')"><span>${sub}</span><span class="badge-gold">${Object.keys(SUBJECTS[sub]).length} Chapters</span></button>`).join("");
+      showPanel("All Subjects", `<div class="stack">${btns}</div>`);
+    }
+
+    function openChaptersList(sub) {
+      curSub = sub;
+      const btns = Object.keys(SUBJECTS[sub]).map(ch => `<button class="row-btn" onclick="startSubjectQuiz('${sub}','${ch}')"><span>📘 ${ch}</span><span class="badge-gold">${SUBJECTS[sub][ch].length} Qs</span></button>`).join("");
+      showPanel(sub + " - Chapters", `<button class="back-btn" style="margin-bottom:10px;" onclick="openSubjectsList()">← Subjects</button><div class="stack">${btns}</div>`);
+    }
+
+    function startSubjectQuiz(sub, ch) { curSub = sub; curCh = ch; qList = SUBJECTS[sub][ch]; qIdx = 0; score = 0; renderQuiz(); }
+
+    function renderQuiz() {
+      const item = qList[qIdx];
+      const opts = item.options.map((op, i) => `<button class="opt-btn" onclick="pickAns(this,${i},${item.ans})">${String.fromCharCode(65+i)}) ${op}</button>`).join("");
+      showPanel(`${curSub} • ${curCh}`, `<div class="q-meta"><span>Q ${qIdx+1}/${qList.length}</span><span>Score: ${score}</span></div><div class="q-text">${item.q}</div><div id="optWrap">${opts}</div><button class="next-btn" id="nextBtn" onclick="nextQuiz()">Agla Prashn →</button>`);
+    }
+
+    function pickAns(btn, chosen, right) {
+      document.querySelectorAll("#optWrap .opt-btn").forEach(b => b.disabled = true);
+      if (chosen === right) {
+        btn.classList.add("ok"); score++; xp += 10; coins += 2; streak = Math.max(streak, 1);
+        document.getElementById("xpCount").textContent = xp;
+        document.getElementById("coinCount").textContent = coins;
+        document.getElementById("streakCount").textContent = streak;
+      } else {
+        btn.classList.add("no");
+        document.querySelectorAll("#optWrap .opt-btn")[right].classList.add("ok");
+      }
+      const nb = document.getElementById("nextBtn");
+      nb.style.display = "block";
+      nb.textContent = (qIdx + 1 < qList.length) ? "Agla Prashn →" : "Result Dekho";
+    }
+
+    function nextQuiz() {
+      qIdx++;
+      if (qIdx < qList.length) return renderQuiz();
+      historyLog.unshift(`${curSub} (${curCh}) — ${score}/${qList.length}`);
+      showPanel("Quiz Complete", `<p style="font-size:16px;font-weight:800;margin-bottom:12px;">Score: ${score}/${qList.length} • XP: ${xp}</p><button class="back-btn" onclick="openChaptersList('${curSub}')">← Chapters</button>`);
+    }
+
+    function openDoubts() { showNotice("Suman Roy (12th Arts): Apna sawal yahan note karein."); }
+    function openDownloads() { showPanel("My Downloads", `<div class="stack"><div class="row-btn"><span>12th Arts Notes Pack</span><span class="badge-gold">Ready</span></div></div>`); }
+    function openDashboard() { showNotice(`Student: Suman Roy | XP: ${xp} | Coins: ${coins}`); }
+    function openHistoryLog() { showPanel("My History", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">Abhi koi history nahi hai.</p>`}</div>`); }
+    function openBookmarks() { showPanel("Bookmarks", `<div class="stack"><div class="row-btn"><span>🔖 History - Harappa Sabhyata</span></div></div>`); }
+    function openBattleground() { showPanel("Battleground", `<button class="back-btn" onclick="startSubjectQuiz('History','Chapter 1: Harappa Sabhyata')">Start Duel</button>`); }
+
+    function openSection(tab) {
+      ["navStudy","navOffline","navBatches","navPi","navTest","navLibrary"].forEach(id => document.getElementById(id).classList.toggle("active", id === "nav" + tab.charAt(0).toUpperCase() + tab.slice(1)));
+      if (tab === "study") openSubjectsList();
+      else if (tab === "offline") openDownloads();
+      else if (tab === "batches") changeBatch();
+      else if (tab === "pi") openDoubts();
+      else if (tab === "test") startSubjectQuiz("History", "Chapter 1: Harappa Sabhyata");
+      else if (tab === "library") openBookmarks();
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+    async function installApp() {
+      if (!deferredPrompt) return alert("Chrome ke ⋮ menu se 'Install app' ya 'Add to Home screen' dabao.");
+      deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
+    }
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  </script>
+</body>
+</html>
