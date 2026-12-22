@@ -1,0 +1,37 @@
+<div id="subjectPanel" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:#0d1b3e; border:1px solid #2b4c8c;">
+  <h3 id="selectedClassTitle" style="margin:0 0 10px; color:#fff;">Subjects</h3>
+  <div id="subjectList" style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px;"></div>
+</div>
+
+<script>
+  const subjectsByClass = {
+    "Class 10": ["Hindi", "English", "History", "Political Science", "Geography"],
+    "Class 12": ["Hindi", "English", "History", "Political Science", "Geography"]
+  };
+
+  function showSubjects(className) {
+    const panel = document.getElementById("subjectPanel");
+    const title = document.getElementById("selectedClassTitle");
+    const list = document.getElementById("subjectList");
+
+    title.textContent = className + " - Subjects";
+    list.innerHTML = "";
+
+    subjectsByClass[className].forEach((sub) => {
+      const btn = document.createElement("button");
+      btn.textContent = sub;
+      btn.style.cssText = "padding:10px; border-radius:8px; border:none; background:#1d4ed8; color:#fff; font-weight:600; cursor:pointer;";
+      btn.onclick = () => {
+        if (typeof openSubject === "function") {
+          openSubject(className, sub);
+        } else {
+          alert(className + " -> " + sub + " quiz open hoga");
+        }
+      };
+      list.appendChild(btn);
+    });
+
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth" });
+  }
+</script>
