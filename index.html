@@ -1,28 +1,3 @@
-<script>
-  let deferredInstallPrompt = null;
-
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    const btn = document.getElementById("installAppBtn");
-    if (btn) btn.classList.remove("hidden");
-  });
-
-  async function installMindMasterApp() {
-    if (!deferredInstallPrompt) {
-      alert("Browser menu (⋮) se 'Install app' ya 'Add to Home screen' dabao.");
-      return;
-    }
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    const btn = document.getElementById("installAppBtn");
-    if (btn) btn.classList.add("hidden");
-  }
-
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
-  }
-</script>
+<button id="installAppBtn" class="back-btn hidden" style="margin-top:8px;" onclick="installMindMasterApp()">
+  📲 App Install Karein
+</button>
