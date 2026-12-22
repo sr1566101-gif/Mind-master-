@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mind Master - Quiz App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #02081c;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #001f6b 0%, #020d36 60%, #01061a 100%);
+      min-height: 100vh;
+      padding-bottom: 80px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 123, 255, 0.3);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: radial-gradient(circle, #ffe066, #ff9900);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 2px solid #ffd700;
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      color: #ffd700;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: #d6e4ff;
+      letter-spacing: 0.5px;
+    }
+
+    .coins {
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid #ffd700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    /* Hero Banner */
+    .hero {
+      margin: 18px;
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #003cb3, #001a66);
+      border: 2px solid #ffd700;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #e60000;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero h2 {
+      font-size: 24px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: #cce0ff;
+      margin-bottom: 16px;
+    }
+
+    .play-btn {
+      background: linear-gradient(90deg, #ff3333, #cc0000);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .play-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Section Title */
+    .section-title {
+      padding: 0 20px;
+      margin: 20px 0 12px;
+      font-size: 16px;
+      color: #ffd700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Category Cards */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 18px;
+    }
+
+    .cat-card {
+      padding: 16px 8px;
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .cat-10 { background: linear-gradient(160deg, #0066ff, #003399); }
+    .cat-12 { background: linear-gradient(160deg, #e62e2e, #990000); }
+    .cat-board { background: linear-gradient(160deg, #19a34a, #0b5e28); }
+
+    .cat-card .icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .cat-card h3 {
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .cat-card p {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    /* Quick Quiz Box */
+    .quiz-box {
+      margin: 18px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 14px;
+    }
+
+    .quiz-q {
+      font-size: 14px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      background: rgba(0, 40, 120, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .option.correct {
+      background: #16a34a;
+      border-color: #86efac;
+    }
+
+    .option.wrong {
+      background: #dc2626;
+      border-color: #fca5a5;
+    }
+
+    #feedback {
+      font-size: 12px;
+      margin-top: 6px;
+      color: #ffd700;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      background: #020b2d;
+      border-top: 1px solid rgba(255, 215, 0, 0.3);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+
+    .nav-item {
+      text-align: center;
+      font-size: 11px;
+      color: #99b3e6;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .nav-item span {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">💡</div>
+        <div class="brand-text">
+          <h1>Mind Master</h1>
+          <span>Learn • Play • Win</span>
+        </div>
+      </div>
+      <div class="coins">🪙 250</div>
+    </div>
+
+    <!-- Main Banner -->
+    <div class="hero">
+      <div class="hero-badge">★ Quiz App ★</div>
+      <h2>Challenge Your Brain!</h2>
+      <p>Class 10, Class 12 aur Board Exam ke daily quizzes khelo aur jeeto.</p>
+      <button class="play-btn" onclick="alert('Quiz start ho raha hai!')">▶ Start Quiz</button>
+    </div>
+
+    <!-- Classes / Books Section -->
+    <div class="section-title">
+      <span>Select Category</span>
+    </div>
+    <div class="categories">
+      <div class="cat-card cat-10" onclick="alert('Class 10 Quiz open hua')">
+        <div class="icon">📘</div>
+        <h3>Class 10</h3>
+        <p>500+ MCQs</p>
+      </div>
+      <div class="cat-card cat-12" onclick="alert('Class 12 Quiz open hua')">
+        <div class="icon">📕</div>
+        <h3>Class 12</h3>
+        <p>600+ MCQs</p>
+      </div>
+      <div class="cat-card cat-board" onclick="alert('Board Exam Quiz open hua')">
+        <div class="icon">📗</div>
+        <h3>Board Exam</h3>
+        <p>Mock Tests</p>
+      </div>
+    </div>
+
+    <!-- Sample Interactive Quiz -->
+    <div class="section-title">
+      <span>Daily Quick Question</span>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-q">Q: Bharat ke pehle President kaun the?</div>
+      <button class="option" onclick="checkAnswer(this, false)">A) Jawaharlal Nehru</button>
+      <button class="option" onclick="checkAnswer(this, true)">B) Dr. Rajendra Prasad</button>
+      <button class="option" onclick="checkAnswer(this, false)">C) Dr. B. R. Ambedkar</button>
+      <button class="option" onclick="checkAnswer(this, false)">D) Sardar Vallabhbhai Patel</button>
+      <div id="feedback"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="nav-item active"><span>🏠</span>Home</div>
+      <div class="nav-item"><span>📚</span>Courses</div>
+      <div class="nav-item"><span>🏆</span>Rank</div>
+      <div class="nav-item"><span>👤</span>Profile</div>
+    </div>
+  </div>
+
+  <script>
+    function checkAnswer(btn, isCorrect) {
+      const options = document.querySelectorAll('.option');
+      options.forEach(o => o.classList.remove('correct', 'wrong'));
+      const feedback = document.getElementById('feedback');
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        feedback.textContent = "Sahi jawab! +10 Coins mil gaye.";
+      } else {
+        btn.classList.add('wrong');
+        feedback.textContent = "Galat jawab, dobara try karein!";
+      }
+    }
+  </script>
+
+</body>
+</html>
