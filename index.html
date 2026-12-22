@@ -1,423 +1,395 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mind Master - Quiz App</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Master - 12th Arts</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
-    body { background: #021242; color: #ffffff; min-height: 100vh; padding-bottom: 80px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { background: #070b16; color: #f8fafc; min-height: 100vh; padding-bottom: 92px; }
 
-    /* Header */
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #041854; border-bottom: 1px solid #16327a; position: sticky; top: 0; z-index: 100; }
+    /* Top Bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #0b1224; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 40; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #facc15; background: #facc15; }
-    .brand-text h1 { font-size: 18px; color: #facc15; line-height: 1.1; }
-    .brand-text p { font-size: 11px; color: #cbd5e1; }
-    .coins { background: #0c2461; border: 1.5px solid #facc15; padding: 6px 12px; border-radius: 20px; font-weight: bold; color: #facc15; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b; background: #111827; }
+    .brand-title { font-size: 17px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #334155; background: #111b33; color: #f8fafc; font-weight: 700; cursor: pointer; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #ec4899); display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 2px solid #818cf8; }
 
-    /* Container */
-    .container { padding: 16px; max-width: 520px; margin: 0 auto; }
+    /* Sub Toolbar */
+    .toolbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; gap: 8px; }
+    .pill-row { display: flex; align-items: center; gap: 8px; }
+    .pill { background: #141c31; border: 1px solid #334155; color: #f8fafc; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill.gold { border-color: #f59e0b; color: #fbbf24; }
 
-    /* Hero Banner */
-    .hero { background: linear-gradient(135deg, #0038a8, #001f66); border: 2px solid #facc15; border-radius: 16px; padding: 20px 16px; text-align: center; margin-bottom: 20px; }
-    .badge { display: inline-block; background: #e11d48; color: #fff; font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
-    .hero h2 { font-size: 22px; margin-bottom: 8px; }
-    .hero p { font-size: 13px; color: #dbeafe; margin-bottom: 16px; }
-    .btn-start { background: linear-gradient(90deg, #ff1e1e, #d90429); color: #fff; border: 2px solid #facc15; padding: 10px 28px; border-radius: 30px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 0 14px; }
 
-    /* Section Title */
-    .section-title { color: #facc15; font-size: 16px; font-weight: bold; margin: 16px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    /* Student Strip */
+    .student-bar { display: flex; align-items: center; justify-content: space-between; background: #11182c; border: 1px solid #1e293b; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; }
+    .xp-badge { background: #261f10; border: 1px solid #f59e0b; color: #fbbf24; padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 12px; }
 
-    /* Category Cards */
-    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-    .cat-card { border-radius: 14px; padding: 16px 8px; text-align: center; cursor: pointer; border: none; color: #fff; transition: transform 0.15s; }
-    .cat-card:active { transform: scale(0.95); }
-    .cat-10 { background: linear-gradient(180deg, #0ea5e9, #0369a1); }
-    .cat-12 { background: linear-gradient(180deg, #ef4444, #b91c1c); }
-    .cat-board { background: linear-gradient(180deg, #22c55e, #15803d); }
-    .cat-icon { font-size: 24px; margin-bottom: 6px; display: block; }
-    .cat-card h3 { font-size: 14px; margin-bottom: 2px; }
-    .cat-card span { font-size: 11px; opacity: 0.9; }
+    /* Pass Card */
+    .pass-card { background: linear-gradient(145deg, #171b2b, #0e1320); border: 1.5px solid #d4af37; border-radius: 18px; padding: 16px; margin-bottom: 12px; position: relative; }
+    .pass-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .pass-medal { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fde047, #ca8a04); display: grid; place-items: center; color: #111827; font-weight: 900; flex-shrink: 0; }
+    .verified { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .tag-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .lbl { font-size: 10px; letter-spacing: 0.8px; color: #fbbf24; font-weight: 800; }
+    .topper-pill { background: #2b2109; border: 1px solid #eab308; color: #fde047; font-size: 10px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+    .student-name { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .pass-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .chip { width: 34px; height: 24px; border-radius: 6px; background: linear-gradient(135deg, #facc15, #a16207); }
+    .id-text { font-size: 12px; color: #e2e8f0; font-weight: 700; }
+    .flip-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #eab308; background: #1e1b10; color: #fde047; cursor: pointer; font-weight: 800; }
 
-    /* Dynamic Panels */
-    .panel { background: #071e5c; border: 1.5px solid #2b4c8c; border-radius: 14px; padding: 14px; margin-bottom: 18px; }
-    .back-btn { background: #1e3a8a; color: #facc15; border: 1px solid #facc15; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .grid-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .chapter-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-    .item-btn { background: #0f2c75; border: 1.5px solid #3b82f6; color: #fff; padding: 14px 10px; border-radius: 10px; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
-    .item-btn:active { background: #1d4ed8; }
-    .sub-btn { text-align: center; }
+    /* Goal & Countdown */
+    .goal-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .goal-pill { background: #121a2f; border: 1px solid #334155; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700; color: #fda4af; }
+    .timer-pill { background: #0f1d38; border: 1px solid #3b82f6; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700; color: #93c5fd; }
 
-    /* Quiz Box */
-    .q-box { background: #0a2057; border: 1px solid #3b82f6; border-radius: 12px; padding: 14px; margin-top: 10px; }
-    .q-meta { font-size: 12px; color: #facc15; margin-bottom: 8px; display: flex; justify-content: space-between; }
-    .q-text { font-size: 16px; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
-    .opt-btn { width: 100%; background: #071640; border: 1.5px solid #2b4c8c; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 10px; text-align: left; font-size: 14px; cursor: pointer; }
-    .opt-btn.correct { background: #15803d !important; border-color: #4ade80 !important; }
-    .opt-btn.wrong { background: #b91c1c !important; border-color: #f87171 !important; }
-    .next-btn { width: 100%; background: #facc15; color: #021242; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 6px; display: none; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sec-title { font-size: 12px; letter-spacing: 1px; color: #94a3b8; font-weight: 800; text-transform: uppercase; }
+    .back-btn { background: #172554; color: #fde047; border: 1px solid #eab308; padding: 5px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* Bottom Nav */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #041854; border-top: 1px solid #16327a; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
-    .nav-item { text-align: center; color: #94a3b8; font-size: 11px; cursor: pointer; }
-    .nav-item.active { color: #facc15; font-weight: bold; }
-    .nav-item span { display: block; font-size: 18px; margin-bottom: 2px; }
+    /* Subject Grid */
+    .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .sub-card { border: none; border-radius: 14px; padding: 14px 12px; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; }
+    .sub-card:active { transform: scale(0.98); }
+    .sub-ico { width: 32px; height: 32px; border-radius: 9px; background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 16px; flex-shrink: 0; }
+    .c-hist { background: linear-gradient(135deg, #4f46e5, #6d28d9); }
+    .c-geo  { background: linear-gradient(135deg, #059669, #10b981); }
+    .c-pol  { background: linear-gradient(135deg, #d97706, #ea580c); }
+    .c-hin  { background: linear-gradient(135deg, #db2777, #e11d48); }
+    .c-eng  { background: linear-gradient(135deg, #0284c7, #2563eb); }
+    .c-home { background: linear-gradient(135deg, #7c3aed, #9333ea); }
+
+    /* Model Paper Banner */
+    .model-card { width: 100%; border: 1px solid #60a5fa; border-radius: 16px; padding: 14px; background: linear-gradient(135deg, #1d4ed8, #4f46e5); color: #fff; display: flex; align-items: center; justify-content: space-between; cursor: pointer; margin-bottom: 14px; text-align: left; }
+    .pdf-pill { background: rgba(15,23,42,0.45); border: 1px solid rgba(255,255,255,0.35); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+
+    /* Panels */
+    .panel { background: #10182c; border: 1px solid #2b3c63; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .list-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .row-btn { width: 100%; background: #16223d; border: 1px solid #334155; color: #f8fafc; padding: 12px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; }
+    .row-btn:active { background: #1e3a8a; }
+    .chip-tag { font-size: 11px; color: #fde047; background: #2b2109; padding: 3px 8px; border-radius: 999px; }
+
+    /* Quiz */
+    .q-meta { display: flex; justify-content: space-between; font-size: 12px; color: #fbbf24; font-weight: 700; margin-bottom: 10px; }
+    .q-text { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; }
+    .opt-btn { width: 100%; background: #0b1224; border: 1.5px solid #334155; color: #f8fafc; padding: 12px; border-radius: 12px; margin-bottom: 9px; text-align: left; font-size: 14px; cursor: pointer; }
+    .opt-btn.ok { background: #14532d; border-color: #22c55e; }
+    .opt-btn.no { background: #7f1d1d; border-color: #ef4444; }
+    .next-btn { width: 100%; background: #f59e0b; color: #0b1224; border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: none; }
+
+    /* Bottom Nav + Center Power */
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: #0b1224; border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 8px 4px 10px; z-index: 50; }
+    .nav-btn { background: none; border: none; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-btn.active { color: #fbbf24; }
+    .power-wrap { display: flex; justify-content: center; margin-top: -30px; }
+    .power-btn { width: 60px; height: 60px; border-radius: 50%; border: 3px solid #fde047; background: linear-gradient(180deg, #facc15, #ea580c); color: #111827; font-weight: 900; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(245,158,11,0.45); }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <div class="header">
+  <header class="topbar">
     <div class="brand">
-      <img src="./logo.png?v=5" alt="Logo" class="logo-img" onerror="this.style.display='none'">
-      <div class="brand-text">
-        <h1>Mind Master</h1>
-        <p>Learn • Play • Win</p>
+      <img src="./logo.png?v=6" alt="Mind Master Logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">Mind Master</div>
+        <div class="brand-sub">Class 12 Arts • Board Prep</div>
       </div>
     </div>
-    <div class="coins">🪙 <span id="coinCount">250</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="location.reload()" title="Reload">↻</button>
+      <div class="avatar">SR</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="icon-btn" onclick="goHome()">☰</button>
+    <div class="pill-row">
+      <div class="pill">🔥 <span id="streakVal">3</span></div>
+      <div class="pill gold">🪙 <span id="coinVal">5</span></div>
+      <button class="icon-btn" onclick="alert('Naye chapters aur quiz ready hain!')">🔔</button>
+    </div>
   </div>
 
-  <div class="container">
+  <main class="wrap">
+    <div class="student-bar">
+      <div>Student: <strong>Suman Roy</strong> (12th Arts)</div>
+      <div class="xp-badge">⚡ <span id="xpVal">693</span> XP</div>
+    </div>
 
     <!-- HOME VIEW -->
-    <div id="homeView">
-      <div class="hero">
-        <div class="badge">★ QUIZ APP ★</div>
-        <h2>Challenge Your Brain!</h2>
-        <p>Class 10, Class 12 और Board Exam के क्विज़ खेलो और जीतो।</p>
-        <button class="btn-start" onclick="openSubjects('Class 10')">▶ Start Quiz</button>
+    <section id="homeView">
+      <div class="pass-card" id="passCard">
+        <div class="pass-top">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div class="pass-medal">★</div>
+            <div>
+              <div style="font-weight:800; font-size:15px;">Mind Master Pass</div>
+              <div style="font-size:12px; color:#94a3b8;">Official Student Identity Card</div>
+            </div>
+          </div>
+          <div class="verified">Verified ✓</div>
+        </div>
+        <div class="tag-row">
+          <span class="lbl">STUDENT NAME</span>
+          <span class="topper-pill">👑 TOPPER OF THE WEEK</span>
+        </div>
+        <div class="student-name" id="passName">Suman Roy</div>
+        <div class="pass-foot">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="chip"></div>
+            <div class="id-text">12th Arts • MM-12A-129-031</div>
+          </div>
+          <button class="flip-btn" onclick="flipPass()" title="Flip Card">↻</button>
+        </div>
       </div>
 
-      <div class="section-title">Select Category</div>
-      <div class="cat-grid">
-        <button class="cat-card cat-10" onclick="openSubjects('Class 10')">
-          <span class="cat-icon">📘</span>
-          <h3>Class 10</h3>
-          <span>500+ MCQs</span>
-        </button>
-        <button class="cat-card cat-12" onclick="openSubjects('Class 12')">
-          <span class="cat-icon">📕</span>
-          <h3>Class 12</h3>
-          <span>600+ MCQs</span>
-        </button>
-        <button class="cat-card cat-board" onclick="openSubjects('Board Exam')">
-          <span class="cat-icon">📗</span>
-          <h3>Board Exam</h3>
-          <span>Mock Tests</span>
-        </button>
+      <div class="goal-row">
+        <div class="goal-pill">🎯 Lakshya: 450/500 (90%)</div>
+        <div class="timer-pill" id="countdown">⏳ 40d : 15h : 46m : 35s</div>
       </div>
 
-      <!-- Daily Quick Question -->
-      <div class="section-title">Daily Quick Question</div>
-      <div class="q-box">
-        <div class="q-text">Q: भारत के पहले राष्ट्रपति कौन थे?</div>
-        <button class="opt-btn" onclick="checkQuick(this, false)">A) जवाहरलाल नेहरू</button>
-        <button class="opt-btn" onclick="checkQuick(this, true)">B) डॉ. राजेंद्र प्रसाद</button>
-        <button class="opt-btn" onclick="checkQuick(this, false)">C) डॉ. बी. आर. अम्बेडकर</button>
+      <div class="sec-head">
+        <div class="sec-title">APNA SUBJECT CHUNEIN</div>
       </div>
-    </div>
 
-    <!-- SUBJECTS VIEW -->
-    <div id="subjectView" class="panel hidden">
-      <div class="section-title" style="margin-top:0;">
-        <span id="subjectHeading">Subjects</span>
-        <button class="back-btn" onclick="goHome()">← वापस जाएं</button>
+      <div class="sub-grid">
+        <button class="sub-card c-hist" onclick="openChapters('History')"><span class="sub-ico">🏛️</span>History</button>
+        <button class="sub-card c-geo" onclick="openChapters('Geography')"><span class="sub-ico">🌍</span>Geography</button>
+        <button class="sub-card c-pol" onclick="openChapters('Political Science')"><span class="sub-ico">⚖️</span>Political Science</button>
+        <button class="sub-card c-hin" onclick="openChapters('Hindi')"><span class="sub-ico">📖</span>Hindi</button>
+        <button class="sub-card c-eng" onclick="openChapters('English')"><span class="sub-ico">✍️</span>English</button>
+        <button class="sub-card c-home" onclick="openChapters('Home Science')"><span class="sub-ico">🏠</span>Home Science</button>
       </div>
-      <div id="subjectList" class="grid-list"></div>
-    </div>
+
+      <button class="model-card" onclick="openModelPapers()">
+        <div>
+          <div style="font-size:17px; font-weight:800;">Model Paper</div>
+          <div style="font-size:12px; opacity:0.92;">Board PDF • AI Guru Practice Quiz</div>
+        </div>
+        <div class="pdf-pill">5 PDF →</div>
+      </button>
+    </section>
 
     <!-- CHAPTERS VIEW -->
-    <div id="chapterView" class="panel hidden">
-      <div class="section-title" style="margin-top:0;">
-        <span id="chapterHeading">Chapters</span>
-        <button class="back-btn" onclick="backToSubjects()">← वापस जाएं</button>
+    <section id="chapterView" class="panel hidden">
+      <div class="sec-head">
+        <div class="sec-title" id="chapterTitle">Chapters</div>
+        <button class="back-btn" onclick="goHome()">← Subjects</button>
       </div>
-      <div id="chapterList" class="chapter-list"></div>
-    </div>
+      <div id="chapterList" class="list-stack"></div>
+    </section>
 
     <!-- QUIZ VIEW -->
-    <div id="quizView" class="panel hidden">
-      <div class="section-title" style="margin-top:0;">
-        <span id="quizHeading">Quiz</span>
-        <button class="back-btn" onclick="backToChapters()">← वापस जाएं</button>
+    <section id="quizView" class="panel hidden">
+      <div class="sec-head">
+        <div class="sec-title" id="quizTitle">Quiz</div>
+        <button class="back-btn" onclick="backToChapters()">← Chapters</button>
       </div>
-      <div class="q-box">
-        <div class="q-meta">
-          <span id="qProgress">प्रश्न 1 / 1</span>
-          <span id="qScore">स्कोर: 0</span>
-        </div>
-        <div id="qText" class="q-text"></div>
-        <div id="optList"></div>
-        <button id="nextBtn" class="next-btn" onclick="nextQuestion()">अगला प्रश्न →</button>
+      <div class="q-meta">
+        <span id="qCount">Q 1/1</span>
+        <span id="qScore">Score: 0</span>
       </div>
+      <div class="q-text" id="qText"></div>
+      <div id="optBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQ()">Agla Prashn →</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="navHome" onclick="goHome()"><span>🏠</span>Home</button>
+    <button class="nav-btn" id="navStudy" onclick="openChapters('History')"><span>📚</span>Study</button>
+    <div class="power-wrap">
+      <button class="power-btn" onclick="openChapters('History')">⚡<span>Power</span></button>
     </div>
-
-  </div>
-
-  <!-- Bottom Navigation -->
-  <div class="bottom-nav">
-    <div class="nav-item active" onclick="goHome()"><span>🏠</span>Home</div>
-    <div class="nav-item" onclick="openSubjects('Class 10')"><span>📚</span>Courses</div>
-    <div class="nav-item" onclick="alert('जल्द ही रैंक बोर्ड खुलेगा!')"><span>🏆</span>Rank</div>
-    <div class="nav-item" onclick="alert('कॉइन्स: ' + coins)"><span>👤</span>Profile</div>
-  </div>
+    <button class="nav-btn" onclick="openModelPapers()"><span>⬇️</span>Downloads</button>
+    <button class="nav-btn" onclick="alert('Suman Roy • 693 XP • Rank #1')"><span>🏆</span>XP Rank</button>
+  </nav>
 
   <script>
-    // ======= पूरा डेटा (क्लास -> विषय -> अध्याय -> प्रश्न) =======
-    const quizData = {
-      "Class 10": {
-        "Hindi": {
-          "अध्याय 1: श्रम विभाजन और जाति प्रथा": [
-            { q: "‘श्रम विभाजन और जाति प्रथा’ के लेखक कौन हैं?", options: ["महात्मा गांधी", "डॉ. भीमराव अम्बेडकर", "प्रेमचंद", "रामचंद्र शुक्ल"], ans: 1 },
-            { q: "भीमराव अम्बेडकर का जन्म कहाँ हुआ था?", options: ["महू (मध्य प्रदेश)", "पटना", "बनारस", "दिल्ली"], ans: 0 }
-          ],
-          "अध्याय 2: विष के दाँत": [
-            { q: "‘विष के दाँत’ कहानी के रचनाकार कौन हैं?", options: ["नलिन विलोचन शर्मा", "अज्ञेय", "दिनकर", "जयशंकर प्रसाद"], ans: 0 }
-          ]
-        },
-        "English": {
-          "Chapter 1: A Letter to God": [
-            { q: "Where was Lencho's house situated?", options: ["Bottom of a hill", "Top of a low hill", "In the city", "Near the river"], ans: 1 },
-            { q: "How many pesos did Lencho ask from God?", options: ["50", "70", "100", "200"], ans: 2 }
-          ],
-          "Chapter 2: Nelson Mandela": [
-            { q: "Which country did Nelson Mandela become President of?", options: ["India", "South Africa", "Kenya", "USA"], ans: 1 }
-          ]
-        },
-        "History": {
-          "अध्याय 1: यूरोप में राष्ट्रवाद": [
-            { q: "इटली और जर्मनी वर्तमान में किस महादेश के अंतर्गत आते हैं?", options: ["उत्तरी अमेरिका", "दक्षिणी अमेरिका", "यूरोप", "एशिया"], ans: 2 },
-            { q: "‘यंग यूरोप’ की स्थापना किसने की थी?", options: ["मेजिनी", "गैरीबाल्डी", "कावूर", "बिस्मार्क"], ans: 0 }
-          ],
-          "अध्याय 2: भारत में राष्ट्रवाद": [
-            { q: "गांधीजी दक्षिण अफ्रीका से भारत कब लौटे?", options: ["1914", "1915", "1917", "1919"], ans: 1 },
-            { q: "जलियांवाला बाग हत्याकांड कब हुआ था?", options: ["13 अप्रैल 1919", "13 अप्रैल 1920", "15 अगस्त 1919", "2 अक्टूबर 1919"], ans: 0 }
-          ]
-        },
-        "Political Science": {
-          "अध्याय 1: सत्ता की साझेदारी": [
-            { q: "बेल्जियम किस महाद्वीप का देश है?", options: ["एशिया", "यूरोप", "अफ्रीका", "अमेरिका"], ans: 1 }
-          ]
-        },
-        "Geography": {
-          "अध्याय 1: संसाधन और विकास": [
-            { q: "भारत में सबसे अधिक कौन-सी मिट्टी पाई जाती है?", options: ["काली मिट्टी", "जलोढ़ मिट्टी", "लाल मिट्टी", "मरुस्थलीय मिट्टी"], ans: 1 }
-          ]
-        }
+    const DB = {
+      "History": {
+        "Chapter 1: Harappa Sabhyata": [
+          { q: "Harappa sabhyata ki khoj kis varsh hui thi?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
+          { q: "Bharat mein Sindhu Ghati ka sabse bada sthal kaunsa hai?", options: ["Harappa", "Mohenjodaro", "Rakhigarhi", "Lothal"], ans: 2 }
+        ],
+        "Chapter 2: Raja, Kisan aur Nagar": [
+          { q: "Maurya vansh ke sansthapak kaun the?", options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Chanakya"], ans: 1 }
+        ],
+        "Chapter 3: Bhakti-Sufi Parampara": [
+          { q: "Kabir kis bhakti dhara se jude the?", options: ["Sagun", "Nirgun", "Vaishnav", "Shaiv"], ans: 1 }
+        ]
       },
-      "Class 12": {
-        "Hindi": {
-          "अध्याय 1: बातचीत": [
-            { q: "‘बातचीत’ निबंध के निबंधकार कौन हैं?", options: ["बालकृष्ण भट्ट", "प्रेमचंद", "रामधारी सिंह दिनकर", "हजारी प्रसाद द्विवेदी"], ans: 0 }
-          ]
-        },
-        "English": {
-          "Chapter 1: Indian Civilization and Culture": [
-            { q: "Who wrote 'Indian Civilization and Culture'?", options: ["Jawaharlal Nehru", "Mahatma Gandhi", "Dr. Zakir Hussain", "Rabindranath Tagore"], ans: 1 }
-          ]
-        },
-        "History": {
-          "अध्याय 1: ईंटें, मनके तथा अस्थियाँ (हड़प्पा सभ्यता)": [
-            { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
-            { q: "सिंधु घाटी सभ्यता का सबसे बड़ा स्थल भारत में कौन-सा माना जाता है?", options: ["हड़प्पा", "मोहनजोदड़ो", "राखीगढ़ी", "लोथल"], ans: 2 }
-          ],
-          "अध्याय 2: राजा, किसान और नगर": [
-            { q: "मौर्य वंश के संस्थापक कौन थे?", options: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "चाणक्य"], ans: 1 },
-            { q: "अशोक ने कलिंग युद्ध के बाद किस धर्म को अपनाया?", options: ["जैन धर्म", "बौद्ध धर्म", "शैव धर्म", "वैष्णव धर्म"], ans: 1 }
-          ]
-        },
-        "Political Science": {
-          "अध्याय 1: शीत युद्ध का दौर": [
-            { q: "क्यूबा मिसाइल संकट किस वर्ष हुआ था?", options: ["1958", "1962", "1971", "1985"], ans: 1 }
-          ]
-        },
-        "Geography": {
-          "अध्याय 1: मानव भूगोल": [
-            { q: "आधुनिक मानव भूगोल के जनक किसे कहा जाता है?", options: ["फ्रेडरिक रैटजेल", "एलन सैम्पल", "कार्ल रिटर", "हम्बोल्ट"], ans: 0 }
-          ]
-        }
+      "Geography": {
+        "Chapter 1: Manav Bhugol": [
+          { q: "Adhunik manav bhugol ke janak kaun hain?", options: ["Ratzel", "Semple", "Ritter", "Humboldt"], ans: 0 }
+        ],
+        "Chapter 2: Vishwa Jansankhya": [
+          { q: "Sabse adhik jansankhya wala mahadeep kaunsa hai?", options: ["Africa", "Europe", "Asia", "America"], ans: 2 }
+        ]
       },
-      "Board Exam": {
-        "History": {
-          "मॉडल टेस्ट 1: महत्वपूर्ण प्रश्न": [
-            { q: "भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई थी?", options: ["1857", "1885", "1905", "1919"], ans: 1 },
-            { q: "1857 की क्रांति कहाँ से शुरू हुई थी?", options: ["दिल्ली", "कानपुर", "मेरठ", "झाँसी"], ans: 2 }
-          ]
-        },
-        "Hindi": {
-          "मॉडल टेस्ट 1: व्याकरण": [
-            { q: "संज्ञा के कितने भेद होते हैं?", options: ["3", "4", "5", "6"], ans: 2 }
-          ]
-        },
-        "English": {
-          "Model Test 1: Grammar": [
-            { q: "Choose the correct spelling:", options: ["Recieve", "Receive", "Receve", "Recive"], ans: 1 }
-          ]
-        },
-        "Political Science": {
-          "मॉडल टेस्ट 1: भारतीय संविधान": [
-            { q: "भारतीय संविधान को लागू कब किया गया था?", options: ["15 अगस्त 1947", "26 नवंबर 1949", "26 जनवरी 1950", "2 अक्टूबर 1950"], ans: 2 }
-          ]
-        },
-        "Geography": {
-          "मॉडल टेस्ट 1: भारत का भूगोल": [
-            { q: "क्षेत्रफल की दृष्टि से भारत का विश्व में कौन-सा स्थान है?", options: ["पांचवां", "छठा", "सातवां", "आठवां"], ans: 2 }
-          ]
-        }
+      "Political Science": {
+        "Chapter 1: Sheet Yuddh ka Daur": [
+          { q: "Cuba Missile Sankat kis varsh hua tha?", options: ["1958", "1962", "1971", "1985"], ans: 1 }
+        ],
+        "Chapter 2: Ek Dal ke Prabhutva ka Daur": [
+          { q: "Bharat ke pehle Election Commissioner kaun the?", options: ["Sukumar Sen", "T. N. Seshan", "V. S. Sampath", "Navin Chawla"], ans: 0 }
+        ]
+      },
+      "Hindi": {
+        "Chapter 1: Baatcheet": [
+          { q: "Baatcheet nibandh ke lekhak kaun hain?", options: ["Balakrishna Bhatt", "Premchand", "Dinkar", "Mahadevi"], ans: 0 }
+        ],
+        "Chapter 2: Usne Kaha Tha": [
+          { q: "Usne Kaha Tha kahani ke lekhak kaun hain?", options: ["Chandradhar Sharma Guleri", "Phanishwarnath Renu", "Agyeya", "Jayshankar Prasad"], ans: 0 }
+        ]
+      },
+      "English": {
+        "Chapter 1: Indian Civilization and Culture": [
+          { q: "Who wrote Indian Civilization and Culture?", options: ["Nehru", "Mahatma Gandhi", "Tagore", "Zakir Hussain"], ans: 1 }
+        ],
+        "Chapter 2: Bharat is My Home": [
+          { q: "Bharat is My Home speech kisne diya tha?", options: ["Dr. Zakir Hussain", "Dr. Radhakrishnan", "Rajendra Prasad", "APJ Abdul Kalam"], ans: 0 }
+        ]
+      },
+      "Home Science": {
+        "Chapter 1: Poshan aur Swasthya": [
+          { q: "Vitamin C ki kami se kaunsa rog hota hai?", options: ["Rickets", "Scurvy", "Beriberi", "Night Blindness"], ans: 1 }
+        ]
       }
     };
 
-    // ======= स्टेट वेरिएबल =======
-    let coins = 250;
-    let currentClass = "";
-    let currentSubject = "";
-    let currentChapter = "";
-    let currentQuestions = [];
-    let qIndex = 0;
-    let score = 0;
+    let xp = 693, coins = 5, flipped = false;
+    let curSub = "", curCh = "", qList = [], idx = 0, score = 0;
 
-    function hideAllViews() {
-      document.getElementById("homeView").classList.add("hidden");
-      document.getElementById("subjectView").classList.add("hidden");
-      document.getElementById("chapterView").classList.add("hidden");
-      document.getElementById("quizView").classList.add("hidden");
-    }
-
-    function goHome() {
-      hideAllViews();
-      document.getElementById("homeView").classList.remove("hidden");
-    }
-
-    function openSubjects(cls) {
-      currentClass = cls;
-      hideAllViews();
-      document.getElementById("subjectView").classList.remove("hidden");
-      document.getElementById("subjectHeading").textContent = cls + " - सभी विषय";
-
-      const list = document.getElementById("subjectList");
-      list.innerHTML = "";
-      const subjects = Object.keys(quizData[cls] || {});
-
-      subjects.forEach(sub => {
-        const btn = document.createElement("button");
-        btn.className = "item-btn sub-btn";
-        btn.textContent = sub;
-        btn.onclick = () => openChapters(sub);
-        list.appendChild(btn);
+    function showOnly(id) {
+      ["homeView", "chapterView", "quizView"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
       });
+      document.getElementById("navHome").classList.toggle("active", id === "homeView");
+      document.getElementById("navStudy").classList.toggle("active", id !== "homeView");
     }
 
-    function backToSubjects() {
-      openSubjects(currentClass);
+    function goHome() { showOnly("homeView"); }
+
+    function flipPass() {
+      flipped = !flipped;
+      document.getElementById("passName").textContent = flipped ? "Arts Stream • Roll 129" : "Suman Roy";
     }
 
     function openChapters(sub) {
-      currentSubject = sub;
-      hideAllViews();
-      document.getElementById("chapterView").classList.remove("hidden");
-      document.getElementById("chapterHeading").textContent = sub + " - अध्याय";
-
-      const list = document.getElementById("chapterList");
-      list.innerHTML = "";
-      const chapters = Object.keys((quizData[currentClass] && quizData[currentClass][sub]) || {});
-
+      curSub = sub;
+      showOnly("chapterView");
+      document.getElementById("chapterTitle").textContent = sub + " — Chapters";
+      const box = document.getElementById("chapterList");
+      box.innerHTML = "";
+      const chapters = Object.keys(DB[sub] || {});
       chapters.forEach(ch => {
-        const btn = document.createElement("button");
-        btn.className = "item-btn";
-        btn.textContent = "📖 " + ch;
-        btn.onclick = () => startChapterQuiz(ch);
-        list.appendChild(btn);
+        const b = document.createElement("button");
+        b.className = "row-btn";
+        b.innerHTML = `<span>📘 ${ch}</span><span class="chip-tag">${DB[sub][ch].length} Qs</span>`;
+        b.onclick = () => startQuiz(ch);
+        box.appendChild(b);
       });
     }
 
-    function backToChapters() {
-      openChapters(currentSubject);
+    function backToChapters() { openChapters(curSub); }
+
+    function openModelPapers() {
+      curSub = "History";
+      showOnly("chapterView");
+      document.getElementById("chapterTitle").textContent = "Model Papers (5 PDF Sets)";
+      const box = document.getElementById("chapterList");
+      box.innerHTML = "";
+      ["Set 1: History Mock", "Set 2: Pol Science Mock", "Set 3: Geography Mock", "Set 4: Hindi Mock", "Set 5: English Mock"].forEach(name => {
+        const b = document.createElement("button");
+        b.className = "row-btn";
+        b.innerHTML = `<span>📄 ${name}</span><span class="chip-tag">Start</span>`;
+        b.onclick = () => startQuiz(Object.keys(DB[curSub])[0]);
+        box.appendChild(b);
+      });
     }
 
-    function startChapterQuiz(ch) {
-      currentChapter = ch;
-      currentQuestions = quizData[currentClass][currentSubject][ch] || [];
-      qIndex = 0;
-      score = 0;
-      hideAllViews();
-      document.getElementById("quizView").classList.remove("hidden");
-      document.getElementById("quizHeading").textContent = ch;
-      showQuestion();
+    function startQuiz(ch) {
+      curCh = ch;
+      qList = DB[curSub][ch] || [];
+      idx = 0; score = 0;
+      showOnly("quizView");
+      document.getElementById("quizTitle").textContent = curSub + " • " + ch;
+      renderQ();
     }
 
-    function showQuestion() {
-      const qObj = currentQuestions[qIndex];
-      document.getElementById("qProgress").textContent = "प्रश्न " + (qIndex + 1) + " / " + currentQuestions.length;
-      document.getElementById("qScore").textContent = "स्कोर: " + score;
-      document.getElementById("qText").textContent = "Q: " + qObj.q;
+    function renderQ() {
+      const item = qList[idx];
+      document.getElementById("qCount").textContent = `Q ${idx + 1}/${qList.length}`;
+      document.getElementById("qScore").textContent = `Score: ${score}`;
+      document.getElementById("qText").textContent = item.q;
+      const optBox = document.getElementById("optBox");
+      optBox.innerHTML = "";
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.style.display = "none";
+      nextBtn.onclick = nextQ;
 
-      const optList = document.getElementById("optList");
-      optList.innerHTML = "";
-      document.getElementById("nextBtn").style.display = "none";
-
-      qObj.options.forEach((opt, i) => {
+      item.options.forEach((op, i) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
-        btn.textContent = String.fromCharCode(65 + i) + ") " + opt;
-        btn.onclick = () => selectAnswer(btn, i, qObj.ans);
-        optList.appendChild(btn);
+        btn.textContent = `${String.fromCharCode(65 + i)}) ${op}`;
+        btn.onclick = () => pickAns(btn, i, item.ans);
+        optBox.appendChild(btn);
       });
     }
 
-    function selectAnswer(btn, selected, correct) {
-      const allBtns = document.querySelectorAll("#optList .opt-btn");
-      allBtns.forEach(b => b.disabled = true);
-
-      if (selected === correct) {
-        btn.classList.add("correct");
-        score++;
-        coins += 10;
-        document.getElementById("coinCount").textContent = coins;
+    function pickAns(btn, chosen, right) {
+      const all = document.querySelectorAll("#optBox .opt-btn");
+      all.forEach(x => x.disabled = true);
+      if (chosen === right) {
+        btn.classList.add("ok");
+        score++; xp += 10; coins += 2;
+        document.getElementById("xpVal").textContent = xp;
+        document.getElementById("coinVal").textContent = coins;
       } else {
-        btn.classList.add("wrong");
-        allBtns[correct].classList.add("correct");
+        btn.classList.add("no");
+        all[right].classList.add("ok");
       }
-
-      document.getElementById("qScore").textContent = "स्कोर: " + score;
+      document.getElementById("qScore").textContent = `Score: ${score}`;
       const nextBtn = document.getElementById("nextBtn");
       nextBtn.style.display = "block";
-      nextBtn.textContent = (qIndex + 1 < currentQuestions.length) ? "अगला प्रश्न →" : "रिज़ल्ट देखें";
+      nextBtn.textContent = (idx + 1 < qList.length) ? "Agla Prashn →" : "Result Dekho";
     }
 
-    function nextQuestion() {
-      qIndex++;
-      if (qIndex < currentQuestions.length) {
-        showQuestion();
+    function nextQ() {
+      idx++;
+      if (idx < qList.length) {
+        renderQ();
       } else {
-        document.getElementById("qText").textContent = "🎉 क्विज़ पूरा हुआ! आपका स्कोर: " + score + " / " + currentQuestions.length;
-        document.getElementById("optList").innerHTML = "";
+        document.getElementById("qText").textContent = `Quiz Complete! Score: ${score}/${qList.length}`;
+        document.getElementById("optBox").innerHTML = "";
         const nextBtn = document.getElementById("nextBtn");
-        nextBtn.textContent = "अध्याय सूची पर वापस जाएं";
-        nextBtn.onclick = () => {
-          nextBtn.onclick = nextQuestion;
-          backToChapters();
-        };
+        nextBtn.textContent = "Chapters par wapas jao";
+        nextBtn.onclick = backToChapters;
       }
     }
 
-    function checkQuick(btn, isCorrect) {
-      if (btn.disabled) return;
-      const box = btn.parentElement;
-      const buttons = box.querySelectorAll(".opt-btn");
-      buttons.forEach(b => b.disabled = true);
-      if (isCorrect) {
-        btn.classList.add("correct");
-        coins += 5;
-        document.getElementById("coinCount").textContent = coins;
-      } else {
-        btn.classList.add("wrong");
-        buttons[1].classList.add("correct");
-      }
-    }
+    // Live countdown
+    let rem = 40 * 86400 + 15 * 3600 + 46 * 60 + 35;
+    setInterval(() => {
+      if (rem <= 0) return;
+      rem--;
+      const d = Math.floor(rem / 86400);
+      const h = Math.floor((rem % 86400) / 3600);
+      const m = Math.floor((rem % 3600) / 60);
+      const s = rem % 60;
+      document.getElementById("countdown").textContent =
+        `⏳ ${d}d : ${String(h).padStart(2,"0")}h : ${String(m).padStart(2,"0")}m : ${String(s).padStart(2,"0")}s`;
+    }, 1000);
   </script>
 </body>
 </html>
