@@ -1,4 +1,4 @@
-const CACHE_NAME = "mind-master-v12";
+const CACHE_NAME = "mind-master-v13";
 const CORE_ASSETS = [
   "/Mind-master-/",
   "/Mind-master-/index.html",
@@ -16,9 +16,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -37,8 +35,6 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       })
-      .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match("/Mind-master-/index.html"))
-      )
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/Mind-master-/index.html")))
   );
 });
