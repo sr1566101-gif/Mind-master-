@@ -2,21 +2,21 @@
   "name": "Mind Master - 12th Arts",
   "short_name": "Mind Master",
   "description": "Class 12th Arts Quiz aur Study Portal",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Mind-master-/",
+  "scope": "/Mind-master-/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#070b16",
   "theme_color": "#0d1220",
   "icons": [
     {
-      "src": "./logo.png",
+      "src": "/Mind-master-/logo.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo.png",
+      "src": "/Mind-master-/logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
