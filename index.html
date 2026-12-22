@@ -1,345 +1,423 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mind Master - Quiz App</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background: #02081c;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, #001f6b 0%, #020d36 60%, #01061a 100%);
-      min-height: 100vh;
-      padding-bottom: 80px;
-      position: relative;
-      box-shadow: 0 0 30px rgba(0, 123, 255, 0.3);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: #021242; color: #ffffff; min-height: 100vh; padding-bottom: 80px; }
 
     /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 20px;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
-    }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #041854; border-bottom: 1px solid #16327a; position: sticky; top: 0; z-index: 100; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #facc15; background: #facc15; }
+    .brand-text h1 { font-size: 18px; color: #facc15; line-height: 1.1; }
+    .brand-text p { font-size: 11px; color: #cbd5e1; }
+    .coins { background: #0c2461; border: 1.5px solid #facc15; padding: 6px 12px; border-radius: 20px; font-weight: bold; color: #facc15; font-size: 14px; display: flex; align-items: center; gap: 5px; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      background: radial-gradient(circle, #ffe066, #ff9900);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      border: 2px solid #ffd700;
-    }
-
-    .brand-text h1 {
-      font-size: 18px;
-      color: #ffd700;
-      line-height: 1.1;
-    }
-
-    .brand-text span {
-      font-size: 11px;
-      color: #d6e4ff;
-      letter-spacing: 0.5px;
-    }
-
-    .coins {
-      background: rgba(255, 215, 0, 0.15);
-      border: 1px solid #ffd700;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: bold;
-      color: #ffd700;
-    }
+    /* Container */
+    .container { padding: 16px; max-width: 520px; margin: 0 auto; }
 
     /* Hero Banner */
-    .hero {
-      margin: 18px;
-      padding: 20px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #003cb3, #001a66);
-      border: 2px solid #ffd700;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: #e60000;
-      color: #fff;
-      font-size: 11px;
-      font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .hero h2 {
-      font-size: 24px;
-      margin-bottom: 6px;
-      color: #ffffff;
-    }
-
-    .hero p {
-      font-size: 13px;
-      color: #cce0ff;
-      margin-bottom: 16px;
-    }
-
-    .play-btn {
-      background: linear-gradient(90deg, #ff3333, #cc0000);
-      color: white;
-      border: 2px solid #ffd700;
-      padding: 12px 28px;
-      font-size: 15px;
-      font-weight: bold;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .play-btn:active {
-      transform: scale(0.96);
-    }
+    .hero { background: linear-gradient(135deg, #0038a8, #001f66); border: 2px solid #facc15; border-radius: 16px; padding: 20px 16px; text-align: center; margin-bottom: 20px; }
+    .badge { display: inline-block; background: #e11d48; color: #fff; font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+    .hero h2 { font-size: 22px; margin-bottom: 8px; }
+    .hero p { font-size: 13px; color: #dbeafe; margin-bottom: 16px; }
+    .btn-start { background: linear-gradient(90deg, #ff1e1e, #d90429); color: #fff; border: 2px solid #facc15; padding: 10px 28px; border-radius: 30px; font-size: 15px; font-weight: bold; cursor: pointer; }
 
     /* Section Title */
-    .section-title {
-      padding: 0 20px;
-      margin: 20px 0 12px;
-      font-size: 16px;
-      color: #ffd700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .section-title { color: #facc15; font-size: 16px; font-weight: bold; margin: 16px 0 12px; display: flex; justify-content: space-between; align-items: center; }
 
     /* Category Cards */
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 0 18px;
-    }
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .cat-card { border-radius: 14px; padding: 16px 8px; text-align: center; cursor: pointer; border: none; color: #fff; transition: transform 0.15s; }
+    .cat-card:active { transform: scale(0.95); }
+    .cat-10 { background: linear-gradient(180deg, #0ea5e9, #0369a1); }
+    .cat-12 { background: linear-gradient(180deg, #ef4444, #b91c1c); }
+    .cat-board { background: linear-gradient(180deg, #22c55e, #15803d); }
+    .cat-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+    .cat-card h3 { font-size: 14px; margin-bottom: 2px; }
+    .cat-card span { font-size: 11px; opacity: 0.9; }
 
-    .cat-card {
-      padding: 16px 8px;
-      border-radius: 14px;
-      text-align: center;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transition: transform 0.2s;
-    }
+    /* Dynamic Panels */
+    .panel { background: #071e5c; border: 1.5px solid #2b4c8c; border-radius: 14px; padding: 14px; margin-bottom: 18px; }
+    .back-btn { background: #1e3a8a; color: #facc15; border: 1px solid #facc15; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .grid-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .chapter-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .item-btn { background: #0f2c75; border: 1.5px solid #3b82f6; color: #fff; padding: 14px 10px; border-radius: 10px; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+    .item-btn:active { background: #1d4ed8; }
+    .sub-btn { text-align: center; }
 
-    .cat-card:hover {
-      transform: translateY(-3px);
-    }
+    /* Quiz Box */
+    .q-box { background: #0a2057; border: 1px solid #3b82f6; border-radius: 12px; padding: 14px; margin-top: 10px; }
+    .q-meta { font-size: 12px; color: #facc15; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .q-text { font-size: 16px; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
+    .opt-btn { width: 100%; background: #071640; border: 1.5px solid #2b4c8c; color: #fff; padding: 12px; border-radius: 10px; margin-bottom: 10px; text-align: left; font-size: 14px; cursor: pointer; }
+    .opt-btn.correct { background: #15803d !important; border-color: #4ade80 !important; }
+    .opt-btn.wrong { background: #b91c1c !important; border-color: #f87171 !important; }
+    .next-btn { width: 100%; background: #facc15; color: #021242; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 6px; display: none; }
 
-    .cat-10 { background: linear-gradient(160deg, #0066ff, #003399); }
-    .cat-12 { background: linear-gradient(160deg, #e62e2e, #990000); }
-    .cat-board { background: linear-gradient(160deg, #19a34a, #0b5e28); }
+    /* Bottom Nav */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #041854; border-top: 1px solid #16327a; display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
+    .nav-item { text-align: center; color: #94a3b8; font-size: 11px; cursor: pointer; }
+    .nav-item.active { color: #facc15; font-weight: bold; }
+    .nav-item span { display: block; font-size: 18px; margin-bottom: 2px; }
 
-    .cat-card .icon {
-      font-size: 24px;
-      margin-bottom: 6px;
-    }
-
-    .cat-card h3 {
-      font-size: 13px;
-      margin-bottom: 2px;
-    }
-
-    .cat-card p {
-      font-size: 10px;
-      opacity: 0.9;
-    }
-
-    /* Quick Quiz Box */
-    .quiz-box {
-      margin: 18px;
-      padding: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      border-radius: 14px;
-    }
-
-    .quiz-q {
-      font-size: 14px;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .option {
-      width: 100%;
-      text-align: left;
-      background: rgba(0, 40, 120, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .option.correct {
-      background: #16a34a;
-      border-color: #86efac;
-    }
-
-    .option.wrong {
-      background: #dc2626;
-      border-color: #fca5a5;
-    }
-
-    #feedback {
-      font-size: 12px;
-      margin-top: 6px;
-      color: #ffd700;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 420px;
-      background: #020b2d;
-      border-top: 1px solid rgba(255, 215, 0, 0.3);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 0;
-    }
-
-    .nav-item {
-      text-align: center;
-      font-size: 11px;
-      color: #99b3e6;
-      cursor: pointer;
-    }
-
-    .nav-item.active {
-      color: #ffd700;
-      font-weight: bold;
-    }
-
-    .nav-item span {
-      display: block;
-      font-size: 18px;
-      margin-bottom: 2px;
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <div class="app-container">
-    <!-- Top Header -->
-    <div class="header">
-      <div class="brand">
-        <div class="brand-icon">💡</div>
-        <div class="brand-text">
-          <h1>Mind Master</h1>
-          <span>Learn • Play • Win</span>
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <img src="./logo.png?v=5" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>Mind Master</h1>
+        <p>Learn • Play • Win</p>
+      </div>
+    </div>
+    <div class="coins">🪙 <span id="coinCount">250</span></div>
+  </div>
+
+  <div class="container">
+
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="hero">
+        <div class="badge">★ QUIZ APP ★</div>
+        <h2>Challenge Your Brain!</h2>
+        <p>Class 10, Class 12 और Board Exam के क्विज़ खेलो और जीतो।</p>
+        <button class="btn-start" onclick="openSubjects('Class 10')">▶ Start Quiz</button>
+      </div>
+
+      <div class="section-title">Select Category</div>
+      <div class="cat-grid">
+        <button class="cat-card cat-10" onclick="openSubjects('Class 10')">
+          <span class="cat-icon">📘</span>
+          <h3>Class 10</h3>
+          <span>500+ MCQs</span>
+        </button>
+        <button class="cat-card cat-12" onclick="openSubjects('Class 12')">
+          <span class="cat-icon">📕</span>
+          <h3>Class 12</h3>
+          <span>600+ MCQs</span>
+        </button>
+        <button class="cat-card cat-board" onclick="openSubjects('Board Exam')">
+          <span class="cat-icon">📗</span>
+          <h3>Board Exam</h3>
+          <span>Mock Tests</span>
+        </button>
+      </div>
+
+      <!-- Daily Quick Question -->
+      <div class="section-title">Daily Quick Question</div>
+      <div class="q-box">
+        <div class="q-text">Q: भारत के पहले राष्ट्रपति कौन थे?</div>
+        <button class="opt-btn" onclick="checkQuick(this, false)">A) जवाहरलाल नेहरू</button>
+        <button class="opt-btn" onclick="checkQuick(this, true)">B) डॉ. राजेंद्र प्रसाद</button>
+        <button class="opt-btn" onclick="checkQuick(this, false)">C) डॉ. बी. आर. अम्बेडकर</button>
+      </div>
+    </div>
+
+    <!-- SUBJECTS VIEW -->
+    <div id="subjectView" class="panel hidden">
+      <div class="section-title" style="margin-top:0;">
+        <span id="subjectHeading">Subjects</span>
+        <button class="back-btn" onclick="goHome()">← वापस जाएं</button>
+      </div>
+      <div id="subjectList" class="grid-list"></div>
+    </div>
+
+    <!-- CHAPTERS VIEW -->
+    <div id="chapterView" class="panel hidden">
+      <div class="section-title" style="margin-top:0;">
+        <span id="chapterHeading">Chapters</span>
+        <button class="back-btn" onclick="backToSubjects()">← वापस जाएं</button>
+      </div>
+      <div id="chapterList" class="chapter-list"></div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div id="quizView" class="panel hidden">
+      <div class="section-title" style="margin-top:0;">
+        <span id="quizHeading">Quiz</span>
+        <button class="back-btn" onclick="backToChapters()">← वापस जाएं</button>
+      </div>
+      <div class="q-box">
+        <div class="q-meta">
+          <span id="qProgress">प्रश्न 1 / 1</span>
+          <span id="qScore">स्कोर: 0</span>
         </div>
-      </div>
-      <div class="coins">🪙 250</div>
-    </div>
-
-    <!-- Main Banner -->
-    <div class="hero">
-      <div class="hero-badge">★ Quiz App ★</div>
-      <h2>Challenge Your Brain!</h2>
-      <p>Class 10, Class 12 aur Board Exam ke daily quizzes khelo aur jeeto.</p>
-      <button class="play-btn" onclick="alert('Quiz start ho raha hai!')">▶ Start Quiz</button>
-    </div>
-
-    <!-- Classes / Books Section -->
-    <div class="section-title">
-      <span>Select Category</span>
-    </div>
-    <div class="categories">
-      <div class="cat-card cat-10" onclick="alert('Class 10 Quiz open hua')">
-        <div class="icon">📘</div>
-        <h3>Class 10</h3>
-        <p>500+ MCQs</p>
-      </div>
-      <div class="cat-card cat-12" onclick="alert('Class 12 Quiz open hua')">
-        <div class="icon">📕</div>
-        <h3>Class 12</h3>
-        <p>600+ MCQs</p>
-      </div>
-      <div class="cat-card cat-board" onclick="alert('Board Exam Quiz open hua')">
-        <div class="icon">📗</div>
-        <h3>Board Exam</h3>
-        <p>Mock Tests</p>
+        <div id="qText" class="q-text"></div>
+        <div id="optList"></div>
+        <button id="nextBtn" class="next-btn" onclick="nextQuestion()">अगला प्रश्न →</button>
       </div>
     </div>
 
-    <!-- Sample Interactive Quiz -->
-    <div class="section-title">
-      <span>Daily Quick Question</span>
-    </div>
-    <div class="quiz-box">
-      <div class="quiz-q">Q: Bharat ke pehle President kaun the?</div>
-      <button class="option" onclick="checkAnswer(this, false)">A) Jawaharlal Nehru</button>
-      <button class="option" onclick="checkAnswer(this, true)">B) Dr. Rajendra Prasad</button>
-      <button class="option" onclick="checkAnswer(this, false)">C) Dr. B. R. Ambedkar</button>
-      <button class="option" onclick="checkAnswer(this, false)">D) Sardar Vallabhbhai Patel</button>
-      <div id="feedback"></div>
-    </div>
+  </div>
 
-    <!-- Bottom Navigation -->
-    <div class="bottom-nav">
-      <div class="nav-item active"><span>🏠</span>Home</div>
-      <div class="nav-item"><span>📚</span>Courses</div>
-      <div class="nav-item"><span>🏆</span>Rank</div>
-      <div class="nav-item"><span>👤</span>Profile</div>
-    </div>
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="goHome()"><span>🏠</span>Home</div>
+    <div class="nav-item" onclick="openSubjects('Class 10')"><span>📚</span>Courses</div>
+    <div class="nav-item" onclick="alert('जल्द ही रैंक बोर्ड खुलेगा!')"><span>🏆</span>Rank</div>
+    <div class="nav-item" onclick="alert('कॉइन्स: ' + coins)"><span>👤</span>Profile</div>
   </div>
 
   <script>
-    function checkAnswer(btn, isCorrect) {
-      const options = document.querySelectorAll('.option');
-      options.forEach(o => o.classList.remove('correct', 'wrong'));
-      const feedback = document.getElementById('feedback');
+    // ======= पूरा डेटा (क्लास -> विषय -> अध्याय -> प्रश्न) =======
+    const quizData = {
+      "Class 10": {
+        "Hindi": {
+          "अध्याय 1: श्रम विभाजन और जाति प्रथा": [
+            { q: "‘श्रम विभाजन और जाति प्रथा’ के लेखक कौन हैं?", options: ["महात्मा गांधी", "डॉ. भीमराव अम्बेडकर", "प्रेमचंद", "रामचंद्र शुक्ल"], ans: 1 },
+            { q: "भीमराव अम्बेडकर का जन्म कहाँ हुआ था?", options: ["महू (मध्य प्रदेश)", "पटना", "बनारस", "दिल्ली"], ans: 0 }
+          ],
+          "अध्याय 2: विष के दाँत": [
+            { q: "‘विष के दाँत’ कहानी के रचनाकार कौन हैं?", options: ["नलिन विलोचन शर्मा", "अज्ञेय", "दिनकर", "जयशंकर प्रसाद"], ans: 0 }
+          ]
+        },
+        "English": {
+          "Chapter 1: A Letter to God": [
+            { q: "Where was Lencho's house situated?", options: ["Bottom of a hill", "Top of a low hill", "In the city", "Near the river"], ans: 1 },
+            { q: "How many pesos did Lencho ask from God?", options: ["50", "70", "100", "200"], ans: 2 }
+          ],
+          "Chapter 2: Nelson Mandela": [
+            { q: "Which country did Nelson Mandela become President of?", options: ["India", "South Africa", "Kenya", "USA"], ans: 1 }
+          ]
+        },
+        "History": {
+          "अध्याय 1: यूरोप में राष्ट्रवाद": [
+            { q: "इटली और जर्मनी वर्तमान में किस महादेश के अंतर्गत आते हैं?", options: ["उत्तरी अमेरिका", "दक्षिणी अमेरिका", "यूरोप", "एशिया"], ans: 2 },
+            { q: "‘यंग यूरोप’ की स्थापना किसने की थी?", options: ["मेजिनी", "गैरीबाल्डी", "कावूर", "बिस्मार्क"], ans: 0 }
+          ],
+          "अध्याय 2: भारत में राष्ट्रवाद": [
+            { q: "गांधीजी दक्षिण अफ्रीका से भारत कब लौटे?", options: ["1914", "1915", "1917", "1919"], ans: 1 },
+            { q: "जलियांवाला बाग हत्याकांड कब हुआ था?", options: ["13 अप्रैल 1919", "13 अप्रैल 1920", "15 अगस्त 1919", "2 अक्टूबर 1919"], ans: 0 }
+          ]
+        },
+        "Political Science": {
+          "अध्याय 1: सत्ता की साझेदारी": [
+            { q: "बेल्जियम किस महाद्वीप का देश है?", options: ["एशिया", "यूरोप", "अफ्रीका", "अमेरिका"], ans: 1 }
+          ]
+        },
+        "Geography": {
+          "अध्याय 1: संसाधन और विकास": [
+            { q: "भारत में सबसे अधिक कौन-सी मिट्टी पाई जाती है?", options: ["काली मिट्टी", "जलोढ़ मिट्टी", "लाल मिट्टी", "मरुस्थलीय मिट्टी"], ans: 1 }
+          ]
+        }
+      },
+      "Class 12": {
+        "Hindi": {
+          "अध्याय 1: बातचीत": [
+            { q: "‘बातचीत’ निबंध के निबंधकार कौन हैं?", options: ["बालकृष्ण भट्ट", "प्रेमचंद", "रामधारी सिंह दिनकर", "हजारी प्रसाद द्विवेदी"], ans: 0 }
+          ]
+        },
+        "English": {
+          "Chapter 1: Indian Civilization and Culture": [
+            { q: "Who wrote 'Indian Civilization and Culture'?", options: ["Jawaharlal Nehru", "Mahatma Gandhi", "Dr. Zakir Hussain", "Rabindranath Tagore"], ans: 1 }
+          ]
+        },
+        "History": {
+          "अध्याय 1: ईंटें, मनके तथा अस्थियाँ (हड़प्पा सभ्यता)": [
+            { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
+            { q: "सिंधु घाटी सभ्यता का सबसे बड़ा स्थल भारत में कौन-सा माना जाता है?", options: ["हड़प्पा", "मोहनजोदड़ो", "राखीगढ़ी", "लोथल"], ans: 2 }
+          ],
+          "अध्याय 2: राजा, किसान और नगर": [
+            { q: "मौर्य वंश के संस्थापक कौन थे?", options: ["अशोक", "चंद्रगुप्त मौर्य", "बिंदुसार", "चाणक्य"], ans: 1 },
+            { q: "अशोक ने कलिंग युद्ध के बाद किस धर्म को अपनाया?", options: ["जैन धर्म", "बौद्ध धर्म", "शैव धर्म", "वैष्णव धर्म"], ans: 1 }
+          ]
+        },
+        "Political Science": {
+          "अध्याय 1: शीत युद्ध का दौर": [
+            { q: "क्यूबा मिसाइल संकट किस वर्ष हुआ था?", options: ["1958", "1962", "1971", "1985"], ans: 1 }
+          ]
+        },
+        "Geography": {
+          "अध्याय 1: मानव भूगोल": [
+            { q: "आधुनिक मानव भूगोल के जनक किसे कहा जाता है?", options: ["फ्रेडरिक रैटजेल", "एलन सैम्पल", "कार्ल रिटर", "हम्बोल्ट"], ans: 0 }
+          ]
+        }
+      },
+      "Board Exam": {
+        "History": {
+          "मॉडल टेस्ट 1: महत्वपूर्ण प्रश्न": [
+            { q: "भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई थी?", options: ["1857", "1885", "1905", "1919"], ans: 1 },
+            { q: "1857 की क्रांति कहाँ से शुरू हुई थी?", options: ["दिल्ली", "कानपुर", "मेरठ", "झाँसी"], ans: 2 }
+          ]
+        },
+        "Hindi": {
+          "मॉडल टेस्ट 1: व्याकरण": [
+            { q: "संज्ञा के कितने भेद होते हैं?", options: ["3", "4", "5", "6"], ans: 2 }
+          ]
+        },
+        "English": {
+          "Model Test 1: Grammar": [
+            { q: "Choose the correct spelling:", options: ["Recieve", "Receive", "Receve", "Recive"], ans: 1 }
+          ]
+        },
+        "Political Science": {
+          "मॉडल टेस्ट 1: भारतीय संविधान": [
+            { q: "भारतीय संविधान को लागू कब किया गया था?", options: ["15 अगस्त 1947", "26 नवंबर 1949", "26 जनवरी 1950", "2 अक्टूबर 1950"], ans: 2 }
+          ]
+        },
+        "Geography": {
+          "मॉडल टेस्ट 1: भारत का भूगोल": [
+            { q: "क्षेत्रफल की दृष्टि से भारत का विश्व में कौन-सा स्थान है?", options: ["पांचवां", "छठा", "सातवां", "आठवां"], ans: 2 }
+          ]
+        }
+      }
+    };
 
-      if (isCorrect) {
-        btn.classList.add('correct');
-        feedback.textContent = "Sahi jawab! +10 Coins mil gaye.";
+    // ======= स्टेट वेरिएबल =======
+    let coins = 250;
+    let currentClass = "";
+    let currentSubject = "";
+    let currentChapter = "";
+    let currentQuestions = [];
+    let qIndex = 0;
+    let score = 0;
+
+    function hideAllViews() {
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("subjectView").classList.add("hidden");
+      document.getElementById("chapterView").classList.add("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+    }
+
+    function goHome() {
+      hideAllViews();
+      document.getElementById("homeView").classList.remove("hidden");
+    }
+
+    function openSubjects(cls) {
+      currentClass = cls;
+      hideAllViews();
+      document.getElementById("subjectView").classList.remove("hidden");
+      document.getElementById("subjectHeading").textContent = cls + " - सभी विषय";
+
+      const list = document.getElementById("subjectList");
+      list.innerHTML = "";
+      const subjects = Object.keys(quizData[cls] || {});
+
+      subjects.forEach(sub => {
+        const btn = document.createElement("button");
+        btn.className = "item-btn sub-btn";
+        btn.textContent = sub;
+        btn.onclick = () => openChapters(sub);
+        list.appendChild(btn);
+      });
+    }
+
+    function backToSubjects() {
+      openSubjects(currentClass);
+    }
+
+    function openChapters(sub) {
+      currentSubject = sub;
+      hideAllViews();
+      document.getElementById("chapterView").classList.remove("hidden");
+      document.getElementById("chapterHeading").textContent = sub + " - अध्याय";
+
+      const list = document.getElementById("chapterList");
+      list.innerHTML = "";
+      const chapters = Object.keys((quizData[currentClass] && quizData[currentClass][sub]) || {});
+
+      chapters.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "item-btn";
+        btn.textContent = "📖 " + ch;
+        btn.onclick = () => startChapterQuiz(ch);
+        list.appendChild(btn);
+      });
+    }
+
+    function backToChapters() {
+      openChapters(currentSubject);
+    }
+
+    function startChapterQuiz(ch) {
+      currentChapter = ch;
+      currentQuestions = quizData[currentClass][currentSubject][ch] || [];
+      qIndex = 0;
+      score = 0;
+      hideAllViews();
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("quizHeading").textContent = ch;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const qObj = currentQuestions[qIndex];
+      document.getElementById("qProgress").textContent = "प्रश्न " + (qIndex + 1) + " / " + currentQuestions.length;
+      document.getElementById("qScore").textContent = "स्कोर: " + score;
+      document.getElementById("qText").textContent = "Q: " + qObj.q;
+
+      const optList = document.getElementById("optList");
+      optList.innerHTML = "";
+      document.getElementById("nextBtn").style.display = "none";
+
+      qObj.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = String.fromCharCode(65 + i) + ") " + opt;
+        btn.onclick = () => selectAnswer(btn, i, qObj.ans);
+        optList.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(btn, selected, correct) {
+      const allBtns = document.querySelectorAll("#optList .opt-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selected === correct) {
+        btn.classList.add("correct");
+        score++;
+        coins += 10;
+        document.getElementById("coinCount").textContent = coins;
       } else {
-        btn.classList.add('wrong');
-        feedback.textContent = "Galat jawab, dobara try karein!";
+        btn.classList.add("wrong");
+        allBtns[correct].classList.add("correct");
+      }
+
+      document.getElementById("qScore").textContent = "स्कोर: " + score;
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.style.display = "block";
+      nextBtn.textContent = (qIndex + 1 < currentQuestions.length) ? "अगला प्रश्न →" : "रिज़ल्ट देखें";
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < currentQuestions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("qText").textContent = "🎉 क्विज़ पूरा हुआ! आपका स्कोर: " + score + " / " + currentQuestions.length;
+        document.getElementById("optList").innerHTML = "";
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.textContent = "अध्याय सूची पर वापस जाएं";
+        nextBtn.onclick = () => {
+          nextBtn.onclick = nextQuestion;
+          backToChapters();
+        };
+      }
+    }
+
+    function checkQuick(btn, isCorrect) {
+      if (btn.disabled) return;
+      const box = btn.parentElement;
+      const buttons = box.querySelectorAll(".opt-btn");
+      buttons.forEach(b => b.disabled = true);
+      if (isCorrect) {
+        btn.classList.add("correct");
+        coins += 5;
+        document.getElementById("coinCount").textContent = coins;
+      } else {
+        btn.classList.add("wrong");
+        buttons[1].classList.add("correct");
       }
     }
   </script>
-
 </body>
 </html>
