@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>माइंड मास्टर - 12वीं कला</title>
-  <link rel="manifest" href="./manifest.json?v=117" />
+  <link rel="manifest" href="./manifest.json?v=118" />
   <meta name="theme-color" content="#070b16" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=117" />
+  <link rel="apple-touch-icon" href="./logo.png?v=118" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -58,22 +58,27 @@
     }
     .login-note { font-size: 11px; color: #94a3b8; margin-top: 12px; line-height: 1.45; }
 
+    /* Clean Topbar */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 12px; background: #0d1220; border-bottom: 1px solid #1e293b;
-      position: sticky; top: 0; z-index: 40; gap: 6px;
+      padding: 10px 14px; background: #0d1220; border-bottom: 1px solid #1e293b;
+      position: sticky; top: 0; z-index: 40;
     }
-    .top-left { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .top-left { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
-      width: 30px; height: 30px; border-radius: 999px; border: 1px solid #334155;
+      width: 36px; height: 36px; border-radius: 999px; border: 1px solid #334155;
       background: #141c31; color: #f8fafc; font-weight: 700; cursor: pointer;
-      display: grid; place-items: center; font-size: 13px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 15px;
     }
-    .icon-btn.spinning { animation: mmBtnSpin 0.6s linear infinite; }
-    @keyframes mmBtnSpin { to { transform: rotate(360deg); } }
+    .top-brand-txt { font-size: 15px; font-weight: 900; color: #fde047; letter-spacing: 0.3px; }
+    .top-user-chip {
+      background: #141c31; border: 1px solid #d4af37; color: #fde047;
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 800;
+      max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
 
     .logo-wrap {
-      position: relative; width: 34px; height: 34px; border-radius: 50%;
+      position: relative; width: 38px; height: 38px; border-radius: 50%;
       display: grid; place-items: center; padding: 2px; flex-shrink: 0;
     }
     .logo-wrap::before {
@@ -85,19 +90,43 @@
       pointer-events: none;
     }
     .logo-mini {
-      position: relative; z-index: 1; width: 29px; height: 29px; border-radius: 50%;
+      position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%;
       object-fit: cover; border: 1.5px solid #d4af37; background: #111827;
     }
     @keyframes mmSpinRing { to { transform: rotate(360deg); } }
 
-    .stats-row { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+    /* Left Drawer Menu */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      z-index: 150000; display: flex;
+    }
+    .drawer-panel {
+      width: 290px; max-width: 82vw; height: 100%;
+      background: #0d1220; border-right: 1.5px solid #d4af37;
+      padding: 18px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid #1e293b;
+    }
+    .drawer-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
     .stat-pill {
-      background: #141c31; border: 1px solid #334155; border-radius: 999px;
-      padding: 3px 7px; font-size: 11px; font-weight: 800; color: #f8fafc;
-      display: flex; align-items: center; gap: 3px; white-space: nowrap; flex-shrink: 0;
+      background: #141c31; border: 1px solid #334155; border-radius: 10px;
+      padding: 7px 6px; font-size: 11px; font-weight: 800; color: #f8fafc;
+      text-align: center;
     }
     .stat-pill.xp { border-color: #6366f1; color: #c7d2fe; }
     .stat-pill.coin { border-color: #d4af37; color: #fde047; }
+    .drawer-item {
+      width: 100%; background: #15213d; border: 1px solid #334155; color: #f8fafc;
+      padding: 12px 13px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
+    }
+    .drawer-item.danger { border-color: #ef4444; color: #fca5a5; background: rgba(127, 29, 29, 0.25); }
+    .drawer-item.spinning span:last-child { animation: mmBtnSpin 0.6s linear infinite; display: inline-block; }
+    @keyframes mmBtnSpin { to { transform: rotate(360deg); } }
 
     .batch-banner { background: #151824; border-bottom: 1px solid #262e45; padding: 14px 16px; }
     .batch-lbl { font-size: 11px; letter-spacing: 0.8px; color: #94a3b8; font-weight: 800; margin-bottom: 6px; }
@@ -169,9 +198,7 @@
       width: 100%; background: #0b1224; border: 1.5px solid #334155; color: #f8fafc;
       padding: 12px; border-radius: 12px; margin-bottom: 8px; text-align: left; font-size: 14px; cursor: pointer;
     }
-    .opt-btn.selected {
-      background: #1e293b; border-color: #fde047; color: #fde047; font-weight: 800;
-    }
+    .opt-btn.selected { background: #1e293b; border-color: #fde047; color: #fde047; font-weight: 800; }
 
     .quiz-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
     .ctrl-btn {
@@ -260,32 +287,55 @@
         <p>आगे बढ़ने के लिए यूज़रनेम और पासवर्ड दर्ज करें</p>
       </div>
       <div id="loginError" class="login-err hidden"></div>
-      <label class="field-lbl" for="loginUser">यूज़रनेम (Username)</label>
+      <label class="field-lbl" for="loginUser">यूज़रनेम</label>
       <input type="text" id="loginUser" class="field-inp" placeholder="अपना नाम / यूज़रनेम लिखें" autocomplete="username" required />
-      <label class="field-lbl" for="loginPass">पासवर्ड (Password)</label>
+      <label class="field-lbl" for="loginPass">पासवर्ड</label>
       <input type="password" id="loginPass" class="field-inp" placeholder="कम से कम 4 अक्षर का पासवर्ड" autocomplete="current-password" required />
       <button type="submit" class="login-btn">लॉगिन / रजिस्टर करें</button>
       <p class="login-note">नया यूज़रनेम डालने पर इस डिवाइस में नया अकाउंट बन जाएगा; पहले से बने यूज़रनेम पर सही पासवर्ड डालना होगा।</p>
     </form>
   </section>
 
-  <div id="appShell" class="hidden">
-    <header class="topbar">
-      <div class="top-left">
-        <button type="button" class="icon-btn" id="menuBtn">☰</button>
-        <div class="logo-wrap">
-          <img src="./logo.png?v=117" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
+  <!-- Left Drawer Menu (All topbar controls moved here) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden">
+    <aside class="drawer-panel" role="dialog" aria-label="मेनू">
+      <div class="drawer-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="logo-wrap">
+            <img src="./logo.png?v=118" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:900;color:#fde047;" id="drawerUserName">छात्र</div>
+            <div style="font-size:11px;color:#94a3b8;">12वीं कला</div>
+          </div>
         </div>
+        <button type="button" class="icon-btn" id="closeDrawerBtn">✕</button>
       </div>
-      <div class="stats-row">
-        <button type="button" class="icon-btn" id="soundBtn" title="आवाज़ चालू/बंद">🔊</button>
-        <button type="button" class="icon-btn" id="giftBtn" title="इनाम">🎁</button>
+
+      <div class="drawer-stats">
         <div class="stat-pill">🔥 <span id="streakCount">0</span></div>
         <div class="stat-pill xp">अंक <span id="xpCount">0</span></div>
         <div class="stat-pill coin">🪙 <span id="coinCount">0</span></div>
-        <button type="button" class="icon-btn" id="refreshBtn" title="ऐप रीफ्रेश">🔄</button>
-        <button type="button" class="icon-btn" id="logoutBtn" title="लॉगआउट">🚪</button>
       </div>
+
+      <button type="button" class="drawer-item" id="soundBtn"><span>आवाज़</span><span id="soundStateTxt">🔊 चालू</span></button>
+      <button type="button" class="drawer-item" id="giftBtn"><span>इनाम</span><span>🎁</span></button>
+      <button type="button" class="drawer-item" id="bellBtn"><span>सूचनाएं</span><span>🔔</span></button>
+      <button type="button" class="drawer-item" id="refreshBtn"><span>ऐप रीफ्रेश</span><span>🔄</span></button>
+      <button type="button" class="drawer-item danger" id="logoutBtn"><span>लॉगआउट</span><span>🚪</span></button>
+    </aside>
+  </div>
+
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="top-left">
+        <button type="button" class="icon-btn" id="menuBtn" title="मेनू">☰</button>
+        <div class="logo-wrap">
+          <img src="./logo.png?v=118" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
+        </div>
+        <span class="top-brand-txt">माइंड मास्टर</span>
+      </div>
+      <div class="top-user-chip" id="topUserChip">छात्र</div>
     </header>
 
     <section class="batch-banner">
@@ -402,9 +452,7 @@
     }
 
     const SUBJECTS = { "इतिहास": {}, "अंग्रेज़ी": {} };
-    HISTORY_CHAPTERS.forEach((ch, idx) => {
-      SUBJECTS["इतिहास"][ch] = build100(ch, idx === 0 ? CHAPTER_1_100_MCQS : []);
-    });
+    HISTORY_CHAPTERS.forEach((ch, idx) => { SUBJECTS["इतिहास"][ch] = build100(ch, idx === 0 ? CHAPTER_1_100_MCQS : []); });
     ENGLISH_CHAPTERS.forEach((ch) => { SUBJECTS["अंग्रेज़ी"][ch] = build100(ch, []); });
     SUBJECTS["भूगोल"] = { "अध्याय 1: मानव भूगोल": build100("अध्याय 1: मानव भूगोल", []) };
     SUBJECTS["राजनीति विज्ञान"] = { "अध्याय 1: शीत युद्ध": build100("अध्याय 1: शीत युद्ध", []) };
@@ -437,19 +485,14 @@
       }
     }
 
-    function getUsers() {
-      return JSON.parse(localStorage.getItem("mm_users_v1") || "{}");
-    }
-    function saveUsers(users) {
-      localStorage.setItem("mm_users_v1", JSON.stringify(users));
-    }
+    function getUsers() { return JSON.parse(localStorage.getItem("mm_users_v1") || "{}"); }
+    function saveUsers(users) { localStorage.setItem("mm_users_v1", JSON.stringify(users)); }
 
     let currentUser = localStorage.getItem("mm_active_user") || "";
     let xp = 0, coins = 0, streak = 0, historyLog = [];
 
     function loadUserData(username) {
-      const users = getUsers();
-      const rec = users[username] || {};
+      const rec = getUsers()[username] || {};
       xp = Number(rec.xp || 0);
       coins = Number(rec.coins || 0);
       streak = Number(rec.streak || 0);
@@ -459,13 +502,12 @@
     function syncStatsUI() {
       if (!currentUser) return;
       const users = getUsers();
-      users[currentUser] = {
-        ...(users[currentUser] || {}),
-        xp, coins, streak, history: historyLog.slice(0, 20)
-      };
+      users[currentUser] = { ...(users[currentUser] || {}), xp, coins, streak, history: historyLog.slice(0, 20) };
       saveUsers(users);
       document.getElementById("studentNameDisplay").textContent = currentUser;
       document.getElementById("footerName").textContent = currentUser;
+      document.getElementById("drawerUserName").textContent = currentUser;
+      document.getElementById("topUserChip").textContent = currentUser;
       document.getElementById("xpCount").textContent = xp;
       document.getElementById("coinCount").textContent = coins;
       document.getElementById("streakCount").textContent = streak;
@@ -474,11 +516,12 @@
     const loginGate = document.getElementById("loginGate");
     const appShell = document.getElementById("appShell");
     const loginError = document.getElementById("loginError");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
 
-    function showLoginError(msg) {
-      loginError.textContent = msg;
-      loginError.classList.remove("hidden");
-    }
+    function openDrawer() { playSfx("click"); drawerBackdrop.classList.remove("hidden"); }
+    function closeDrawer() { playSfx("click"); drawerBackdrop.classList.add("hidden"); }
+
+    function showLoginError(msg) { loginError.textContent = msg; loginError.classList.remove("hidden"); }
 
     function enterApp(username) {
       currentUser = username;
@@ -494,14 +537,10 @@
       e.preventDefault();
       const u = document.getElementById("loginUser").value.trim();
       const p = document.getElementById("loginPass").value;
-      if (!u || p.length < 4) {
-        return showLoginError("कृपया यूज़रनेम और कम से कम 4 अक्षर का पासवर्ड डालें।");
-      }
+      if (!u || p.length < 4) return showLoginError("कृपया यूज़रनेम और कम से कम 4 अक्षर का पासवर्ड डालें।");
       const users = getUsers();
       if (users[u]) {
-        if (users[u].password !== p) {
-          return showLoginError("ग़लत पासवर्ड! इस यूज़रनेम के लिए सही पासवर्ड डालें।");
-        }
+        if (users[u].password !== p) return showLoginError("ग़लत पासवर्ड! सही पासवर्ड डालें।");
       } else {
         users[u] = { password: p, xp: 0, coins: 0, streak: 0, history: [] };
         saveUsers(users);
@@ -512,6 +551,7 @@
 
     document.getElementById("logoutBtn").onclick = () => {
       playSfx("click");
+      drawerBackdrop.classList.add("hidden");
       localStorage.removeItem("mm_active_user");
       currentUser = "";
       document.getElementById("loginPass").value = "";
@@ -536,13 +576,8 @@
     function openLeaderboard() {
       playSfx("click");
       const users = getUsers();
-      const list = Object.keys(users)
-        .map(name => ({ name, xp: Number(users[name].xp || 0) }))
-        .sort((a, b) => b.xp - a.xp);
-
-      const rows = list.map((item, i) =>
-        `<div class="lb-row"><span>#${i + 1} ${item.name}</span><span>${item.xp} XP</span></div>`
-      ).join("");
+      const list = Object.keys(users).map(name => ({ name, xp: Number(users[name].xp || 0) })).sort((a, b) => b.xp - a.xp);
+      const rows = list.map((item, i) => `<div class="lb-row"><span>#${i + 1} ${item.name}</span><span>${item.xp} XP</span></div>`).join("");
       showPanel("लीडरबोर्ड (XP के अनुसार)", `
         <div class="stack">${rows || `<div class="lb-row"><span>#1 ${currentUser}</span><span>${xp} XP</span></div>`}</div>
         <p class="lb-note">यहाँ कोई बॉट नहीं है; जो भी इस डिवाइस पर लॉगिन करके क्विज़ खेलेगा, उसी का XP दिखेगा।</p>
@@ -579,7 +614,6 @@
       const item = qList[qIdx];
       const picked = userAnswers[qIdx];
       const attemptedCount = userAnswers.filter(v => v !== null).length;
-
       showPanel(`${curSub} • ${curCh}`, `
         <div class="q-meta">
           <span>प्रश्न ${qIdx + 1}/${qList.length}</span>
@@ -606,16 +640,12 @@
         else if (pick === qList[i].ans) correct += 1;
         else wrong += 1;
       }
-
-      const earnedXp = correct * 10;
-      const earnedCoins = correct * 2;
-      xp += earnedXp;
-      coins += earnedCoins;
+      const earnedXp = correct * 10, earnedCoins = correct * 2;
+      xp += earnedXp; coins += earnedCoins;
       if (correct > 0) streak = Math.max(streak, 1);
       historyLog.unshift(`${curSub} (${curCh}) — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
       syncStatsUI();
       playSfx(correct >= wrong ? "correct" : "wrong");
-
       showPanel("अंतिम परिणाम", `
         <div class="result-grid">
           <div class="res-box ok"><div class="res-num">${correct}</div><div class="res-lbl">सही</div></div>
@@ -638,27 +668,11 @@
       if (subBtn) { playSfx("click"); return openChapters(decodeURIComponent(subBtn.dataset.sub)); }
       const qBtn = e.target.closest("[data-qsub]");
       if (qBtn) return startQuiz(decodeURIComponent(qBtn.dataset.qsub), decodeURIComponent(qBtn.dataset.qch));
-
       const optBtn = e.target.closest("[data-pick]");
-      if (optBtn) {
-        playSfx("click");
-        userAnswers[qIdx] = Number(optBtn.dataset.pick);
-        renderQuestion();
-        return;
-      }
-
+      if (optBtn) { playSfx("click"); userAnswers[qIdx] = Number(optBtn.dataset.pick); renderQuestion(); return; }
       if (e.target.id === "prevQBtn" && qIdx > 0) { playSfx("click"); qIdx -= 1; renderQuestion(); }
-      if (e.target.id === "skipQBtn") {
-        playSfx("click");
-        userAnswers[qIdx] = null;
-        if (qIdx + 1 < qList.length) qIdx += 1;
-        renderQuestion();
-      }
-      if (e.target.id === "nextQBtn") {
-        playSfx("click");
-        if (qIdx + 1 < qList.length) qIdx += 1;
-        renderQuestion();
-      }
+      if (e.target.id === "skipQBtn") { playSfx("click"); userAnswers[qIdx] = null; if (qIdx + 1 < qList.length) qIdx += 1; renderQuestion(); }
+      if (e.target.id === "nextQBtn") { playSfx("click"); if (qIdx + 1 < qList.length) qIdx += 1; renderQuestion(); }
       if (e.target.id === "submitQuizBtn") submitQuiz();
       if (e.target.id === "openLbFromRes") openLeaderboard();
       if (e.target.id === "backChBtn") { playSfx("click"); openChapters(curSub); }
@@ -666,7 +680,7 @@
 
     async function hardRefreshApp(btnEl) {
       playSfx("click");
-      if (btnEl) { btnEl.classList.add("spinning"); btnEl.textContent = "⏳"; btnEl.disabled = true; }
+      if (btnEl) { btnEl.classList.add("spinning"); btnEl.disabled = true; }
       try {
         if ("serviceWorker" in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
@@ -682,20 +696,24 @@
       location.replace(u.toString());
     }
 
+    document.getElementById("menuBtn").onclick = openDrawer;
+    document.getElementById("closeDrawerBtn").onclick = closeDrawer;
+    drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) closeDrawer(); });
+
     document.getElementById("soundBtn").onclick = () => {
       soundEnabled = !soundEnabled;
-      document.getElementById("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("soundStateTxt").textContent = soundEnabled ? "🔊 चालू" : "🔇 बंद";
       if (soundEnabled) playSfx("click");
     };
     document.getElementById("refreshBtn").onclick = function () { hardRefreshApp(this); };
     document.getElementById("mmHardRefresh").onclick = function () { hardRefreshApp(this); };
 
     document.getElementById("panelClose").onclick = () => { playSfx("click"); panel.classList.add("hidden"); };
-    document.getElementById("menuBtn").onclick = openSubjects;
     document.getElementById("qClasses").onclick = openSubjects;
     document.getElementById("qTests").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
     document.getElementById("qDoubts").onclick = openLeaderboard;
-    document.getElementById("giftBtn").onclick = () => { playSfx("click"); showPanel("इनाम", `<p style="color:#fde047;">टेस्ट सबमिट करें और XP बढ़ाकर लीडरबोर्ड में ऊपर आएं!</p>`); };
+    document.getElementById("giftBtn").onclick = () => { closeDrawer(); showPanel("इनाम", `<p style="color:#fde047;">टेस्ट सबमिट करें और XP बढ़ाकर लीडरबोर्ड में ऊपर आएं!</p>`); };
+    document.getElementById("bellBtn").onclick = () => { closeDrawer(); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">सभी कंट्रोल अब बाएँ मेनू (☰) में हैं।</p>`); };
     document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("बैच जानकारी", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
     document.getElementById("zBatches").onclick = openSubjects;
     document.getElementById("zDownloads").onclick = openLeaderboard;
