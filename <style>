@@ -1,0 +1,70 @@
+/* Logo ke charon taraf spinning ring */
+.logo-wrap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+
+.logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #fde047,
+    #38bdf8,
+    #a855f7,
+    transparent 70%,
+    #fde047
+  );
+  animation: mmSpinRing 2.6s linear infinite;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+
+.logo-wrap .logo-mini {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+@keyframes mmSpinRing {
+  to { transform: rotate(360deg); }
+}
+
+/* Bottom nav ke upar baayein se daayein jaati hui light line */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.bottom-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, #fde047, #38bdf8, transparent);
+  animation: mmNavSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 60;
+}
+
+@keyframes mmNavSweep {
+  0%   { left: -35%; opacity: 0.2; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: 105%; opacity: 0.2; }
+}
