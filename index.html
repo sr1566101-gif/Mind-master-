@@ -1,297 +1,102 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mind Master - 12th Arts</title>
-  <meta name="theme-color" content="#070b16" />
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
-    }
-    html, body {
-      background: #070b16;
-      color: #f8fafc;
-      min-height: 100vh;
-      padding-bottom: 90px;
-      overscroll-behavior: none;
-    }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 14px; background: #0d1220; border-bottom: 1px solid #1e293b;
-      position: sticky; top: 0; z-index: 40;
-    }
-    .brand { font-size: 15px; font-weight: 900; color: #fde047; }
-    .stats { display: flex; gap: 6px; }
-    .pill {
-      background: #141c31; border: 1px solid #334155; border-radius: 999px;
-      padding: 4px 9px; font-size: 12px; font-weight: 800; color: #f8fafc;
-    }
-    .pill.xp { border-color: #6366f1; color: #c7d2fe; }
-    .pill.coin { border-color: #d4af37; color: #fde047; }
-    .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px; }
-    .card {
-      background: linear-gradient(145deg, #171b2b, #0e1320);
-      border: 1.5px solid #d4af37; border-radius: 16px; padding: 14px; margin-bottom: 14px;
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: center; }
-    .tag {
-      background: #064e3b; color: #6ee7b7; border: 1px solid #10b981;
-      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    }
-    .name { font-size: 19px; font-weight: 800; margin-top: 8px; }
-    .meta { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
-    .panel {
-      background: #10182c; border: 1px solid #28385c; border-radius: 16px; padding: 14px;
-    }
-    .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .title { font-size: 15px; font-weight: 800; color: #fde047; }
-    .btn {
-      background: #172554; color: #fde047; border: 1px solid #d4af37;
-      border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .stack { display: flex; flex-direction: column; gap: 8px; }
-    .row {
-      width: 100%; background: #15213d; border: 1px solid #334155; color: #f8fafc;
-      padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
-    }
-    .badge {
-      background: #2b2109; border: 1px solid #d4af37; color: #fde047;
-      font-size: 11px; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-    }
-    .qmeta { display: flex; justify-content: space-between; font-size: 12px; color: #fde047; font-weight: 700; margin-bottom: 10px; }
-    .qtext { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; }
-    .opt {
-      width: 100%; background: #0b1224; border: 1.5px solid #334155; color: #f8fafc;
-      padding: 12px; border-radius: 12px; margin-bottom: 8px; text-align: left; font-size: 14px; cursor: pointer;
-    }
-    .opt.ok { background: #14532d; border-color: #22c55e; }
-    .opt.no { background: #7f1d1d; border-color: #ef4444; }
-    .next {
-      width: 100%; background: #d4af37; color: #070b16; border: none;
-      padding: 12px; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; display: none;
-    }
-    .nav {
-      position: fixed; left: 0; right: 0; bottom: 0; background: #0d1220;
-      border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 9px 4px 11px; z-index: 50;
-    }
-    .nav button {
-      background: none; border: none; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .nav button.active { color: #fde047; }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">Mind Master</div>
-    <div class="stats">
-      <div class="pill">🔥 <span id="streak">0</span></div>
-      <div class="pill xp">XP <span id="xp">515</span></div>
-      <div class="pill coin">🪙 <span id="coins">74</span></div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="card">
-      <div class="card-top">
-        <div class="title">Mind Master Pass</div>
-        <div class="tag">Verified ✓</div>
-      </div>
-      <div class="name">Suman Roy</div>
-      <div class="meta">Bihar Board 12th Arts • Lakshya 450/500</div>
-    </div>
-
-    <section class="panel">
-      <div class="head">
-        <div class="title" id="panelTitle">History - Chapters</div>
-        <button type="button" class="btn" id="subjectsBtn">Subjects</button>
-      </div>
-      <div id="panelBody"></div>
-    </section>
-  </main>
-
-  <nav class="nav">
-    <button type="button" class="active" id="tabHistory">History</button>
-    <button type="button" id="tabSubjects">Subjects</button>
-    <button type="button" id="tabCh1">Ch 1 Quiz</button>
-    <button type="button" id="tabReset">Reset SW</button>
-  </nav>
-
-  <script>
-    const HARAPPA_SEED = [
-      { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
-      { q: "हड़प्पा किस नदी के किनारे स्थित है?", options: ["सिंधु", "रावी", "सतलज", "व्यास"], ans: 1 },
-      { q: "हड़प्पा उत्खनन का नेतृत्व किसने किया था?", options: ["राखलदास बनर्जी", "दयाराम साहनी", "जॉन मार्शल", "आर. एस. बिष्ट"], ans: 1 },
-      { q: "मोहनजोदड़ो की खोज किसने की थी?", options: ["दयाराम साहनी", "राखलदास बनर्जी", "माधोस्वरूप वत्स", "रंगनाथ राव"], ans: 1 },
-      { q: "मोहनजोदड़ो किस वर्ष खोजा गया था?", options: ["1920", "1921", "1922", "1925"], ans: 2 },
-      { q: "‘मोहनजोदड़ो’ का शाब्दिक अर्थ क्या है?", options: ["जीवितों का टीला", "मृतकों का टीला", "पवित्र नगर", "बंदरगाह"], ans: 1 },
-      { q: "लोथल किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"], ans: 1 },
-      { q: "कालीबंगा किस राज्य में स्थित है?", options: ["गुजरात", "राजस्थान", "हरियाणा", "उत्तर प्रदेश"], ans: 1 },
-      { q: "धौलावीरा किस विशेषता के लिए प्रसिद्ध है?", options: ["जल प्रबंधन", "लोहे के औजार", "सिक्के", "मंदिर"], ans: 0 },
-      { q: "हड़प्पा लिपि कैसी थी?", options: ["वर्णमाला", "भावचित्रात्मक", "ब्राह्मी", "खरोष्ठी"], ans: 1 }
-    ];
-
-    const HISTORY_TITLES = [
-      "Chapter 1: Harappa Sabhyata",
-      "Chapter 2: Raja, Kisan aur Nagar",
-      "Chapter 3: Bandhutva, Jati tatha Varg",
-      "Chapter 4: Vicharak, Vishwas aur Imaraten",
-      "Chapter 5: Yatriyon ke Nazariye",
-      "Chapter 6: Bhakti-Sufi Paramparayen",
-      "Chapter 7: Ek Samrajya ki Rajdhani: Vijayanagar",
-      "Chapter 8: Kisan, Zamindar aur Rajya",
-      "Chapter 9: Shasak aur Itivritta",
-      "Chapter 10: Upniveshvad aur Dehat",
-      "Chapter 11: Vidrohi aur Rajya",
-      "Chapter 12: Aupaniveshik Shahar",
-      "Chapter 13: Mahatma Gandhi aur Rashtriya Andolan",
-      "Chapter 14: Vibhajan ko Samajhna",
-      "Chapter 15: Samvidhan ka Nirman"
-    ];
-
-    function build100(title, seed) {
-      const list = seed.slice(0, 100);
-      const topic = title.split(": ")[1] || title;
-      for (let i = list.length; i < 100; i++) {
-        list.push({
-          q: `${title} — प्रश्न ${i + 1}: ${topic} से जुड़ा मुख्य ऐतिहासिक स्रोत क्या है?`,
-          options: ["अभिलेख व साहित्य", "शेयर बाज़ार चार्ट", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
-          ans: 0
-        });
-      }
-      return list;
-    }
-
-    const SUBJECTS = { History: {} };
-    HISTORY_TITLES.forEach((ch, idx) => {
-      SUBJECTS.History[ch] = build100(ch, idx === 0 ? HARAPPA_SEED : []);
-    });
-    SUBJECTS["Geography"] = { "Chapter 1: Manav Bhugol": build100("Chapter 1: Manav Bhugol", []) };
-    SUBJECTS["Political Science"] = { "Chapter 1: Sheet Yuddh": build100("Chapter 1: Sheet Yuddh", []) };
-    SUBJECTS["Hindi"] = { "Chapter 1: Baatcheet": build100("Chapter 1: Baatcheet", []) };
-
-    let xp = 515, coins = 74, streak = 0;
-    let curSub = "History", curCh = HISTORY_TITLES[0], qList = [], qIdx = 0, score = 0, locked = false;
-
-    const panelTitle = document.getElementById("panelTitle");
-    const panelBody = document.getElementById("panelBody");
-
-    function renderSubjects() {
-      panelTitle.textContent = "All Subjects";
-      panelBody.innerHTML = `<div class="stack">${
-        Object.keys(SUBJECTS).map(sub =>
-          `<button type="button" class="row" data-sub="${encodeURIComponent(sub)}">
-            <span>${sub}</span><span class="badge">${Object.keys(SUBJECTS[sub]).length} Chapters</span>
-          </button>`
-        ).join("")
-      }</div>`;
-    }
-
-    function renderChapters(sub) {
-      curSub = sub;
-      const map = SUBJECTS[sub] || {};
-      panelTitle.textContent = `${sub} - Chapters`;
-      panelBody.innerHTML = `<div class="stack">${
-        Object.keys(map).map(ch =>
-          `<button type="button" class="row" data-qsub="${encodeURIComponent(sub)}" data-qch="${encodeURIComponent(ch)}">
-            <span>📘 ${ch}</span><span class="badge">${map[ch].length} Qs</span>
-          </button>`
-        ).join("")
-      }</div>`;
-    }
-
-    function startQuiz(sub, ch) {
-      curSub = sub;
-      curCh = ch;
-      qList = (SUBJECTS[sub] && SUBJECTS[sub][ch]) ? SUBJECTS[sub][ch] : [];
-      qIdx = 0;
-      score = 0;
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      locked = false;
-      const item = qList[qIdx];
-      panelTitle.textContent = `${curSub} • ${curCh}`;
-      panelBody.innerHTML = `
-        <div class="qmeta"><span>Q ${qIdx + 1}/${qList.length}</span><span>Score: ${score}</span></div>
-        <div class="qtext">${item.q}</div>
-        <div id="opts">${item.options.map((o, i) =>
-          `<button type="button" class="opt" data-pick="${i}" data-ans="${item.ans}">${String.fromCharCode(65 + i)}) ${o}</button>`
-        ).join("")}</div>
-        <button type="button" class="next" id="nextBtn">${qIdx + 1 < qList.length ? "Agla Prashn →" : "Result Dekho"}</button>
-      `;
-    }
-
-    panelBody.addEventListener("click", (e) => {
-      const subBtn = e.target.closest("[data-sub]");
-      if (subBtn) return renderChapters(decodeURIComponent(subBtn.dataset.sub));
-
-      const qBtn = e.target.closest("[data-qsub]");
-      if (qBtn) return startQuiz(decodeURIComponent(qBtn.dataset.qsub), decodeURIComponent(qBtn.dataset.qch));
-
-      const optBtn = e.target.closest("[data-pick]");
-      if (optBtn && !locked) {
-        locked = true;
-        const chosen = Number(optBtn.dataset.pick);
-        const right = Number(optBtn.dataset.ans);
-        const all = Array.from(panelBody.querySelectorAll(".opt"));
-        all.forEach(b => b.disabled = true);
-
-        if (chosen === right) {
-          optBtn.classList.add("ok");
-          score += 1;
-          xp += 10;
-          coins += 2;
-          streak = Math.max(streak, 1);
-          document.getElementById("xp").textContent = xp;
-          document.getElementById("coins").textContent = coins;
-          document.getElementById("streak").textContent = streak;
-        } else {
-          optBtn.classList.add("no");
-          if (all[right]) all[right].classList.add("ok");
-        }
-        document.getElementById("nextBtn").style.display = "block";
-        return;
-      }
-
-      if (e.target.id === "nextBtn") {
-        if (qIdx + 1 < qList.length) {
-          qIdx += 1;
-          renderQuestion();
-        } else {
-          panelTitle.textContent = "Quiz Complete";
-          panelBody.innerHTML = `
-            <p style="font-size:16px;font-weight:800;margin-bottom:12px;">Score: ${score}/${qList.length} • XP: ${xp}</p>
-            <button type="button" class="btn" id="backCh">← Chapters</button>
-          `;
-        }
-      }
-
-      if (e.target.id === "backCh") renderChapters(curSub);
-    });
-
-    document.getElementById("subjectsBtn").onclick = renderSubjects;
-    document.getElementById("tabHistory").onclick = () => renderChapters("History");
-    document.getElementById("tabSubjects").onclick = renderSubjects;
-    document.getElementById("tabCh1").onclick = () => startQuiz("History", HISTORY_TITLES[0]);
-    document.getElementById("tabReset").onclick = async () => {
-      if ("serviceWorker" in navigator) {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        for (const r of regs) await r.unregister();
-      }
-      location.replace(location.pathname + "?v=" + Date.now());
-    };
-
-    renderChapters("History");
-  </script>
-</body>
-</html>
+const CHAPTER_1_100_MCQS = [
+  { q: "1. हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
+  { q: "2. हड़प्पा किस नदी के किनारे स्थित है?", options: ["सिंधु", "रावी", "सतलज", "व्यास"], ans: 1 },
+  { q: "3. हड़प्पा सभ्यता के उत्खनन का नेतृत्व किसने किया था?", options: ["राखलदास बनर्जी", "दयाराम साहनी", "जॉन मार्शल", "आर. एस. बिष्ट"], ans: 1 },
+  { q: "4. मोहनजोदड़ो की खोज किसने की थी?", options: ["दयाराम साहनी", "राखलदास बनर्जी", "माधोस्वरूप वत्स", "रंगनाथ राव"], ans: 1 },
+  { q: "5. मोहनजोदड़ो किस वर्ष खोजा गया था?", options: ["1920", "1921", "1922", "1925"], ans: 2 },
+  { q: "6. मोहनजोदड़ो किस नदी के तट पर स्थित है?", options: ["रावी", "सिंधु", "घग्गर", "चिनाब"], ans: 1 },
+  { q: "7. ‘मोहनजोदड़ो’ का शाब्दिक अर्थ क्या है?", options: ["जीवितों का टीला", "मृतकों का टीला", "पवित्र नगर", "बंदरगाह शहर"], ans: 1 },
+  { q: "8. सिंधु घाटी सभ्यता किस प्रकार की सभ्यता थी?", options: ["ग्रामीण", "नगरीय", "पाषाणकालीन", "वैदिक"], ans: 1 },
+  { q: "9. हड़प्पा सभ्यता का काल सामान्यतः क्या माना जाता है?", options: ["3500-2600 ई.पू.", "2600-1900 ई.पू.", "1500-1000 ई.पू.", "1000-600 ई.पू."], ans: 1 },
+  { q: "10. सिंधु घाटी सभ्यता में सबसे पहले किस स्थल की खोज हुई?", options: ["मोहनजोदड़ो", "लोथल", "हड़प्पा", "कालीबंगा"], ans: 2 },
+  { q: "11. भारतीय पुरातत्व के जनक के रूप में किसे जाना जाता है?", options: ["मार्टिमर व्हीलर", "अलेक्जेंडर कनिंघम", "जॉन मार्शल", "एस. आर. राव"], ans: 1 },
+  { q: "12. ASI के महानिदेशक जिनके समय हड़प्पा-मोहनजोदड़ो की घोषणा हुई?", options: ["कनिंघम", "जॉन मार्शल", "दयाराम साहनी", "आर. ई. एम. व्हीलर"], ans: 1 },
+  { q: "13. कालीबंगा किस राज्य में स्थित है?", options: ["गुजरात", "राजस्थान", "हरियाणा", "पंजाब"], ans: 1 },
+  { q: "14. कालीबंगा का अर्थ क्या है?", options: ["लाल ईंटें", "काली चूड़ियाँ", "सफेद पत्थर", "अनाज कोठार"], ans: 1 },
+  { q: "15. लोथल किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "महाराष्ट्र", "उत्तर प्रदेश"], ans: 1 },
+  { q: "16. लोथल किस लिए प्रसिद्ध था?", options: ["विशाल स्नानागार", "गोदीवाड़ा (बंदरगाह)", "अग्निकुंड", "रथ के अवशेष"], ans: 1 },
+  { q: "17. धौलावीरा किस राज्य में स्थित है?", options: ["पंजाब", "गुजरात", "हरियाणा", "बिहार"], ans: 1 },
+  { q: "18. धौलावीरा किस विशेषता के लिए जाना जाता है?", options: ["जल प्रबंधन प्रणाली", "कांसे की नर्तकी", "धान की भूसी", "विशाल हल"], ans: 0 },
+  { q: "19. राखीगढ़ी किस राज्य में स्थित है?", options: ["राजस्थान", "हरियाणा", "गुजरात", "हिमाचल प्रदेश"], ans: 1 },
+  { q: "20. भारत में सिंधु घाटी सभ्यता का सबसे बड़ा स्थल कौन-सा है?", options: ["हड़प्पा", "मोहनजोदड़ो", "राखीगढ़ी", "लोथल"], ans: 2 },
+  { q: "21. चन्हूदड़ो किस नदी के किनारे स्थित था?", options: ["रावी", "सिंधु", "सरस्वती", "भोगवा"], ans: 1 },
+  { q: "22. मनके बनाने का कारखाना कहाँ मिला है?", options: ["कालीबंगा", "चन्हूदड़ो और लोथल", "रोपड़", "आलमगीरपुर"], ans: 1 },
+  { q: "23. बनावली किस राज्य में स्थित है?", options: ["गुजरात", "हरियाणा", "राजस्थान", "उत्तर प्रदेश"], ans: 1 },
+  { q: "24. मिट्टी से बने हल का मॉडल कहाँ से मिला है?", options: ["लोथल", "बनावली", "मोहनजोदड़ो", "सुतकागेंडोर"], ans: 1 },
+  { q: "25. रोपड़ किस नदी के किनारे स्थित है?", options: ["सतलज", "सिंधु", "रावी", "झेलम"], ans: 0 },
+  { q: "26. आलमगीरपुर किस राज्य में है?", options: ["हरियाणा", "उत्तर प्रदेश", "पंजाब", "गुजरात"], ans: 1 },
+  { q: "27. हड़प्पा सभ्यता का सबसे पूर्वी स्थल कौन-सा है?", options: ["मांडा", "दैमाबाद", "आलमगीरपुर", "सुतकागेंडोर"], ans: 2 },
+  { q: "28. हड़प्पा सभ्यता का सबसे दक्षिणी स्थल कौन-सा है?", options: ["लोथल", "दैमाबाद", "रंगपुर", "सुरकोटदा"], ans: 1 },
+  { q: "29. हड़प्पा सभ्यता का सबसे उत्तरी स्थल कौन-सा है?", options: ["रोपड़", "मांडा", "राखीगढ़ी", "कालीबंगा"], ans: 1 },
+  { q: "30. हड़प्पा सभ्यता का सबसे पश्चिमी स्थल कौन-सा है?", options: ["बालाकोट", "सुतकागेंडोर", "मेहरगढ़", "अमरी"], ans: 1 },
+  { q: "31. विशाल स्नानागार किस स्थल से मिला है?", options: ["हड़प्पा", "मोहनजोदड़ो", "कालीबंगा", "धौलावीरा"], ans: 1 },
+  { q: "32. अन्नागार (विशाल अनाज कोठार) कहाँ पाया गया है?", options: ["हड़प्पा और मोहनजोदड़ो", "केवल लोथल", "केवल रोपड़", "केवल सुरकोटदा"], ans: 0 },
+  { q: "33. कांसे की नर्तकी की मूर्ति कहाँ मिली है?", options: ["हड़प्पा", "मोहनजोदड़ो", "चन्हूदड़ो", "बनावली"], ans: 1 },
+  { q: "34. पशुपति शिव की मुहर कहाँ से प्राप्त हुई है?", options: ["लोथल", "मोहनजोदड़ो", "कालीबंगा", "राखीगढ़ी"], ans: 1 },
+  { q: "35. हड़प्पा की मुहरें मुख्यतः किससे बनी होती थीं?", options: ["लोहा", "सेलखड़ी (Steatite)", "तांबा", "सोना"], ans: 1 },
+  { q: "36. हड़प्पा लिपि कैसी थी?", options: ["वर्णमाला आधारित", "भावचित्रात्मक (Pictographic)", "ब्राह्मी", "खरोष्ठी"], ans: 1 },
+  { q: "37. हड़प्पा लिपि लिखने की दिशा क्या थी?", options: ["बाएँ से दाएँ", "दाएँ से बाएँ", "ऊपर से नीचे", "नीचे से ऊपर"], ans: 1 },
+  { q: "38. क्या हड़प्पा लिपि को अब तक पढ़ा जा सका है?", options: ["हाँ, पूरी तरह", "नहीं, अभी तक अपठित है", "केवल मुहरों की", "केवल सिक्कों की"], ans: 1 },
+  { q: "39. हड़प्पा सभ्यता में किस धातु का प्रयोग नहीं होता था?", options: ["तांबा", "कांसा", "लोहा", "सोना"], ans: 2 },
+  { q: "40. हड़प्पा सभ्यता किस युग से संबंधित है?", options: ["पुरापाषाण युग", "कांस्य युग", "लौह युग", "नवपाषाण युग"], ans: 1 },
+  { q: "41. हड़प्पावासी किस फसल के उत्पादन में सबसे आगे थे?", options: ["गेहूँ और जौ", "कपास", "चावल", "गन्ना"], ans: 1 },
+  { q: "42. यूनानी लोग कपास को क्या कहते थे?", options: ["सिंडोन", "कॉटन", "मेलुहा", "दिलमून"], ans: 0 },
+  { q: "43. मेसोपोटामिया के अभिलेखों में सिंधु क्षेत्र के लिए किस नाम का प्रयोग हुआ है?", options: ["मगन", "मेलुहा", "दिलमून", "सुमेर"], ans: 1 },
+  { q: "44. जूते हुए खेत के प्रमाण कहाँ से मिले हैं?", options: ["लोथल", "कालीबंगा", "मोहनजोदड़ो", "हड़प्पा"], ans: 1 },
+  { q: "45. अग्निकुंड (यज्ञ वेदी) के साक्ष्य कहाँ मिले हैं?", options: ["कालीबंगा और लोथल", "हड़प्पा और रोपड़", "मांडा और दैमाबाद", "बनावली और राखीगढ़ी"], ans: 0 },
+  { q: "46. हड़प्पा सभ्यता की सड़कें एक-दूसरे को किस कोण पर काटती थीं?", options: ["45°", "60°", "90° (समकोण)", "30°"], ans: 2 },
+  { q: "47. हड़प्पा की ईंटों का अनुपात क्या था?", options: ["1:2:3", "1:2:4", "2:3:4", "1:3:5"], ans: 1 },
+  { q: "48. हड़प्पा सभ्यता में जल निकासी व्यवस्था कैसी थी?", options: ["खुली और अव्यवस्थित", "ढकी हुई और उन्नत", "केवल लकड़ी की", "नहीं थी"], ans: 1 },
+  { q: "49. किस स्थान से युग्म शवाधान के प्रमाण मिले हैं?", options: ["लोथल", "हड़प्पा", "मांडा", "आलमगीरपुर"], ans: 0 },
+  { q: "50. हड़प्पा में बाट किस अनुपात में थे?", options: ["दशमलव प्रणाली", "16 के गुणज में", "केवल 5 के गुणज में", "कोई नियम नहीं था"], ans: 1 },
+  { q: "51. ‘द स्टोरी ऑफ इंडियन आर्कियोलॉजी’ किसकी पुस्तक है?", options: ["जॉन मार्शल", "एस. एन. राव", "दयाराम साहनी", "आर. एस. शर्मा"], ans: 1 },
+  { q: "52. सुरकोटदा किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "पंजाब", "हरियाणा"], ans: 1 },
+  { q: "53. घोड़े की अस्थियों के अवशेष कहाँ से मिलने का उल्लेख है?", options: ["सुरकोटदा", "हड़प्पा", "कालीबंगा", "मोहनजोदड़ो"], ans: 0 },
+  { q: "54. रंगपुर किस नदी के किनारे स्थित है?", options: ["मादर", "रावी", "सिंधु", "सतलज"], ans: 0 },
+  { q: "55. कोतदीजी किस क्षेत्र में स्थित है?", options: ["सिंध (पाकिस्तान)", "गुजरात", "राजस्थान", "हरियाणा"], ans: 0 },
+  { q: "56. हड़प्पा के लोग किस पशु से परिचित नहीं थे?", options: ["बैल", "गाय", "शेर", "हाथी"], ans: 2 },
+  { q: "57. मातृदेवी की पूजा के प्रमाण किस आधार पर मिलते हैं?", options: ["ताम्रपत्र", "टेराकोटा मूर्तियाँ", "शिलालेख", "सिक्के"], ans: 1 },
+  { q: "58. हड़प्पा संस्कृति में किस वृक्ष की पूजा होती थी?", options: ["बरगद", "पीपल", "नीम", "आम"], ans: 1 },
+  { q: "59. हड़प्पा सभ्यता के पतन का सर्वाधिक मान्य कारण क्या है?", options: ["विदेशी आक्रमण", "बाढ़ व जलवायु परिवर्तन", "भूकंप", "महामारी"], ans: 1 },
+  { q: "60. मोहनजोदड़ो के कितने मुख्य भाग थे?", options: ["एक", "दो (गढ़ और निचला शहर)", "तीन", "चार"], ans: 1 },
+  { q: "61. हड़प्पा में ‘R-37’ क्या है?", options: ["एक मुहर", "कब्रिस्तान", "अन्नागार", "सड़क"], ans: 1 },
+  { q: "62. किस मुहर पर नाव का चित्र मिला है?", options: ["मोहनजोदड़ो", "लोथल", "कालीबंगा", "राखीगढ़ी"], ans: 0 },
+  { q: "63. लाजवर्द मणि का आयात कहाँ से होता था?", options: ["बदख्शां (अफगानिस्तान)", "दक्षिण भारत", "बंगाल", "असम"], ans: 0 },
+  { q: "64. तांबे का आयात मुख्यतः कहाँ से किया जाता था?", options: ["खेतड़ी (राजस्थान)", "केरल", "ओडिशा", "बिहार"], ans: 0 },
+  { q: "65. सोने का आयात कहाँ से होता था?", options: ["दक्षिण भारत (कर्नाटक)", "पंजाब", "कश्मीर", "गुजरात"], ans: 0 },
+  { q: "66. हड़प्पा सभ्यता में व्यापार किस माध्यम से होता था?", options: ["कागज के नोट", "वस्तु विनिमय प्रणाली", "चांदी के सिक्के", "सोने के सिक्के"], ans: 1 },
+  { q: "67. सिंधु सभ्यता के लोग किस खेल से परिचित थे?", options: ["क्रिकेट", "पासा / शतरंज जैसे खेल", "हॉकी", "पोलो"], ans: 1 },
+  { q: "68. घरों के दरवाजे सामान्यतः कहाँ खुलते थे?", options: ["मुख्य सड़क पर", "पीछे की गली में", "छत पर", "किसी ओर नहीं"], ans: 1 },
+  { q: "69. किस स्थल के घर सीधे मुख्य सड़क पर खुलते थे?", options: ["मोहनजोदड़ो", "हड़प्पा", "लोथल", "कालीबंगा"], ans: 2 },
+  { q: "70. हड़प्पा सभ्यता की आकृति कैसी थी?", options: ["वर्गाकार", "त्रिभुजाकार", "वृत्ताकार", "आयताकार"], ans: 1 },
+  { q: "71. हड़प्पा सभ्यता का कुल क्षेत्रफल लगभग कितना था?", options: ["5 लाख वर्ग किमी", "12.99 लाख वर्ग किमी", "20 लाख वर्ग किमी", "3 लाख वर्ग किमी"], ans: 1 },
+  { q: "72. ‘हड़प्पा सभ्यता’ नाम किसने दिया?", options: ["जॉन मार्शल", "दयाराम साहनी", "कनिंघम", "व्हीलर"], ans: 0 },
+  { q: "73. प्रथम बार ‘सिंधु सभ्यता’ शब्द किसने प्रयोग किया?", options: ["जॉन मार्शल", "राखलदास बनर्जी", "मार्टिमर व्हीलर", "एस. आर. राव"], ans: 0 },
+  { q: "74. ‘तांबे का रथ’ कहाँ से मिला है?", options: ["लोथल", "दैमाबाद", "हड़प्पा", "कालीबंगा"], ans: 1 },
+  { q: "75. बालाकोट और बालाथल किससे जुड़े हैं?", options: ["वैदिक काल", "हड़प्पा संस्कृति", "मौर्य काल", "गुप्त काल"], ans: 1 },
+  { q: "76. ‘सीटाडेल’ (दुर्ग) किस दिशा में होता था?", options: ["पूर्व", "पश्चिम", "उत्तर", "दक्षिण"], ans: 1 },
+  { q: "77. चन्हूदड़ो की खोज किसने की थी?", options: ["एन. जी. मजूमदार", "दयाराम साहनी", "बी. बी. लाल", "के. एन. दीक्षित"], ans: 0 },
+  { q: "78. बनावली का उत्खनन किसने किया था?", options: ["आर. एस. बिष्ट", "जॉन मार्शल", "राखलदास बनर्जी", "व्हीलर"], ans: 0 },
+  { q: "79. धौलावीरा की खोज किसने की थी?", options: ["जगपति जोशी", "दयाराम साहनी", "माधोस्वरूप वत्स", "बी. के. थापर"], ans: 0 },
+  { q: "80. कालीबंगा के उत्खनन से कौन जुड़े थे?", options: ["बी. बी. लाल और बी. के. थापर", "दयाराम साहनी", "जॉन मार्शल", "कनिंघम"], ans: 0 },
+  { q: "81. लोथल की खोज किसने की थी?", options: ["एस. आर. राव", "आर. एस. बिष्ट", "एन. जी. मजूमदार", "व्हीलर"], ans: 0 },
+  { q: "82. ‘विशाल अन्नागार’ कितने पंक्तियों में था?", options: ["2 पंक्तियों में", "4 पंक्तियों में", "1 पंक्ति में", "8 पंक्तियों में"], ans: 0 },
+  { q: "83. मोहनजोदड़ो के स्नानागार का आकार लगभग क्या था?", options: ["11.88m x 7.01m", "5m x 3m", "20m x 15m", "8m x 4m"], ans: 0 },
+  { q: "84. ‘स्वास्तिक’ चिह्न किसकी देन माना जाता है?", options: ["मौर्य सभ्यता", "सिंधु घाटी सभ्यता", "कुषाण काल", "गुप्त काल"], ans: 1 },
+  { q: "85. हड़प्पा के लोग किससे परिचित थे?", options: ["केवल लोहा", "लेखन कला", "इस्पात", "कागज"], ans: 1 },
+  { q: "86. ‘फायन्स’ का उपयोग किस लिए होता था?", options: ["हथियार", "छोटे पात्र व आभूषण", "नाव", "ईंट"], ans: 1 },
+  { q: "87. मुहरों पर सर्वाधिक किस पशु का चित्र मिलता है?", options: ["गाय", "एकश्रृंगी बैल", "घोड़ा", "ऊँट"], ans: 1 },
+  { q: "88. दो फसलों के साक्ष्य कहाँ से मिले हैं?", options: ["कालीबंगा", "लोथल", "रोपड़", "बनावली"], ans: 0 },
+  { q: "89. मृतकों को दफनाने के साथ और क्या प्रथा थी?", options: ["केवल जल समाधि", "दाह संस्कार", "पत्थर पर छोड़ना", "कोई नहीं"], ans: 1 },
+  { q: "90. ‘पुरोहित राजा’ की मूर्ति किस पत्थर की बनी है?", options: ["संगमरमर", "सेलखड़ी", "ग्रेनाइट", "बलुआ पत्थर"], ans: 1 },
+  { q: "91. ‘कब्रिस्तान H’ कहाँ से मिला है?", options: ["मोहनजोदड़ो", "हड़प्पा", "लोथल", "कालीबंगा"], ans: 1 },
+  { q: "92. ‘आर्य आक्रमण’ सिद्धांत का समर्थन किसने किया?", options: ["मार्टिमर व्हीलर", "जॉन मार्शल", "रंगनाथ राव", "के. एन. दीक्षित"], ans: 0 },
+  { q: "93. सैंधव सभ्यता के बर्तन किस धातु के होते थे?", options: ["तांबा व कांसा", "स्टील", "एल्युमिनियम", "लोहा"], ans: 0 },
+  { q: "94. ‘चावल के दाने’ के प्रमाण कहाँ से मिले हैं?", options: ["लोथल और रंगपुर", "हड़प्पा", "मांडा", "राखीगढ़ी"], ans: 0 },
+  { q: "95. ‘सुतकागेंडोर’ किस देश में है?", options: ["भारत", "पाकिस्तान", "अफगानिस्तान", "ईरान"], ans: 1 },
+  { q: "96. किस नगर में दुर्ग और निचला शहर दोनों किलेबंद थे?", options: ["हड़प्पा", "कालीबंगा और सुरकोटदा", "रोपड़", "आलमगीरपुर"], ans: 1 },
+  { q: "97. माप-तौल के लिए मुख्यतः किस पत्थर का उपयोग होता था?", options: ["चर्ट (Chert)", "हीरा", "क्वार्ट्ज", "चूना पत्थर"], ans: 0 },
+  { q: "98. प्रसाधन सामग्री के संकेत कहाँ से मिले हैं?", options: ["चन्हूदड़ो", "मांडा", "रोपड़", "दैमाबाद"], ans: 0 },
+  { q: "99. ‘तीन भागों’ में विभाजित नगर कौन-सा था?", options: ["मोहनजोदड़ो", "धौलावीरा", "हड़प्पा", "लोथल"], ans: 1 },
+  { q: "100. बिहार बोर्ड 12th History में हड़प्पा सभ्यता किस अध्याय में है?", options: ["अध्याय 1", "अध्याय 5", "अध्याय 9", "अध्याय 12"], ans: 0 }
+];
