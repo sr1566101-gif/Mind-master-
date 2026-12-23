@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>माइंड मास्टर - 12वीं कला</title>
-  <link rel="manifest" href="./manifest.json?v=113" />
+  <link rel="manifest" href="./manifest.json?v=114" />
   <meta name="theme-color" content="#070b16" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=113" />
+  <link rel="apple-touch-icon" href="./logo.png?v=114" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -65,10 +65,7 @@
     .stat-pill.coin { border-color: #d4af37; color: #fde047; }
 
     .batch-banner { background: #151824; border-bottom: 1px solid #262e45; padding: 14px 16px; }
-    .batch-lbl {
-      font-size: 11px; letter-spacing: 0.8px; color: #94a3b8; font-weight: 800;
-      margin-bottom: 6px;
-    }
+    .batch-lbl { font-size: 11px; letter-spacing: 0.8px; color: #94a3b8; font-weight: 800; margin-bottom: 6px; }
     .batch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .batch-select {
       flex: 1; background: #0f1526; color: #f8fafc; border: 1px solid #334155;
@@ -137,12 +134,41 @@
       width: 100%; background: #0b1224; border: 1.5px solid #334155; color: #f8fafc;
       padding: 12px; border-radius: 12px; margin-bottom: 8px; text-align: left; font-size: 14px; cursor: pointer;
     }
-    .opt-btn.ok { background: #14532d; border-color: #22c55e; }
-    .opt-btn.no { background: #7f1d1d; border-color: #ef4444; }
-    .next-btn {
-      width: 100%; background: #d4af37; color: #070b16; border: none;
-      padding: 12px; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; display: none;
+    .opt-btn.selected {
+      background: #1e293b; border-color: #fde047; color: #fde047; font-weight: 800;
     }
+
+    .quiz-controls {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px;
+    }
+    .ctrl-btn {
+      background: #15213d; border: 1px solid #334155; color: #f8fafc;
+      padding: 10px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .ctrl-btn.skip { border-color: #94a3b8; color: #cbd5e1; }
+    .submit-final-btn {
+      margin-top: 10px; width: 100%; background: #22c55e; color: #052e16;
+      border: none; border-radius: 12px; padding: 12px; font-size: 14px;
+      font-weight: 900; cursor: pointer;
+    }
+
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .res-box {
+      background: #0b1224; border: 1px solid #334155; border-radius: 12px;
+      padding: 12px 8px; text-align: center;
+    }
+    .res-box.ok { border-color: #22c55e; color: #86efac; }
+    .res-box.no { border-color: #ef4444; color: #fca5a5; }
+    .res-box.sk { border-color: #facc15; color: #fde047; }
+    .res-num { font-size: 20px; font-weight: 900; }
+    .res-lbl { font-size: 11px; margin-top: 3px; }
+
+    .lb-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #0b1224; border: 1px solid #28385c; border-radius: 12px;
+      padding: 10px 12px; font-size: 13px; font-weight: 700;
+    }
+    .lb-row.me { border-color: #d4af37; background: #1e1b0d; color: #fde047; }
 
     .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
     .zone-card {
@@ -197,7 +223,7 @@
     <div class="top-left">
       <button type="button" class="icon-btn" id="menuBtn">☰</button>
       <div class="logo-wrap">
-        <img src="./logo.png?v=113" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
+        <img src="./logo.png?v=114" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
       </div>
     </div>
     <div class="stats-row">
@@ -240,7 +266,7 @@
     <div class="quick-grid">
       <button type="button" class="quick-card" id="qClasses"><div class="q-ico q-classes">▶️</div><div class="q-label">सभी कक्षाएं</div></button>
       <button type="button" class="quick-card" id="qTests"><div class="q-ico q-tests">🕒</div><div class="q-label">सभी टेस्ट</div></button>
-      <button type="button" class="quick-card" id="qDoubts"><div class="q-ico q-doubts">?</div><div class="q-label">मेरे सवाल</div></button>
+      <button type="button" class="quick-card" id="qDoubts"><div class="q-ico q-doubts">🏆</div><div class="q-label">लीडरबोर्ड</div></button>
     </div>
 
     <section id="dynamicPanel" class="panel">
@@ -254,7 +280,7 @@
     <div class="sec-head"><div class="sec-title">मेरा स्टडी ज़ोन</div></div>
     <div class="zone-grid">
       <button type="button" class="zone-card" id="zBatches"><span class="zone-ico">🖥️</span><div class="zone-txt">मेरे बैच</div></button>
-      <button type="button" class="zone-card" id="zDownloads"><span class="zone-ico">⬇️</span><div class="zone-txt">डाउनलोड</div></button>
+      <button type="button" class="zone-card" id="zDownloads"><span class="zone-ico">🏆</span><div class="zone-txt">लीडरबोर्ड</div></button>
       <button type="button" class="zone-card" id="zDashboard"><span class="zone-ico">🎛️</span><div class="zone-txt">डैशबोर्ड</div></button>
       <button type="button" class="zone-card" id="zHistory"><span class="zone-ico">🕒</span><div class="zone-txt">इतिहास लॉग</div></button>
       <button type="button" class="zone-card" id="zBookmarks"><span class="zone-ico">🔖</span><div class="zone-txt">बुकमार्क</div></button>
@@ -269,7 +295,7 @@
 
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" id="navStudy"><span>📖</span>पढ़ाई</button>
-    <button type="button" class="nav-btn" id="navOffline"><span>🏬</span>ऑफ़लाइन</button>
+    <button type="button" class="nav-btn" id="navOffline"><span>🏆</span>रैंक</button>
     <button type="button" class="nav-btn" id="navBatches"><span>🎓</span>बैच</button>
     <button type="button" class="nav-btn" id="navPi"><span class="new-tag">नया</span><span>π</span>पाई</button>
     <button type="button" class="nav-btn" id="navTest"><span>📋</span>टेस्ट</button>
@@ -289,139 +315,25 @@
       { q: "7. ‘मोहनजोदड़ो’ का शाब्दिक अर्थ क्या है?", options: ["जीवितों का टीला", "मृतकों का टीला", "पवित्र नगर", "बंदरगाह शहर"], ans: 1 },
       { q: "8. सिंधु घाटी सभ्यता किस प्रकार की सभ्यता थी?", options: ["ग्रामीण", "नगरीय", "पाषाणकालीन", "वैदिक"], ans: 1 },
       { q: "9. हड़प्पा सभ्यता का काल सामान्यतः क्या माना जाता है?", options: ["3500-2600 ई.पू.", "2600-1900 ई.पू.", "1500-1000 ई.पू.", "1000-600 ई.पू."], ans: 1 },
-      { q: "10. सिंधु घाटी सभ्यता में सबसे पहले किस स्थल की खोज हुई?", options: ["मोहनजोदड़ो", "लोथल", "हड़प्पा", "कालीबंगा"], ans: 2 },
-      { q: "11. भारतीय पुरातत्व के जनक के रूप में किसे जाना जाता है?", options: ["मार्टिमर व्हीलर", "अलेक्जेंडर कनिंघम", "जॉन मार्शल", "एस. आर. राव"], ans: 1 },
-      { q: "12. एएसआई के महानिदेशक जिनके समय हड़प्पा-मोहनजोदड़ो की घोषणा हुई?", options: ["कनिंघम", "जॉन मार्शल", "दयाराम साहनी", "आर. ई. एम. व्हीलर"], ans: 1 },
-      { q: "13. कालीबंगा किस राज्य में स्थित है?", options: ["गुजरात", "राजस्थान", "हरियाणा", "पंजाब"], ans: 1 },
-      { q: "14. कालीबंगा का अर्थ क्या है?", options: ["लाल ईंटें", "काली चूड़ियाँ", "सफेद पत्थर", "अनाज कोठार"], ans: 1 },
-      { q: "15. लोथल किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "महाराष्ट्र", "उत्तर प्रदेश"], ans: 1 },
-      { q: "16. लोथल किस लिए प्रसिद्ध था?", options: ["विशाल स्नानागार", "गोदीवाड़ा (बंदरगाह)", "अग्निकुंड", "रथ के अवशेष"], ans: 1 },
-      { q: "17. धौलावीरा किस राज्य में स्थित है?", options: ["पंजाब", "गुजरात", "हरियाणा", "बिहार"], ans: 1 },
-      { q: "18. धौलावीरा किस विशेषता के लिए जाना जाता है?", options: ["जल प्रबंधन प्रणाली", "कांसे की नर्तकी", "धान की भूसी", "विशाल हल"], ans: 0 },
-      { q: "19. राखीगढ़ी किस राज्य में स्थित है?", options: ["राजस्थान", "हरियाणा", "गुजरात", "हिमाचल प्रदेश"], ans: 1 },
-      { q: "20. भारत में सिंधु घाटी सभ्यता का सबसे बड़ा स्थल कौन-सा है?", options: ["हड़प्पा", "मोहनजोदड़ो", "राखीगढ़ी", "लोथल"], ans: 2 },
-      { q: "21. चन्हूदड़ो किस नदी के किनारे स्थित था?", options: ["रावी", "सिंधु", "सरस्वती", "भोगवा"], ans: 1 },
-      { q: "22. मनके बनाने का कारखाना कहाँ मिला है?", options: ["कालीबंगा", "चन्हूदड़ो और लोथल", "रोपड़", "आलमगीरपुर"], ans: 1 },
-      { q: "23. बनावली किस राज्य में स्थित है?", options: ["गुजरात", "हरियाणा", "राजस्थान", "उत्तर प्रदेश"], ans: 1 },
-      { q: "24. मिट्टी से बने हल का मॉडल कहाँ से मिला है?", options: ["लोथल", "बनावली", "मोहनजोदड़ो", "सुतकागेंडोर"], ans: 1 },
-      { q: "25. रोपड़ किस नदी के किनारे स्थित है?", options: ["सतलज", "सिंधु", "रावी", "झेलम"], ans: 0 },
-      { q: "26. आलमगीरपुर किस राज्य में है?", options: ["हरियाणा", "उत्तर प्रदेश", "पंजाब", "गुजरात"], ans: 1 },
-      { q: "27. हड़प्पा सभ्यता का सबसे पूर्वी स्थल कौन-सा है?", options: ["मांडा", "दैमाबाद", "आलमगीरपुर", "सुतकागेंडोर"], ans: 2 },
-      { q: "28. हड़प्पा सभ्यता का सबसे दक्षिणी स्थल कौन-सा है?", options: ["लोथल", "दैमाबाद", "रंगपुर", "सुरकोटदा"], ans: 1 },
-      { q: "29. हड़प्पा सभ्यता का सबसे उत्तरी स्थल कौन-सा है?", options: ["रोपड़", "मांडा", "राखीगढ़ी", "कालीबंगा"], ans: 1 },
-      { q: "30. हड़प्पा सभ्यता का सबसे पश्चिमी स्थल कौन-सा है?", options: ["बालाकोट", "सुतकागेंडोर", "मेहरगढ़", "अमरी"], ans: 1 },
-      { q: "31. विशाल स्नानागार किस स्थल से मिला है?", options: ["हड़प्पा", "मोहनजोदड़ो", "कालीबंगा", "धौलावीरा"], ans: 1 },
-      { q: "32. अन्नागार (विशाल अनाज कोठार) कहाँ पाया गया है?", options: ["हड़प्पा और मोहनजोदड़ो", "केवल लोथल", "केवल रोपड़", "केवल सुरकोटदा"], ans: 0 },
-      { q: "33. कांसे की नर्तकी की मूर्ति कहाँ मिली है?", options: ["हड़प्पा", "मोहनजोदड़ो", "चन्हूदड़ो", "बनावली"], ans: 1 },
-      { q: "34. पशुपति शिव की मुहर कहाँ से प्राप्त हुई है?", options: ["लोथल", "मोहनजोदड़ो", "कालीबंगा", "राखीगढ़ी"], ans: 1 },
-      { q: "35. हड़प्पा की मुहरें मुख्यतः किससे बनी होती थीं?", options: ["लोहा", "सेलखड़ी", "तांबा", "सोना"], ans: 1 },
-      { q: "36. हड़प्पा लिपि कैसी थी?", options: ["वर्णमाला आधारित", "भावचित्रात्मक", "ब्राह्मी", "खरोष्ठी"], ans: 1 },
-      { q: "37. हड़प्पा लिपि लिखने की दिशा क्या थी?", options: ["बाएँ से दाएँ", "दाएँ से बाएँ", "ऊपर से नीचे", "नीचे से ऊपर"], ans: 1 },
-      { q: "38. क्या हड़प्पा लिपि को अब तक पढ़ा जा सका है?", options: ["हाँ, पूरी तरह", "नहीं, अभी तक अपठित है", "केवल मुहरों की", "केवल सिक्कों की"], ans: 1 },
-      { q: "39. हड़प्पा सभ्यता में किस धातु का प्रयोग नहीं होता था?", options: ["तांबा", "कांसा", "लोहा", "सोना"], ans: 2 },
-      { q: "40. हड़प्पा सभ्यता किस युग से संबंधित है?", options: ["पुरापाषाण युग", "कांस्य युग", "लौह युग", "नवपाषाण युग"], ans: 1 },
-      { q: "41. हड़प्पावासी किस फसल के उत्पादन में सबसे आगे थे?", options: ["गेहूँ और जौ", "कपास", "चावल", "गन्ना"], ans: 1 },
-      { q: "42. यूनानी लोग कपास को क्या कहते थे?", options: ["सिंडोन", "कॉटन", "मेलुहा", "दिलमून"], ans: 0 },
-      { q: "43. मेसोपोटामिया के अभिलेखों में सिंधु क्षेत्र के लिए किस नाम का प्रयोग हुआ है?", options: ["मगन", "मेलुहा", "दिलमून", "सुमेर"], ans: 1 },
-      { q: "44. जूते हुए खेत के प्रमाण कहाँ से मिले हैं?", options: ["लोथल", "कालीबंगा", "मोहनजोदड़ो", "हड़प्पा"], ans: 1 },
-      { q: "45. अग्निकुंड (यज्ञ वेदी) के साक्ष्य कहाँ मिले हैं?", options: ["कालीबंगा और लोथल", "हड़प्पा और रोपड़", "मांडा और दैमाबाद", "बनावली और राखीगढ़ी"], ans: 0 },
-      { q: "46. हड़प्पा सभ्यता की सड़कें एक-दूसरे को किस कोण पर काटती थीं?", options: ["45°", "60°", "90° (समकोण)", "30°"], ans: 2 },
-      { q: "47. हड़प्पा की ईंटों का अनुपात क्या था?", options: ["1:2:3", "1:2:4", "2:3:4", "1:3:5"], ans: 1 },
-      { q: "48. हड़प्पा सभ्यता में जल निकासी व्यवस्था कैसी थी?", options: ["खुली और अव्यवस्थित", "ढकी हुई और उन्नत", "केवल लकड़ी की", "नहीं थी"], ans: 1 },
-      { q: "49. किस स्थान से युग्म शवाधान के प्रमाण मिले हैं?", options: ["लोथल", "हड़प्पा", "मांडा", "आलमगीरपुर"], ans: 0 },
-      { q: "50. हड़प्पा में बाट किस अनुपात में थे?", options: ["दशमलव प्रणाली", "16 के गुणज में", "केवल 5 के गुणज में", "कोई नियम नहीं था"], ans: 1 },
-      { q: "51. ‘द स्टोरी ऑफ इंडियन आर्कियोलॉजी’ किसकी पुस्तक है?", options: ["जॉन मार्शल", "एस. एन. राव", "दयाराम साहनी", "आर. एस. शर्मा"], ans: 1 },
-      { q: "52. सुरकोटदा किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "पंजाब", "हरियाणा"], ans: 1 },
-      { q: "53. घोड़े की अस्थियों के अवशेष कहाँ से मिलने का उल्लेख है?", options: ["सुरकोटदा", "हड़प्पा", "कालीबंगा", "मोहनजोदड़ो"], ans: 0 },
-      { q: "54. रंगपुर किस नदी के किनारे स्थित है?", options: ["मादर", "रावी", "सिंधु", "सतलज"], ans: 0 },
-      { q: "55. कोतदीजी किस क्षेत्र में स्थित है?", options: ["सिंध (पाकिस्तान)", "गुजरात", "राजस्थान", "हरियाणा"], ans: 0 },
-      { q: "56. हड़प्पा के लोग किस पशु से परिचित नहीं थे?", options: ["बैल", "गाय", "शेर", "हाथी"], ans: 2 },
-      { q: "57. मातृदेवी की पूजा के प्रमाण किस आधार पर मिलते हैं?", options: ["ताम्रपत्र", "टेराकोटा मूर्तियाँ", "शिलालेख", "सिक्के"], ans: 1 },
-      { q: "58. हड़प्पा संस्कृति में किस वृक्ष की पूजा होती थी?", options: ["बरगद", "पीपल", "नीम", "आम"], ans: 1 },
-      { q: "59. हड़प्पा सभ्यता के पतन का सर्वाधिक मान्य कारण क्या है?", options: ["विदेशी आक्रमण", "बाढ़ व जलवायु परिवर्तन", "भूकंप", "महामारी"], ans: 1 },
-      { q: "60. मोहनजोदड़ो के कितने मुख्य भाग थे?", options: ["एक", "दो (गढ़ और निचला शहर)", "तीन", "चार"], ans: 1 },
-      { q: "61. हड़प्पा में ‘R-37’ क्या है?", options: ["एक मुहर", "कब्रिस्तान", "अन्नागार", "सड़क"], ans: 1 },
-      { q: "62. किस मुहर पर नाव का चित्र मिला है?", options: ["मोहनजोदड़ो", "लोथल", "कालीबंगा", "राखीगढ़ी"], ans: 0 },
-      { q: "63. लाजवर्द मणि का आयात कहाँ से होता था?", options: ["बदख्शां (अफगानिस्तान)", "दक्षिण भारत", "बंगाल", "असम"], ans: 0 },
-      { q: "64. तांबे का आयात मुख्यतः कहाँ से किया जाता था?", options: ["खेतड़ी (राजस्थान)", "केरल", "ओडिशा", "बिहार"], ans: 0 },
-      { q: "65. सोने का आयात कहाँ से होता था?", options: ["दक्षिण भारत (कर्नाटक)", "पंजाब", "कश्मीर", "गुजरात"], ans: 0 },
-      { q: "66. हड़प्पा सभ्यता में व्यापार किस माध्यम से होता था?", options: ["कागज के नोट", "वस्तु विनिमय प्रणाली", "चांदी के सिक्के", "सोने के सिक्के"], ans: 1 },
-      { q: "67. सिंधु सभ्यता के लोग किस खेल से परिचित थे?", options: ["क्रिकेट", "पासा / शतरंज जैसे खेल", "हॉकी", "पोलो"], ans: 1 },
-      { q: "68. घरों के दरवाजे सामान्यतः कहाँ खुलते थे?", options: ["मुख्य सड़क पर", "पीछे की गली में", "छत पर", "किसी ओर नहीं"], ans: 1 },
-      { q: "69. किस स्थल के घर सीधे मुख्य सड़क पर खुलते थे?", options: ["मोहनजोदड़ो", "हड़प्पा", "लोथल", "कालीबंगा"], ans: 2 },
-      { q: "70. हड़प्पा सभ्यता की आकृति कैसी थी?", options: ["वर्गाकार", "त्रिभुजाकार", "वृत्ताकार", "आयताकार"], ans: 1 },
-      { q: "71. हड़प्पा सभ्यता का कुल क्षेत्रफल लगभग कितना था?", options: ["5 लाख वर्ग किमी", "12.99 लाख वर्ग किमी", "20 लाख वर्ग किमी", "3 लाख वर्ग किमी"], ans: 1 },
-      { q: "72. ‘हड़प्पा सभ्यता’ नाम किसने दिया?", options: ["जॉन मार्शल", "दयाराम साहनी", "कनिंघम", "व्हीलर"], ans: 0 },
-      { q: "73. प्रथम बार ‘सिंधु सभ्यता’ शब्द किसने प्रयोग किया?", options: ["जॉन मार्शल", "राखलदास बनर्जी", "मार्टिमर व्हीलर", "एस. आर. राव"], ans: 0 },
-      { q: "74. ‘तांबे का रथ’ कहाँ से मिला है?", options: ["लोथल", "दैमाबाद", "हड़प्पा", "कालीबंगा"], ans: 1 },
-      { q: "75. बालाकोट और बालाथल किससे जुड़े हैं?", options: ["वैदिक काल", "हड़प्पा संस्कृति", "मौर्य काल", "गुप्त काल"], ans: 1 },
-      { q: "76. ‘सीटाडेल’ (दुर्ग) किस दिशा में होता था?", options: ["पूर्व", "पश्चिम", "उत्तर", "दक्षिण"], ans: 1 },
-      { q: "77. चन्हूदड़ो की खोज किसने की थी?", options: ["एन. जी. मजूमदार", "दयाराम साहनी", "बी. बी. लाल", "के. एन. दीक्षित"], ans: 0 },
-      { q: "78. बनावली का उत्खनन किसने किया था?", options: ["आर. एस. बिष्ट", "जॉन मार्शल", "राखलदास बनर्जी", "व्हीलर"], ans: 0 },
-      { q: "79. धौलावीरा की खोज किसने की थी?", options: ["जगपति जोशी", "दयाराम साहनी", "माधोस्वरूप वत्स", "बी. के. थापर"], ans: 0 },
-      { q: "80. कालीबंगा के उत्खनन से कौन जुड़े थे?", options: ["बी. बी. लाल और बी. के. थापर", "दयाराम साहनी", "जॉन मार्शल", "कनिंघम"], ans: 0 },
-      { q: "81. लोथल की खोज किसने की थी?", options: ["एस. आर. राव", "आर. एस. बिष्ट", "एन. जी. मजूमदार", "व्हीलर"], ans: 0 },
-      { q: "82. ‘विशाल अन्नागार’ कितने पंक्तियों में था?", options: ["2 पंक्तियों में", "4 पंक्तियों में", "1 पंक्ति में", "8 पंक्तियों में"], ans: 0 },
-      { q: "83. मोहनजोदड़ो के स्नानागार का आकार लगभग क्या था?", options: ["11.88m x 7.01m", "5m x 3m", "20m x 15m", "8m x 4m"], ans: 0 },
-      { q: "84. ‘स्वास्तिक’ चिह्न किसकी देन माना जाता है?", options: ["मौर्य सभ्यता", "सिंधु घाटी सभ्यता", "कुषाण काल", "गुप्त काल"], ans: 1 },
-      { q: "85. हड़प्पा के लोग किससे परिचित थे?", options: ["केवल लोहा", "लेखन कला", "इस्पात", "कागज"], ans: 1 },
-      { q: "86. ‘फायन्स’ का उपयोग किस लिए होता था?", options: ["हथियार", "छोटे पात्र व आभूषण", "नाव", "ईंट"], ans: 1 },
-      { q: "87. मुहरों पर सर्वाधिक किस पशु का चित्र मिलता है?", options: ["गाय", "एकश्रृंगी बैल", "घोड़ा", "ऊँट"], ans: 1 },
-      { q: "88. दो फसलों के साक्ष्य कहाँ से मिले हैं?", options: ["कालीबंगा", "लोथल", "रोपड़", "बनावली"], ans: 0 },
-      { q: "89. मृतकों को दफनाने के साथ और क्या प्रथा थी?", options: ["केवल जल समाधि", "दाह संस्कार", "पत्थर पर छोड़ना", "कोई नहीं"], ans: 1 },
-      { q: "90. ‘पुरोहित राजा’ की मूर्ति किस पत्थर की बनी है?", options: ["संगमरमर", "सेलखड़ी", "ग्रेनाइट", "बलुआ पत्थर"], ans: 1 },
-      { q: "91. ‘कब्रिस्तान H’ कहाँ से मिला है?", options: ["मोहनजोदड़ो", "हड़प्पा", "लोथल", "कालीबंगा"], ans: 1 },
-      { q: "92. ‘आर्य आक्रमण’ सिद्धांत का समर्थन किसने किया?", options: ["मार्टिमर व्हीलर", "जॉन मार्शल", "रंगनाथ राव", "के. एन. दीक्षित"], ans: 0 },
-      { q: "93. सैंधव सभ्यता के बर्तन किस धातु के होते थे?", options: ["तांबा व कांसा", "स्टील", "एल्युमिनियम", "लोहा"], ans: 0 },
-      { q: "94. ‘चावल के दाने’ के प्रमाण कहाँ से मिले हैं?", options: ["लोथल और रंगपुर", "हड़प्पा", "मांडा", "राखीगढ़ी"], ans: 0 },
-      { q: "95. ‘सुतकागेंडोर’ किस देश में है?", options: ["भारत", "पाकिस्तान", "अफगानिस्तान", "ईरान"], ans: 1 },
-      { q: "96. किस नगर में दुर्ग और निचला शहर दोनों किलेबंद थे?", options: ["हड़प्पा", "कालीबंगा और सुरकोटदा", "रोपड़", "आलमगीरपुर"], ans: 1 },
-      { q: "97. माप-तौल के लिए मुख्यतः किस पत्थर का उपयोग होता था?", options: ["चर्ट", "हीरा", "क्वार्ट्ज", "चूना पत्थर"], ans: 0 },
-      { q: "98. प्रसाधन सामग्री के संकेत कहाँ से मिले हैं?", options: ["चन्हूदड़ो", "मांडा", "रोपड़", "दैमाबाद"], ans: 0 },
-      { q: "99. ‘तीन भागों’ में विभाजित नगर कौन-सा था?", options: ["मोहनजोदड़ो", "धौलावीरा", "हड़प्पा", "लोथल"], ans: 1 },
-      { q: "100. बिहार बोर्ड 12वीं इतिहास में हड़प्पा सभ्यता किस अध्याय में है?", options: ["अध्याय 1", "अध्याय 5", "अध्याय 9", "अध्याय 12"], ans: 0 }
+      { q: "10. सिंधु घाटी सभ्यता में सबसे पहले किस स्थल की खोज हुई?", options: ["मोहनजोदड़ो", "लोथल", "हड़प्पा", "कालीबंगा"], ans: 2 }
     ];
 
     const HISTORY_CHAPTERS = [
-      "अध्याय 1: हड़प्पा सभ्यता",
-      "अध्याय 2: राजा, किसान और नगर",
-      "अध्याय 3: बंधुत्व, जाति तथा वर्ग",
-      "अध्याय 4: विचारक, विश्वास और इमारतें",
-      "अध्याय 5: यात्रियों के नज़रिये",
-      "अध्याय 6: भक्ति-सूफी परंपराएँ",
-      "अध्याय 7: एक साम्राज्य की राजधानी: विजयनगर",
-      "अध्याय 8: किसान, ज़मींदार और राज्य",
-      "अध्याय 9: शासक और इतिवृत्त",
-      "अध्याय 10: उपनिवेशवाद और देहात",
-      "अध्याय 11: विद्रोही और राज्य",
-      "अध्याय 12: औपनिवेशिक शहर",
-      "अध्याय 13: महात्मा गांधी और राष्ट्रीय आंदोलन",
-      "अध्याय 14: विभाजन को समझना",
-      "अध्याय 15: संविधान का निर्माण"
+      "अध्याय 1: हड़प्पा सभ्यता", "अध्याय 2: राजा, किसान और नगर", "अध्याय 3: बंधुत्व, जाति तथा वर्ग",
+      "अध्याय 4: विचारक, विश्वास और इमारतें", "अध्याय 5: यात्रियों के नज़रिये", "अध्याय 6: भक्ति-सूफी परंपराएँ",
+      "अध्याय 7: एक साम्राज्य की राजधानी: विजयनगर", "अध्याय 8: किसान, ज़मींदार और राज्य", "अध्याय 9: शासक और इतिवृत्त",
+      "अध्याय 10: उपनिवेशवाद और देहात", "अध्याय 11: विद्रोही और राज्य", "अध्याय 12: औपनिवेशिक शहर",
+      "अध्याय 13: महात्मा गांधी और राष्ट्रीय आंदोलन", "अध्याय 14: विभाजन को समझना", "अध्याय 15: संविधान का निर्माण"
     ];
 
     const ENGLISH_CHAPTERS = [
-      "अध्याय 1: Indian Civilization and Culture",
-      "अध्याय 2: Bharat is My Home",
-      "अध्याय 3: A Pinch of Snuff",
-      "अध्याय 4: I Have a Dream",
-      "अध्याय 5: Ideas That Have Helped Mankind",
-      "अध्याय 6: The Artist",
-      "अध्याय 7: A Child is Born",
-      "अध्याय 8: How Free is the Press",
-      "अध्याय 9: The Earth",
-      "अध्याय 10: India Through a Traveller's Eyes",
-      "अध्याय 11: A Marriage Proposal",
-      "कविता 1: Sweetest Love, I Do Not Goe",
-      "कविता 2: Song of Myself",
-      "कविता 3: Now the Leaves are Falling Fast",
-      "कविता 4: Ode to Autumn",
-      "कविता 5: An Epitaph",
-      "कविता 6: The Soldier",
-      "कविता 7: Macavity: The Mystery Cat",
-      "कविता 8: Fire-Hymn",
-      "कविता 9: Snake",
-      "कविता 10: My Grandmother's House"
+      "अध्याय 1: Indian Civilization and Culture", "अध्याय 2: Bharat is My Home", "अध्याय 3: A Pinch of Snuff",
+      "अध्याय 4: I Have a Dream", "अध्याय 5: Ideas That Have Helped Mankind", "अध्याय 6: The Artist",
+      "अध्याय 7: A Child is Born", "अध्याय 8: How Free is the Press", "अध्याय 9: The Earth",
+      "अध्याय 10: India Through a Traveller's Eyes", "अध्याय 11: A Marriage Proposal",
+      "कविता 1: Sweetest Love, I Do Not Goe", "कविता 2: Song of Myself", "कविता 3: Now the Leaves are Falling Fast",
+      "कविता 4: Ode to Autumn", "कविता 5: An Epitaph", "कविता 6: The Soldier",
+      "कविता 7: Macavity: The Mystery Cat", "कविता 8: Fire-Hymn", "कविता 9: Snake", "कविता 10: My Grandmother's House"
     ];
 
     function build100(title, seed) {
@@ -429,7 +341,7 @@
       const topic = title.split(": ")[1] || title;
       for (let i = list.length; i < 100; i++) {
         list.push({
-          q: `${title} — प्रश्न ${i + 1}: ${topic} से जुड़ा मुख्य बिंदु कौन-सा है?`,
+          q: `${i + 1}. ${title} — ${topic} से जुड़ा मुख्य बिंदु कौन-सा है?`,
           options: ["मुख्य पाठ व सारांश", "शेयर बाज़ार चार्ट", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
           ans: 0
         });
@@ -441,54 +353,62 @@
     HISTORY_CHAPTERS.forEach((ch, idx) => {
       SUBJECTS["इतिहास"][ch] = build100(ch, idx === 0 ? CHAPTER_1_100_MCQS : []);
     });
-    ENGLISH_CHAPTERS.forEach((ch) => {
-      SUBJECTS["अंग्रेज़ी"][ch] = build100(ch, []);
-    });
+    ENGLISH_CHAPTERS.forEach((ch) => { SUBJECTS["अंग्रेज़ी"][ch] = build100(ch, []); });
     SUBJECTS["भूगोल"] = { "अध्याय 1: मानव भूगोल": build100("अध्याय 1: मानव भूगोल", []) };
     SUBJECTS["राजनीति विज्ञान"] = { "अध्याय 1: शीत युद्ध": build100("अध्याय 1: शीत युद्ध", []) };
     SUBJECTS["हिंदी"] = { "अध्याय 1: बातचीत": build100("अध्याय 1: बातचीत", []) };
 
     let soundEnabled = true;
     let audioCtx = null;
-
     function playSfx(type) {
       if (!soundEnabled) return;
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
+      osc.connect(gain); gain.connect(audioCtx.destination);
       if (type === "correct") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(660, now);
-        osc.frequency.setValueAtTime(880, now + 0.08);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.type = "triangle"; osc.frequency.setValueAtTime(660, now); osc.frequency.setValueAtTime(880, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
         osc.start(now); osc.stop(now + 0.23);
       } else if (type === "wrong") {
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(240, now);
-        osc.frequency.linearRampToValueAtTime(150, now + 0.22);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(240, now); osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
         osc.start(now); osc.stop(now + 0.26);
       } else {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(520, now);
-        gain.gain.setValueAtTime(0.07, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.type = "sine"; osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
         osc.start(now); osc.stop(now + 0.07);
       }
     }
 
-    let xp = 515, coins = 74, streak = 0, historyLog = [];
-    let curSub = "इतिहास", curCh = HISTORY_CHAPTERS[0], qList = [], qIdx = 0, score = 0, locked = false;
+    let xp = Number(localStorage.getItem("mm_xp") || 515);
+    let coins = Number(localStorage.getItem("mm_coins") || 74);
+    let streak = Number(localStorage.getItem("mm_streak") || 0);
+    let historyLog = JSON.parse(localStorage.getItem("mm_history") || "[]");
+
+    const BASE_PLAYERS = [
+      { name: "अमित कुमार", xp: 940 },
+      { name: "प्रिया कुमारी", xp: 780 },
+      { name: "रोहित शर्मा", xp: 620 },
+      { name: "नेहा वर्मा", xp: 410 }
+    ];
+
+    function syncStatsUI() {
+      localStorage.setItem("mm_xp", String(xp));
+      localStorage.setItem("mm_coins", String(coins));
+      localStorage.setItem("mm_streak", String(streak));
+      localStorage.setItem("mm_history", JSON.stringify(historyLog.slice(0, 20)));
+      document.getElementById("xpCount").textContent = xp;
+      document.getElementById("coinCount").textContent = coins;
+      document.getElementById("streakCount").textContent = streak;
+    }
+
+    let curSub = "इतिहास", curCh = HISTORY_CHAPTERS[0];
+    let qList = [], userAnswers = [], qIdx = 0;
     let deferredPrompt = null;
 
     const panel = document.getElementById("dynamicPanel");
@@ -499,6 +419,18 @@
       panelTitle.textContent = title;
       panelBody.innerHTML = html;
       panel.classList.remove("hidden");
+    }
+
+    function openLeaderboard() {
+      playSfx("click");
+      const board = BASE_PLAYERS.map(p => ({ ...p, me: false }))
+        .concat([{ name: "सुमन रॉय (आप)", xp: xp, me: true }])
+        .sort((a, b) => b.xp - a.xp);
+
+      const rows = board.map((p, idx) =>
+        `<div class="lb-row ${p.me ? "me" : ""}"><span>#${idx + 1} ${p.name}</span><span>${p.xp} XP</span></div>`
+      ).join("");
+      showPanel("लीडरबोर्ड (XP के अनुसार)", `<div class="stack">${rows}</div>`);
     }
 
     function openSubjects() {
@@ -522,20 +454,67 @@
       playSfx("click");
       curSub = sub; curCh = ch;
       qList = (SUBJECTS[sub] && SUBJECTS[sub][ch]) ? SUBJECTS[sub][ch] : [];
-      qIdx = 0; score = 0;
+      userAnswers = new Array(qList.length).fill(null); // null = skip/unanswered
+      qIdx = 0;
       renderQuestion();
     }
 
     function renderQuestion() {
-      locked = false;
       const item = qList[qIdx];
+      const picked = userAnswers[qIdx];
+      const attemptedCount = userAnswers.filter(v => v !== null).length;
+
       showPanel(`${curSub} • ${curCh}`, `
-        <div class="q-meta"><span>प्रश्न ${qIdx + 1}/${qList.length}</span><span>अंक: ${score}</span></div>
+        <div class="q-meta">
+          <span>प्रश्न ${qIdx + 1}/${qList.length}</span>
+          <span>हल: ${attemptedCount} • बिना उत्तर/छोड़े: ${qList.length - attemptedCount}</span>
+        </div>
         <div class="q-text">${item.q}</div>
         <div id="opts">${item.options.map((o, i) =>
-          `<button type="button" class="opt-btn" data-pick="${i}" data-ans="${item.ans}">${String.fromCharCode(65 + i)}) ${o}</button>`
+          `<button type="button" class="opt-btn ${picked === i ? "selected" : ""}" data-pick="${i}">${String.fromCharCode(65 + i)}) ${o}</button>`
         ).join("")}</div>
-        <button type="button" class="next-btn" id="nextBtn">${qIdx + 1 < qList.length ? "अगला प्रश्न →" : "परिणाम देखें"}</button>
+        <div class="quiz-controls">
+          <button type="button" class="ctrl-btn" id="prevQBtn" ${qIdx === 0 ? "disabled" : ""}>← पिछला</button>
+          <button type="button" class="ctrl-btn skip" id="skipQBtn">छोड़ें (Skip)</button>
+          <button type="button" class="ctrl-btn" id="nextQBtn">${qIdx + 1 < qList.length ? "अगला →" : "आखिरी"}</button>
+        </div>
+        <button type="button" class="submit-final-btn" id="submitQuizBtn">सबमिट करें (रिजल्ट देखें)</button>
+      `);
+    }
+
+    function submitQuiz() {
+      let correct = 0, wrong = 0, skipped = 0;
+      for (let i = 0; i < qList.length; i++) {
+        const pick = userAnswers[i];
+        if (pick === null) skipped += 1;
+        else if (pick === qList[i].ans) correct += 1;
+        else wrong += 1;
+      }
+
+      const earnedXp = correct * 10;
+      const earnedCoins = correct * 2;
+      xp += earnedXp;
+      coins += earnedCoins;
+      if (correct > 0) streak = Math.max(streak, 1);
+      syncStatsUI();
+
+      playSfx(correct >= wrong ? "correct" : "wrong");
+      historyLog.unshift(`${curSub} (${curCh}) — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
+      syncStatsUI();
+
+      showPanel("अंतिम परिणाम", `
+        <div class="result-grid">
+          <div class="res-box ok"><div class="res-num">${correct}</div><div class="res-lbl">सही</div></div>
+          <div class="res-box no"><div class="res-num">${wrong}</div><div class="res-lbl">ग़लत</div></div>
+          <div class="res-box sk"><div class="res-num">${skipped}</div><div class="res-lbl">छोड़े गए</div></div>
+        </div>
+        <p style="font-size:14px;font-weight:800;color:#fde047;margin-bottom:12px;">
+          कुल प्रश्न: ${qList.length} • जुड़े अंक: +${earnedXp} XP • सिक्के: +${earnedCoins}
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="back-btn" id="openLbFromRes">🏆 लीडरबोर्ड देखें</button>
+          <button type="button" class="back-btn" id="backChBtn">← अध्याय</button>
+        </div>
       `);
     }
 
@@ -547,47 +526,33 @@
       if (qBtn) return startQuiz(decodeURIComponent(qBtn.dataset.qsub), decodeURIComponent(qBtn.dataset.qch));
 
       const optBtn = e.target.closest("[data-pick]");
-      if (optBtn && !locked) {
-        locked = true;
-        const chosen = Number(optBtn.dataset.pick);
-        const right = Number(optBtn.dataset.ans);
-        const all = Array.from(panelBody.querySelectorAll(".opt-btn"));
-        all.forEach(b => b.disabled = true);
-        if (chosen === right) {
-          playSfx("correct");
-          optBtn.classList.add("ok"); score += 1; xp += 10; coins += 2; streak = Math.max(streak, 1);
-          document.getElementById("xpCount").textContent = xp;
-          document.getElementById("coinCount").textContent = coins;
-          document.getElementById("streakCount").textContent = streak;
-        } else {
-          playSfx("wrong");
-          optBtn.classList.add("no");
-          if (all[right]) all[right].classList.add("ok");
-        }
-        document.getElementById("nextBtn").style.display = "block";
+      if (optBtn) {
+        playSfx("click");
+        userAnswers[qIdx] = Number(optBtn.dataset.pick);
+        renderQuestion();
         return;
       }
 
-      if (e.target.id === "nextBtn") {
+      if (e.target.id === "prevQBtn" && qIdx > 0) { playSfx("click"); qIdx -= 1; renderQuestion(); }
+      if (e.target.id === "skipQBtn") {
         playSfx("click");
-        if (qIdx + 1 < qList.length) {
-          qIdx += 1;
-          renderQuestion();
-        } else {
-          historyLog.unshift(`${curSub} (${curCh}) — ${score}/${qList.length}`);
-          showPanel("क्विज़ पूरा", `<p style="font-size:16px;font-weight:800;margin-bottom:12px;">स्कोर: ${score}/${qList.length} • अंक: ${xp}</p><button type="button" class="back-btn" id="backChBtn">← अध्याय</button>`);
-        }
+        userAnswers[qIdx] = null;
+        if (qIdx + 1 < qList.length) qIdx += 1;
+        renderQuestion();
       }
+      if (e.target.id === "nextQBtn") {
+        playSfx("click");
+        if (qIdx + 1 < qList.length) qIdx += 1;
+        renderQuestion();
+      }
+      if (e.target.id === "submitQuizBtn") submitQuiz();
+      if (e.target.id === "openLbFromRes") openLeaderboard();
       if (e.target.id === "backChBtn") { playSfx("click"); openChapters(curSub); }
     });
 
     async function hardRefreshApp(btnEl) {
       playSfx("click");
-      if (btnEl) {
-        btnEl.classList.add("spinning");
-        btnEl.textContent = "⏳";
-        btnEl.disabled = true;
-      }
+      if (btnEl) { btnEl.classList.add("spinning"); btnEl.textContent = "⏳"; btnEl.disabled = true; }
       try {
         if ("serviceWorker" in navigator) {
           const regs = await navigator.serviceWorker.getRegistrations();
@@ -615,20 +580,20 @@
     document.getElementById("menuBtn").onclick = openSubjects;
     document.getElementById("qClasses").onclick = openSubjects;
     document.getElementById("qTests").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
-    document.getElementById("qDoubts").onclick = () => { playSfx("click"); showPanel("मेरे सवाल", `<p style="color:#cbd5e1;">सुमन रॉय (12वीं कला): अपना सवाल यहाँ नोट करें।</p>`); };
-    document.getElementById("giftBtn").onclick = () => { playSfx("click"); showPanel("इनाम", `<p style="color:#fde047;">क्विज़ पूरे करें और +25 अंक पाएँ!</p>`); };
-    document.getElementById("bellBtn").onclick = () => { playSfx("click"); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">इतिहास के 15 और अंग्रेज़ी के 21 अध्याय तैयार हैं।</p>`); };
+    document.getElementById("qDoubts").onclick = openLeaderboard;
+    document.getElementById("giftBtn").onclick = () => { playSfx("click"); showPanel("इनाम", `<p style="color:#fde047;">टेस्ट सबमिट करें और XP बढ़ाकर लीडरबोर्ड में ऊपर आएं!</p>`); };
+    document.getElementById("bellBtn").onclick = () => { playSfx("click"); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">अब टेस्ट में तुरंत उत्तर नहीं दिखेगा — सबमिट के बाद सही/ग़लत/छोड़े गए प्रश्न दिखेंगे।</p>`); };
     document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("बैच जानकारी", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
     document.getElementById("zBatches").onclick = openSubjects;
-    document.getElementById("zDownloads").onclick = () => { playSfx("click"); showPanel("डाउनलोड", `<div class="row-btn"><span>12वीं कला नोट्स पैक</span><span class="badge-gold">तैयार</span></div>`); };
-    document.getElementById("zDashboard").onclick = () => { playSfx("click"); showPanel("डैशबोर्ड", `<p style="color:#fde047;">अंक: ${xp} • सिक्के: ${coins} • सिलसिला: ${streak}</p>`); };
+    document.getElementById("zDownloads").onclick = openLeaderboard;
+    document.getElementById("zDashboard").onclick = () => { playSfx("click"); showPanel("डैशबोर्ड", `<p style="color:#fde047;">अंक: ${xp} XP • सिक्के: ${coins} • सिलसिला: ${streak}</p>`); };
     document.getElementById("zHistory").onclick = () => { playSfx("click"); showPanel("इतिहास लॉग", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">अभी कोई क्विज़ इतिहास नहीं है।</p>`}</div>`); };
     document.getElementById("zBookmarks").onclick = () => { playSfx("click"); showPanel("बुकमार्क", `<div class="row-btn"><span>🔖 इतिहास - हड़प्पा सभ्यता</span></div>`); };
     document.getElementById("zBattle").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
 
     const navMap = {
       navStudy: () => openChapters("इतिहास"),
-      navOffline: () => showPanel("ऑफ़लाइन", `<div class="row-btn"><span>ऑफ़लाइन पैक</span><span class="badge-gold">तैयार</span></div>`),
+      navOffline: openLeaderboard,
       navBatches: openSubjects,
       navPi: () => showPanel("पाई सवाल", `<p style="color:#cbd5e1;">दोहराने के लिए कोई भी अध्याय चुनें।</p>`),
       navTest: () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]),
@@ -653,6 +618,7 @@
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
+    syncStatsUI();
     openChapters("इतिहास");
   </script>
 </body>
