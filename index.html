@@ -4,19 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mind Master - 12th Arts</title>
-  <link rel="manifest" href="./manifest.json?v=107" />
+  <link rel="manifest" href="./manifest.json?v=110" />
   <meta name="theme-color" content="#070b16" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=107" />
+  <link rel="apple-touch-icon" href="./logo.png?v=110" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      animation: none !important;
-      transition: none !important;
-      scroll-behavior: auto !important;
     }
     html, body {
       background: #070b16;
@@ -37,10 +34,44 @@
       background: #141c31; color: #f8fafc; font-weight: 700; cursor: pointer;
       display: grid; place-items: center;
     }
+    .icon-btn.spinning {
+      animation: mmBtnSpin 0.6s linear infinite;
+    }
+    @keyframes mmBtnSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Logo ke charon taraf spinning ring */
+    .logo-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      padding: 2px;
+    }
+    .logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #fde047, #38bdf8, #a855f7, transparent 70%, #fde047);
+      animation: mmSpinRing 2.6s linear infinite;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+      pointer-events: none;
+    }
     .logo-mini {
+      position: relative;
+      z-index: 1;
       width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
       border: 1.5px solid #d4af37; background: #111827;
     }
+    @keyframes mmSpinRing {
+      to { transform: rotate(360deg); }
+    }
+
     .stats-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .stat-pill {
       background: #141c31; border: 1px solid #334155; border-radius: 999px;
@@ -144,10 +175,29 @@
     .footer-quote p { font-size: 20px; font-weight: 800; line-height: 1.3; color: #94a3b8; }
     .footer-brand { margin-top: 8px; font-size: 12px; color: #fde047; font-weight: 700; }
 
+    /* Bottom nav + left-to-right sweep glow */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; background: #0d1220;
       border-top: 1px solid #1e293b; display: grid; grid-template-columns: repeat(6, 1fr);
-      padding: 8px 2px 10px; z-index: 50;
+      padding: 8px 2px 10px; z-index: 50; overflow: hidden;
+    }
+    .bottom-nav::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 35%;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, #fde047, #38bdf8, transparent);
+      animation: mmNavSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 60;
+    }
+    @keyframes mmNavSweep {
+      0%   { left: -35%; opacity: 0.2; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { left: 105%; opacity: 0.2; }
     }
     .nav-btn {
       background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700;
@@ -165,13 +215,17 @@
   <header class="topbar">
     <div class="top-left">
       <button type="button" class="icon-btn" id="menuBtn">☰</button>
-      <img src="./logo.png?v=107" alt="Mind Master" class="logo-mini" onerror="this.style.display='none'" />
+      <div class="logo-wrap">
+        <img src="./logo.png?v=110" alt="Mind Master" class="logo-mini" onerror="this.style.display='none'" />
+      </div>
     </div>
     <div class="stats-row">
+      <button type="button" class="icon-btn" id="soundBtn" title="Sound Toggle">🔊</button>
       <button type="button" class="icon-btn" id="giftBtn">🎁</button>
       <div class="stat-pill">🔥 <span id="streakCount">0</span></div>
       <div class="stat-pill xp">XP <span id="xpCount">515</span></div>
       <div class="stat-pill coin">🪙 <span id="coinCount">74</span></div>
+      <button type="button" class="icon-btn" id="refreshBtn" title="Refresh App">🔄</button>
       <button type="button" class="icon-btn" id="bellBtn">🔔</button>
     </div>
   </header>
@@ -294,6 +348,46 @@
     SUBJECTS["Political Science"] = { "Chapter 1: Sheet Yuddh": build100("Chapter 1: Sheet Yuddh", []) };
     SUBJECTS["Hindi"] = { "Chapter 1: Baatcheet": build100("Chapter 1: Baatcheet", []) };
 
+    // Web Audio API Sound Effects
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSfx(type) {
+      if (!soundEnabled) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === "correct") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.setValueAtTime(880, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      } else if (type === "wrong") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now); osc.stop(now + 0.26);
+      } else {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.start(now); osc.stop(now + 0.07);
+      }
+    }
+
     let xp = 515, coins = 74, streak = 0, historyLog = [];
     let curSub = "History", curCh = HISTORY_CHAPTERS[0], qList = [], qIdx = 0, score = 0, locked = false;
     let deferredPrompt = null;
@@ -309,6 +403,7 @@
     }
 
     function openSubjects() {
+      playSfx("click");
       const rows = Object.keys(SUBJECTS).map(sub =>
         `<button type="button" class="row-btn" data-sub="${encodeURIComponent(sub)}"><span>${sub}</span><span class="badge-gold">${Object.keys(SUBJECTS[sub]).length} Chapters</span></button>`
       ).join("");
@@ -325,6 +420,7 @@
     }
 
     function startQuiz(sub, ch) {
+      playSfx("click");
       curSub = sub; curCh = ch;
       qList = (SUBJECTS[sub] && SUBJECTS[sub][ch]) ? SUBJECTS[sub][ch] : [];
       qIdx = 0; score = 0;
@@ -345,9 +441,9 @@
     }
 
     panelBody.addEventListener("click", (e) => {
-      if (e.target.id === "backSubBtn") return openSubjects();
+      if (e.target.id === "backSubBtn") { playSfx("click"); return openSubjects(); }
       const subBtn = e.target.closest("[data-sub]");
-      if (subBtn) return openChapters(decodeURIComponent(subBtn.dataset.sub));
+      if (subBtn) { playSfx("click"); return openChapters(decodeURIComponent(subBtn.dataset.sub)); }
       const qBtn = e.target.closest("[data-qsub]");
       if (qBtn) return startQuiz(decodeURIComponent(qBtn.dataset.qsub), decodeURIComponent(qBtn.dataset.qch));
 
@@ -359,11 +455,13 @@
         const all = Array.from(panelBody.querySelectorAll(".opt-btn"));
         all.forEach(b => b.disabled = true);
         if (chosen === right) {
+          playSfx("correct");
           optBtn.classList.add("ok"); score += 1; xp += 10; coins += 2; streak = Math.max(streak, 1);
           document.getElementById("xpCount").textContent = xp;
           document.getElementById("coinCount").textContent = coins;
           document.getElementById("streakCount").textContent = streak;
         } else {
+          playSfx("wrong");
           optBtn.classList.add("no");
           if (all[right]) all[right].classList.add("ok");
         }
@@ -372,6 +470,7 @@
       }
 
       if (e.target.id === "nextBtn") {
+        playSfx("click");
         if (qIdx + 1 < qList.length) {
           qIdx += 1;
           renderQuestion();
@@ -380,22 +479,45 @@
           showPanel("Quiz Complete", `<p style="font-size:16px;font-weight:800;margin-bottom:12px;">Score: ${score}/${qList.length} • XP: ${xp}</p><button type="button" class="back-btn" id="backChBtn">← Chapters</button>`);
         }
       }
-      if (e.target.id === "backChBtn") openChapters(curSub);
+      if (e.target.id === "backChBtn") { playSfx("click"); openChapters(curSub); }
     });
 
-    document.getElementById("panelClose").onclick = () => panel.classList.add("hidden");
+    document.getElementById("soundBtn").onclick = () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundBtn").textContent = soundEnabled ? "🔊" : "🔇";
+      if (soundEnabled) playSfx("click");
+    };
+
+    document.getElementById("refreshBtn").onclick = async () => {
+      playSfx("click");
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const r of regs) await r.unregister();
+      }
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      const url = new URL(location.href);
+      url.searchParams.set("v", Date.now());
+      location.replace(url.toString());
+    };
+
+    document.getElementById("panelClose").onclick = () => { playSfx("click"); panel.classList.add("hidden"); };
     document.getElementById("menuBtn").onclick = openSubjects;
     document.getElementById("qClasses").onclick = openSubjects;
     document.getElementById("qTests").onclick = () => startQuiz("History", HISTORY_CHAPTERS[0]);
-    document.getElementById("qDoubts").onclick = () => showPanel("My Doubts", `<p style="color:#cbd5e1;">Suman Roy (12th Arts): Apna sawal yahan note karein.</p>`);
-    document.getElementById("giftBtn").onclick = () => showPanel("Rewards", `<p style="color:#fde047;">Quiz poore karo aur +25 XP lo!</p>`);
-    document.getElementById("bellBtn").onclick = () => showPanel("Notifications", `<p style="color:#cbd5e1;">History ke sabhi 15 chapters (100 Qs) ready hain.</p>`);
-    document.getElementById("batchDots").onclick = () => showPanel("Batch Info", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`);
+    document.getElementById("qDoubts").onclick = () => { playSfx("click"); showPanel("My Doubts", `<p style="color:#cbd5e1;">Suman Roy (12th Arts): Apna sawal yahan note karein.</p>`); };
+    document.getElementById("giftBtn").onclick = () => { playSfx("click"); showPanel("Rewards", `<p style="color:#fde047;">Quiz poore karo aur +25 XP lo!</p>`); };
+    document.getElementById("bellBtn").onclick = () => { playSfx("click"); showPanel("Notifications", `<p style="color:#cbd5e1;">History ke sabhi 15 chapters (100 Qs) ready hain.</p>`); };
+    document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("Batch Info", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
     document.getElementById("zBatches").onclick = openSubjects;
-    document.getElementById("zDownloads").onclick = () => showPanel("My Downloads", `<div class="row-btn"><span>12th Arts Notes Pack</span><span class="badge-gold">Ready</span></div>`);
-    document.getElementById("zDashboard").onclick = () => showPanel("Dashboard", `<p style="color:#fde047;">XP: ${xp} • Coins: ${coins} • Streak: ${streak}</p>`);
-    document.getElementById("zHistory").onclick = () => showPanel("My History", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">Abhi koi quiz history nahi hai.</p>`}</div>`);
-    document.getElementById("zBookmarks").onclick = () => showPanel("Bookmarks", `<div class="row-btn"><span>🔖 History - Harappa Sabhyata</span></div>`);
+    document.getElementById("zDownloads").onclick = () => { playSfx("click"); showPanel("My Downloads", `<div class="row-btn"><span>12th Arts Notes Pack</span><span class="badge-gold">Ready</span></div>`); };
+    document.getElementById("zDashboard").onclick = () => { playSfx("click"); showPanel("Dashboard", `<p style="color:#fde047;">XP: ${xp} • Coins: ${coins} • Streak: ${streak}</p>`); };
+    document.getElementById("zHistory").onclick = () => { playSfx("click"); showPanel("My History", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">Abhi koi quiz history nahi hai.</p>`}</div>`); };
+    document.getElementById("zBookmarks").onclick = () => { playSfx("click"); showPanel("Bookmarks", `<div class="row-btn"><span>🔖 History - Harappa Sabhyata</span></div>`); };
     document.getElementById("zBattle").onclick = () => startQuiz("History", HISTORY_CHAPTERS[0]);
 
     const navMap = {
@@ -408,6 +530,7 @@
     };
     Object.keys(navMap).forEach(id => {
       document.getElementById(id).onclick = () => {
+        playSfx("click");
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
         document.getElementById(id).classList.add("active");
         navMap[id]();
@@ -416,6 +539,7 @@
 
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
     document.getElementById("installBtn").onclick = async () => {
+      playSfx("click");
       if (!deferredPrompt) return alert("Chrome ke ⋮ menu se 'Install app' dabao.");
       deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
     };
