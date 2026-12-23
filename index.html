@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>माइंड मास्टर - 12वीं कला</title>
-  <link rel="manifest" href="./manifest.json?v=114" />
+  <link rel="manifest" href="./manifest.json?v=115" />
   <meta name="theme-color" content="#070b16" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=114" />
+  <link rel="apple-touch-icon" href="./logo.png?v=115" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -90,7 +90,12 @@
       background: #064e3b; color: #6ee7b7; border: 1px solid #10b981;
       font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
     }
-    .pass-name { font-size: 20px; font-weight: 800; margin-top: 10px; }
+    .pass-name-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+    .pass-name { font-size: 20px; font-weight: 800; }
+    .edit-name-btn {
+      background: #141c31; color: #fde047; border: 1px solid #d4af37;
+      border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
     .pass-meta { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
 
     .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
@@ -138,9 +143,7 @@
       background: #1e293b; border-color: #fde047; color: #fde047; font-weight: 800;
     }
 
-    .quiz-controls {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px;
-    }
+    .quiz-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
     .ctrl-btn {
       background: #15213d; border: 1px solid #334155; color: #f8fafc;
       padding: 10px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
@@ -165,10 +168,10 @@
 
     .lb-row {
       display: flex; align-items: center; justify-content: space-between;
-      background: #0b1224; border: 1px solid #28385c; border-radius: 12px;
-      padding: 10px 12px; font-size: 13px; font-weight: 700;
+      background: #0b1224; border: 1px solid #d4af37; border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; font-weight: 800; color: #fde047;
     }
-    .lb-row.me { border-color: #d4af37; background: #1e1b0d; color: #fde047; }
+    .lb-note { font-size: 12px; color: #94a3b8; margin-top: 10px; line-height: 1.45; }
 
     .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
     .zone-card {
@@ -223,15 +226,15 @@
     <div class="top-left">
       <button type="button" class="icon-btn" id="menuBtn">☰</button>
       <div class="logo-wrap">
-        <img src="./logo.png?v=114" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
+        <img src="./logo.png?v=115" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
       </div>
     </div>
     <div class="stats-row">
       <button type="button" class="icon-btn" id="soundBtn" title="आवाज़ चालू/बंद">🔊</button>
       <button type="button" class="icon-btn" id="giftBtn" title="इनाम">🎁</button>
       <div class="stat-pill">🔥 <span id="streakCount">0</span></div>
-      <div class="stat-pill xp">अंक <span id="xpCount">515</span></div>
-      <div class="stat-pill coin">🪙 <span id="coinCount">74</span></div>
+      <div class="stat-pill xp">अंक <span id="xpCount">0</span></div>
+      <div class="stat-pill coin">🪙 <span id="coinCount">0</span></div>
       <button type="button" class="icon-btn" id="refreshBtn" title="ऐप रीफ्रेश">🔄</button>
       <button type="button" class="icon-btn" id="bellBtn" title="सूचनाएं">🔔</button>
     </div>
@@ -259,7 +262,10 @@
         </div>
         <div class="verified">सत्यापित ✓</div>
       </div>
-      <div class="pass-name">सुमन रॉय</div>
+      <div class="pass-name-row">
+        <div class="pass-name" id="studentNameDisplay">सुमन रॉय</div>
+        <button type="button" class="edit-name-btn" id="editNameBtn">नाम बदलें</button>
+      </div>
       <div class="pass-meta">12वीं कला • MM-12A-129-031 • लक्ष्य 450/500</div>
     </div>
 
@@ -289,7 +295,7 @@
 
     <div class="footer-quote">
       <p>पढ़ लो चाहे कहीं से,<br>मंज़िल मिलेगी यहीं से...</p>
-      <div class="footer-brand">❤️ माइंड मास्टर • सुमन रॉय</div>
+      <div class="footer-brand">❤️ माइंड मास्टर • <span id="footerName">सुमन रॉय</span></div>
     </div>
   </main>
 
@@ -385,23 +391,21 @@
       }
     }
 
-    let xp = Number(localStorage.getItem("mm_xp") || 515);
-    let coins = Number(localStorage.getItem("mm_coins") || 74);
+    // Real user-only state (no bots/dummy users)
+    let playerName = localStorage.getItem("mm_player_name") || "सुमन रॉय";
+    let xp = Number(localStorage.getItem("mm_xp") || 0);
+    let coins = Number(localStorage.getItem("mm_coins") || 0);
     let streak = Number(localStorage.getItem("mm_streak") || 0);
     let historyLog = JSON.parse(localStorage.getItem("mm_history") || "[]");
 
-    const BASE_PLAYERS = [
-      { name: "अमित कुमार", xp: 940 },
-      { name: "प्रिया कुमारी", xp: 780 },
-      { name: "रोहित शर्मा", xp: 620 },
-      { name: "नेहा वर्मा", xp: 410 }
-    ];
-
     function syncStatsUI() {
+      localStorage.setItem("mm_player_name", playerName);
       localStorage.setItem("mm_xp", String(xp));
       localStorage.setItem("mm_coins", String(coins));
       localStorage.setItem("mm_streak", String(streak));
       localStorage.setItem("mm_history", JSON.stringify(historyLog.slice(0, 20)));
+      document.getElementById("studentNameDisplay").textContent = playerName;
+      document.getElementById("footerName").textContent = playerName;
       document.getElementById("xpCount").textContent = xp;
       document.getElementById("coinCount").textContent = coins;
       document.getElementById("streakCount").textContent = streak;
@@ -423,14 +427,13 @@
 
     function openLeaderboard() {
       playSfx("click");
-      const board = BASE_PLAYERS.map(p => ({ ...p, me: false }))
-        .concat([{ name: "सुमन रॉय (आप)", xp: xp, me: true }])
-        .sort((a, b) => b.xp - a.xp);
-
-      const rows = board.map((p, idx) =>
-        `<div class="lb-row ${p.me ? "me" : ""}"><span>#${idx + 1} ${p.name}</span><span>${p.xp} XP</span></div>`
-      ).join("");
-      showPanel("लीडरबोर्ड (XP के अनुसार)", `<div class="stack">${rows}</div>`);
+      const html = `
+        <div class="stack">
+          <div class="lb-row"><span>#1 ${playerName}</span><span>${xp} XP</span></div>
+        </div>
+        <p class="lb-note">यहाँ कोई बॉट या पहले से जुड़ा नाम नहीं है। जो छात्र इस डिवाइस पर क्विज़ खेलकर सबमिट करेगा, उसी का नाम और XP दिखेगा।</p>
+      `;
+      showPanel("लीडरबोर्ड (सिर्फ आपका XP)", html);
     }
 
     function openSubjects() {
@@ -454,7 +457,7 @@
       playSfx("click");
       curSub = sub; curCh = ch;
       qList = (SUBJECTS[sub] && SUBJECTS[sub][ch]) ? SUBJECTS[sub][ch] : [];
-      userAnswers = new Array(qList.length).fill(null); // null = skip/unanswered
+      userAnswers = new Array(qList.length).fill(null);
       qIdx = 0;
       renderQuestion();
     }
@@ -467,7 +470,7 @@
       showPanel(`${curSub} • ${curCh}`, `
         <div class="q-meta">
           <span>प्रश्न ${qIdx + 1}/${qList.length}</span>
-          <span>हल: ${attemptedCount} • बिना उत्तर/छोड़े: ${qList.length - attemptedCount}</span>
+          <span>हल: ${attemptedCount} • छोड़े/बाकी: ${qList.length - attemptedCount}</span>
         </div>
         <div class="q-text">${item.q}</div>
         <div id="opts">${item.options.map((o, i) =>
@@ -496,11 +499,10 @@
       xp += earnedXp;
       coins += earnedCoins;
       if (correct > 0) streak = Math.max(streak, 1);
+      historyLog.unshift(`${curSub} (${curCh}) — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
       syncStatsUI();
 
       playSfx(correct >= wrong ? "correct" : "wrong");
-      historyLog.unshift(`${curSub} (${curCh}) — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
-      syncStatsUI();
 
       showPanel("अंतिम परिणाम", `
         <div class="result-grid">
@@ -550,6 +552,15 @@
       if (e.target.id === "backChBtn") { playSfx("click"); openChapters(curSub); }
     });
 
+    document.getElementById("editNameBtn").onclick = () => {
+      playSfx("click");
+      const nextName = prompt("अपना नाम लिखें:", playerName);
+      if (nextName && nextName.trim()) {
+        playerName = nextName.trim();
+        syncStatsUI();
+      }
+    };
+
     async function hardRefreshApp(btnEl) {
       playSfx("click");
       if (btnEl) { btnEl.classList.add("spinning"); btnEl.textContent = "⏳"; btnEl.disabled = true; }
@@ -582,11 +593,11 @@
     document.getElementById("qTests").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
     document.getElementById("qDoubts").onclick = openLeaderboard;
     document.getElementById("giftBtn").onclick = () => { playSfx("click"); showPanel("इनाम", `<p style="color:#fde047;">टेस्ट सबमिट करें और XP बढ़ाकर लीडरबोर्ड में ऊपर आएं!</p>`); };
-    document.getElementById("bellBtn").onclick = () => { playSfx("click"); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">अब टेस्ट में तुरंत उत्तर नहीं दिखेगा — सबमिट के बाद सही/ग़लत/छोड़े गए प्रश्न दिखेंगे।</p>`); };
+    document.getElementById("bellBtn").onclick = () => { playSfx("click"); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">अब लीडरबोर्ड में कोई बॉट नहीं है — सिर्फ आपका XP दिखेगा।</p>`); };
     document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("बैच जानकारी", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
     document.getElementById("zBatches").onclick = openSubjects;
     document.getElementById("zDownloads").onclick = openLeaderboard;
-    document.getElementById("zDashboard").onclick = () => { playSfx("click"); showPanel("डैशबोर्ड", `<p style="color:#fde047;">अंक: ${xp} XP • सिक्के: ${coins} • सिलसिला: ${streak}</p>`); };
+    document.getElementById("zDashboard").onclick = () => { playSfx("click"); showPanel("डैशबोर्ड", `<p style="color:#fde047;">${playerName} • अंक: ${xp} XP • सिक्के: ${coins} • सिलसिला: ${streak}</p>`); };
     document.getElementById("zHistory").onclick = () => { playSfx("click"); showPanel("इतिहास लॉग", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">अभी कोई क्विज़ इतिहास नहीं है।</p>`}</div>`); };
     document.getElementById("zBookmarks").onclick = () => { playSfx("click"); showPanel("बुकमार्क", `<div class="row-btn"><span>🔖 इतिहास - हड़प्पा सभ्यता</span></div>`); };
     document.getElementById("zBattle").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
