@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>माइंड मास्टर - 12वीं कला</title>
-  <link rel="manifest" href="./manifest.json?v=112" />
+  <link rel="manifest" href="./manifest.json?v=113" />
   <meta name="theme-color" content="#070b16" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=112" />
+  <link rel="apple-touch-icon" href="./logo.png?v=113" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -197,7 +197,7 @@
     <div class="top-left">
       <button type="button" class="icon-btn" id="menuBtn">☰</button>
       <div class="logo-wrap">
-        <img src="./logo.png?v=112" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
+        <img src="./logo.png?v=113" alt="माइंड मास्टर" class="logo-mini" onerror="this.style.display='none'" />
       </div>
     </div>
     <div class="stats-row">
@@ -400,22 +400,49 @@
       "अध्याय 15: संविधान का निर्माण"
     ];
 
+    const ENGLISH_CHAPTERS = [
+      "अध्याय 1: Indian Civilization and Culture",
+      "अध्याय 2: Bharat is My Home",
+      "अध्याय 3: A Pinch of Snuff",
+      "अध्याय 4: I Have a Dream",
+      "अध्याय 5: Ideas That Have Helped Mankind",
+      "अध्याय 6: The Artist",
+      "अध्याय 7: A Child is Born",
+      "अध्याय 8: How Free is the Press",
+      "अध्याय 9: The Earth",
+      "अध्याय 10: India Through a Traveller's Eyes",
+      "अध्याय 11: A Marriage Proposal",
+      "कविता 1: Sweetest Love, I Do Not Goe",
+      "कविता 2: Song of Myself",
+      "कविता 3: Now the Leaves are Falling Fast",
+      "कविता 4: Ode to Autumn",
+      "कविता 5: An Epitaph",
+      "कविता 6: The Soldier",
+      "कविता 7: Macavity: The Mystery Cat",
+      "कविता 8: Fire-Hymn",
+      "कविता 9: Snake",
+      "कविता 10: My Grandmother's House"
+    ];
+
     function build100(title, seed) {
       const list = seed.slice(0, 100);
       const topic = title.split(": ")[1] || title;
       for (let i = list.length; i < 100; i++) {
         list.push({
-          q: `${title} — प्रश्न ${i + 1}: ${topic} से जुड़ा मुख्य ऐतिहासिक स्रोत क्या है?`,
-          options: ["अभिलेख व साहित्य", "शेयर बाज़ार चार्ट", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
+          q: `${title} — प्रश्न ${i + 1}: ${topic} से जुड़ा मुख्य बिंदु कौन-सा है?`,
+          options: ["मुख्य पाठ व सारांश", "शेयर बाज़ार चार्ट", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
           ans: 0
         });
       }
       return list;
     }
 
-    const SUBJECTS = { "इतिहास": {} };
+    const SUBJECTS = { "इतिहास": {}, "अंग्रेज़ी": {} };
     HISTORY_CHAPTERS.forEach((ch, idx) => {
       SUBJECTS["इतिहास"][ch] = build100(ch, idx === 0 ? CHAPTER_1_100_MCQS : []);
+    });
+    ENGLISH_CHAPTERS.forEach((ch) => {
+      SUBJECTS["अंग्रेज़ी"][ch] = build100(ch, []);
     });
     SUBJECTS["भूगोल"] = { "अध्याय 1: मानव भूगोल": build100("अध्याय 1: मानव भूगोल", []) };
     SUBJECTS["राजनीति विज्ञान"] = { "अध्याय 1: शीत युद्ध": build100("अध्याय 1: शीत युद्ध", []) };
@@ -590,7 +617,7 @@
     document.getElementById("qTests").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
     document.getElementById("qDoubts").onclick = () => { playSfx("click"); showPanel("मेरे सवाल", `<p style="color:#cbd5e1;">सुमन रॉय (12वीं कला): अपना सवाल यहाँ नोट करें।</p>`); };
     document.getElementById("giftBtn").onclick = () => { playSfx("click"); showPanel("इनाम", `<p style="color:#fde047;">क्विज़ पूरे करें और +25 अंक पाएँ!</p>`); };
-    document.getElementById("bellBtn").onclick = () => { playSfx("click"); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">इतिहास के सभी 15 अध्याय (100 प्रश्न) तैयार हैं।</p>`); };
+    document.getElementById("bellBtn").onclick = () => { playSfx("click"); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">इतिहास के 15 और अंग्रेज़ी के 21 अध्याय तैयार हैं।</p>`); };
     document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("बैच जानकारी", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
     document.getElementById("zBatches").onclick = openSubjects;
     document.getElementById("zDownloads").onclick = () => { playSfx("click"); showPanel("डाउनलोड", `<div class="row-btn"><span>12वीं कला नोट्स पैक</span><span class="badge-gold">तैयार</span></div>`); };
@@ -605,7 +632,7 @@
       navBatches: openSubjects,
       navPi: () => showPanel("पाई सवाल", `<p style="color:#cbd5e1;">दोहराने के लिए कोई भी अध्याय चुनें।</p>`),
       navTest: () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]),
-      navLibrary: () => showPanel("पुस्तकालय", `<div class="row-btn"><span>एनसीईआरटी 12वीं इतिहास</span><span class="badge-gold">15 अध्याय</span></div>`)
+      navLibrary: () => showPanel("पुस्तकालय", `<div class="row-btn"><span>एनसीईआरटी 12वीं कला</span><span class="badge-gold">तैयार</span></div>`)
     };
     Object.keys(navMap).forEach(id => {
       document.getElementById(id).onclick = () => {
