@@ -3,1120 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MIND MASTER - 12वीं कला</title>
-  <link rel="manifest" href="./manifest.json?v=128" />
-  <meta name="theme-color" content="#070b16" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=128" />
+  <title>Mind Map — Smart ID & Squad Clash</title>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { background: #070b16; color: #f8fafc; min-height: 100vh; padding: 14px 12px 48px; }
+    .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Gold Smart ID / Pass Card */
+    .gold-card {
+      position: relative;
+      background: linear-gradient(150deg, #1b1a17 0%, #0e1424 100%);
+      border: 2px solid #eab308;
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55), inset 0 0 24px rgba(234,179,8,0.08);
+      overflow: hidden;
     }
-    html, body {
+    .gold-card::before, .gold-card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 36px;
+      border: 2px solid #eab308;
       background: #070b16;
-      color: #f8fafc;
-      min-height: 100vh;
-      padding-bottom: 112px;
-      overscroll-behavior: none;
-      -webkit-tap-highlight-color: transparent;
+    }
+    .gold-card::before { left: -10px; border-radius: 0 20px 20px 0; border-left: none; }
+    .gold-card::after { right: -10px; border-radius: 20px 0 0 20px; border-right: none; }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-left { display: flex; align-items: center; gap: 12px; }
+    .gold-badge {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fde047, #d97706);
+      color: #070b16; display: grid; place-items: center; font-size: 22px; font-weight: 900; flex-shrink: 0;
+    }
+    .card-title { font-size: 19px; font-weight: 900; color: #f8fafc; line-height: 1.15; }
+    .card-sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+    .flip-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(234,179,8,0.12); border: 1.5px solid #eab308;
+      color: #fde047; font-size: 18px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+    .verified-pill {
+      background: rgba(16,185,129,0.14); border: 1.5px solid #10b981;
+      color: #34d399; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800;
     }
 
-    .brand-anim {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      animation: mmBrandFloat 2.8s ease-in-out infinite;
-    }
-    .brand-mind {
-      color: #38bdf8;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
-      animation: mmMindPulse 2.8s ease-in-out infinite;
-    }
-    .brand-master {
-      color: #facc15;
-      text-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
-      animation: mmMasterPulse 2.8s ease-in-out infinite;
-    }
-    @keyframes mmBrandFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-1.5px) scale(1.03); }
-    }
-    @keyframes mmMindPulse {
-      0%, 100% { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
-      50% { color: #7dd3fc; text-shadow: 0 0 15px rgba(125, 211, 252, 0.9); }
-    }
-    @keyframes mmMasterPulse {
-      0%, 100% { color: #facc15; text-shadow: 0 0 8px rgba(250, 204, 21, 0.45); }
-      50% { color: #fde047; text-shadow: 0 0 15px rgba(253, 224, 71, 0.9); }
-    }
-
-    .login-gate {
-      position: fixed; inset: 0; z-index: 200000;
-      background: radial-gradient(circle at top, #172554 0%, #070b16 68%);
-      display: grid; place-items: center; padding: 18px;
-    }
-    .login-card {
-      width: 100%; max-width: 390px;
-      background: #10182c; border: 1.5px solid #d4af37;
-      border-radius: 18px; padding: 22px 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-    }
-    .login-brand { text-align: center; margin-bottom: 18px; }
-    .login-brand h1 { font-size: 24px; font-weight: 900; }
-    .login-brand p { font-size: 12px; color: #94a3b8; margin-top: 6px; }
-    .field-lbl { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    .field-inp {
-      width: 100%; background: #070b16; color: #f8fafc;
-      border: 1px solid #334155; border-radius: 11px;
-      padding: 12px; font-size: 14px; margin-bottom: 12px;
-    }
-    .field-inp:focus { outline: none; border-color: #fde047; }
-    .login-btn {
-      width: 100%; background: #d4af37; color: #070b16;
-      border: none; border-radius: 11px; padding: 12px;
-      font-size: 15px; font-weight: 900; cursor: pointer;
-    }
-    .login-err {
-      color: #fca5a5; background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.4); border-radius: 10px;
-      padding: 9px 11px; font-size: 12px; margin-bottom: 12px;
-    }
-    .login-note { font-size: 11px; color: #94a3b8; margin-top: 12px; line-height: 1.45; }
-
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: #0d1220; border-bottom: 1px solid #1e293b;
-      position: sticky; top: 0; z-index: 40;
-    }
-    .top-left { display: flex; align-items: center; gap: 10px; }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 999px; border: 1px solid #334155;
-      background: #141c31; color: #f8fafc; font-weight: 700; cursor: pointer;
-      display: grid; place-items: center; font-size: 15px;
-    }
-    .top-brand-txt { font-size: 15px; }
-    .top-user-chip {
-      background: #141c31; border: 1px solid #d4af37; color: #fde047;
-      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 800;
-      max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-
-    .logo-wrap {
-      position: relative; width: 38px; height: 38px; border-radius: 50%;
-      display: grid; place-items: center; padding: 2px; flex-shrink: 0;
-    }
-    .logo-wrap::before {
-      content: ""; position: absolute; inset: 0; border-radius: 50%;
-      background: conic-gradient(from 0deg, #fde047, #38bdf8, #a855f7, transparent 70%, #fde047);
-      animation: mmSpinRing 2.6s linear infinite;
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-      pointer-events: none;
-    }
-    .logo-mini {
-      position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%;
-      object-fit: cover; border: 1.5px solid #d4af37; background: #111827;
-    }
-    @keyframes mmSpinRing { to { transform: rotate(360deg); } }
-
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
-      z-index: 150000; display: flex;
-    }
-    .drawer-panel {
-      width: 290px; max-width: 82vw; height: 100%;
-      background: #0d1220; border-right: 1.5px solid #d4af37;
-      padding: 18px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
-    }
-    .drawer-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-bottom: 12px; border-bottom: 1px solid #1e293b;
-    }
-    .drawer-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 14px; }
     .stat-pill {
-      background: #141c31; border: 1px solid #334155; border-radius: 10px;
-      padding: 7px 6px; font-size: 11px; font-weight: 800; color: #f8fafc;
-      text-align: center;
+      background: #0d1322; border: 1px solid rgba(234,179,8,0.35);
+      border-radius: 999px; padding: 9px 8px; text-align: center;
+      font-size: 13px; font-weight: 800; color: #f8fafc;
     }
-    .stat-pill.xp { border-color: #6366f1; color: #c7d2fe; }
-    .stat-pill.coin { border-color: #d4af37; color: #fde047; }
-    .drawer-item {
-      width: 100%; background: #15213d; border: 1px solid #334155; color: #f8fafc;
-      padding: 12px 13px; border-radius: 12px; font-size: 13px; font-weight: 800;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
-    }
-    .drawer-item.power { border-color: #38bdf8; color: #7dd3fc; background: rgba(14, 116, 144, 0.25); }
-    .drawer-item.danger { border-color: #ef4444; color: #fca5a5; background: rgba(127, 29, 29, 0.25); }
-    .drawer-item.spinning span:last-child { animation: mmBtnSpin 0.6s linear infinite; display: inline-block; }
-    @keyframes mmBtnSpin { to { transform: rotate(360deg); } }
-
-    .batch-banner { background: #151824; border-bottom: 1px solid #262e45; padding: 14px 16px; }
-    .batch-lbl { font-size: 11px; letter-spacing: 0.8px; color: #94a3b8; font-weight: 800; margin-bottom: 6px; }
-    .batch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .batch-select {
-      flex: 1; background: #0f1526; color: #f8fafc; border: 1px solid #334155;
-      border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700;
-    }
-    .dots-btn { background: none; border: none; color: #cbd5e1; font-size: 20px; cursor: pointer; padding: 4px 8px; }
-    .install-btn {
-      margin-top: 10px; width: 100%; background: #d4af37; color: #070b16;
-      border: none; border-radius: 10px; padding: 11px 12px; font-size: 13px;
-      font-weight: 900; cursor: pointer;
+    .cta-gold {
+      width: 100%; border: none; border-radius: 15px; padding: 14px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #070b16; font-size: 16px; font-weight: 900; cursor: pointer;
     }
 
-    .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px; }
-    .pass-card {
-      background: linear-gradient(145deg, #171b2b, #0e1320);
-      border: 1.5px solid #d4af37; border-radius: 16px; padding: 14px; margin-bottom: 16px;
+    .pass-box {
+      margin: 14px 0 12px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(234,179,8,0.35); border-radius: 16px;
+      padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .pass-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pass-title { font-size: 15px; font-weight: 800; color: #fde047; }
-    .pass-sub { font-size: 12px; color: #94a3b8; }
-    .verified {
-      background: #064e3b; color: #6ee7b7; border: 1px solid #10b981;
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    .pass-lbl { font-size: 11px; letter-spacing: 0.8px; color: #eab308; font-weight: 800; }
+    .pass-name { font-size: 22px; font-weight: 900; margin-top: 2px; }
+    .topper-pill {
+      background: rgba(234,179,8,0.16); border: 1.5px solid #eab308;
+      color: #fde047; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800;
     }
-    .pass-name { font-size: 20px; font-weight: 800; margin-top: 10px; }
-    .pass-meta { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
-
-    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
-    .quick-card {
-      background: #11182c; border: 1px solid #1e293b; border-radius: 14px;
-      padding: 12px 6px; text-align: center; cursor: pointer; color: #f8fafc;
-    }
-    .quick-card.power-card { border-color: #38bdf8; }
-    .q-ico {
-      width: 38px; height: 38px; border-radius: 12px; margin: 0 auto 7px;
-      display: grid; place-items: center; font-size: 18px;
-    }
-    .q-classes { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(248, 113, 113, 0.4); }
-    .q-reels { background: rgba(236, 72, 153, 0.18); border: 1px solid rgba(244, 114, 182, 0.4); }
-    .q-power { background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(56, 189, 248, 0.65); }
-    .q-lb { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); }
-    .q-label { font-size: 11px; font-weight: 800; }
-
-    .panel {
-      background: #10182c; border: 1px solid #28385c; border-radius: 16px;
-      padding: 14px; margin-bottom: 18px;
-    }
-    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-    .sec-title { font-size: 17px; font-weight: 800; color: #f8fafc; }
-    .back-btn {
-      background: #172554; color: #fde047; border: 1px solid #d4af37;
-      border-radius: 9px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .pass-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .chip-meta {
+      flex: 1; background: #141a29; border: 1px solid #334155;
+      border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 800; color: #e2e8f0;
     }
 
-    .subj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .subj-card {
-      border: none; border-radius: 18px; padding: 14px;
-      display: flex; align-items: center; gap: 12px;
-      cursor: pointer; text-align: left; color: #ffffff;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
-      transition: transform 0.15s ease;
-    }
-    .subj-card:active { transform: scale(0.97); }
-    .subj-ico-box {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.18);
-      display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
-    }
-    .subj-name { font-size: 16px; font-weight: 800; line-height: 1.2; }
-    .subj-sub { font-size: 11px; opacity: 0.9; margin-top: 3px; font-weight: 600; }
+    /* Multiplayer Clash Lobby & Arena */
+    .panel { background: #10182c; border: 1px solid #28385c; border-radius: 18px; padding: 15px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .panel-title { font-size: 16px; font-weight: 900; color: #fde047; }
+    .room-code { background: #070b16; border: 1px solid #38bdf8; color: #7dd3fc; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; }
 
-    .subj-history { background: linear-gradient(135deg, #4f46e5, #6d28d9); }
-    .subj-geography { background: linear-gradient(135deg, #059669, #047857); }
-    .subj-polsci { background: linear-gradient(135deg, #ea580c, #c2410c); }
-    .subj-hindi { background: linear-gradient(135deg, #db2777, #be185d); }
-    .subj-english { background: linear-gradient(135deg, #0284c7, #0369a1); }
-    .subj-homesci { background: linear-gradient(135deg, #9333ea, #7e22ce); }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .mode-btn {
+      background: #0b1224; border: 1.5px solid #334155; color: #e2e8f0;
+      border-radius: 12px; padding: 10px 6px; font-size: 13px; font-weight: 900; cursor: pointer;
+    }
+    .mode-btn.active { border-color: #facc15; background: rgba(250,204,21,0.16); color: #fde047; }
 
-    .mode-pill {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
-      border-radius: 999px; margin-bottom: 8px; background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc; border: 1px solid #38bdf8;
+    .teams-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .team-box { background: #0b1224; border: 1px solid #28385c; border-radius: 14px; padding: 10px; }
+    .team-title { font-size: 12px; font-weight: 900; margin-bottom: 6px; }
+    .team-a .team-title { color: #38bdf8; }
+    .team-b .team-title { color: #f87171; }
+    .slot-inp {
+      width: 100%; background: #11182c; border: 1px solid #334155; color: #f8fafc;
+      border-radius: 8px; padding: 7px 8px; font-size: 12px; margin-bottom: 6px;
     }
-    .stack { display: flex; flex-direction: column; gap: 8px; }
-    .row-btn {
-      width: 100%; background: #15213d; border: 1px solid #334155; color: #f8fafc;
-      padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
+    .vs-badge { font-size: 14px; font-weight: 900; color: #facc15; text-align: center; }
+
+    .clash-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff;
+      border: none; border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer;
     }
-    .badge-gold {
-      background: #2b2109; border: 1px solid #d4af37; color: #fde047;
-      font-size: 11px; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    .btn-secondary {
+      background: #15213d; color: #fde047; border: 1px solid #eab308;
+      border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer;
     }
 
-    .test-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .timer-pill {
-      background: #141c31; border: 1px solid #334155; color: #e2e8f0;
-      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 800;
+    .arena { margin-top: 12px; background: #0b1224; border: 1px solid #334155; border-radius: 14px; padding: 12px; }
+    .score-bar { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; margin-bottom: 10px; }
+    .q-txt { font-size: 15px; font-weight: 800; line-height: 1.4; margin-bottom: 10px; }
+    .opt-btn {
+      width: 100%; background: #11182c; border: 1px solid #334155; color: #f8fafc;
+      border-radius: 11px; padding: 10px 12px; text-align: left; font-size: 13px; font-weight: 700;
+      margin-bottom: 7px; cursor: pointer;
     }
-    .submit-pill-btn {
-      background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff;
-      border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .test-sub-lbl { font-size: 12px; color: #818cf8; font-weight: 700; margin-bottom: 10px; }
-
-    .q-palette { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
-    .q-palette::-webkit-scrollbar { display: none; }
-    .pal-btn {
-      min-width: 36px; height: 34px; border-radius: 9px; border: 1px solid #334155;
-      background: #0b1224; color: #cbd5e1; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0;
-    }
-    .pal-btn.answered { background: rgba(34, 197, 94, 0.18); border-color: #22c55e; color: #86efac; }
-    .pal-btn.review { background: rgba(250, 204, 21, 0.18); border-color: #facc15; color: #fde047; }
-    .pal-btn.active { border: 2px solid #ef4444; color: #fff; }
-
-    .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
-    .pill-dark {
-      background: #172038; border: 1px solid #334155; color: #e2e8f0;
-      border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700;
-    }
-    .pill-vvi {
-      background: rgba(124, 58, 237, 0.25); border: 1px solid #a855f7; color: #f3e8ff;
-      border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 800;
-    }
-    .q-text { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 8px; }
-
-    .review-row {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 700; color: #cbd5e1; margin: 6px 0 14px; cursor: pointer;
-    }
-    .review-row input { width: 16px; height: 16px; accent-color: #facc15; }
-
-    .opt-radio-btn {
-      width: 100%; background: #0b1224; border: 1.5px solid #283552; color: #f8fafc;
-      border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 14px; font-weight: 600; cursor: pointer; text-align: left;
-    }
-    .opt-radio-btn.selected { border-color: #818cf8; background: rgba(99, 102, 241, 0.16); color: #fff; }
-    .opt-left { display: flex; align-items: center; gap: 10px; }
-    .opt-num { color: #94a3b8; font-weight: 800; min-width: 18px; }
-    .opt-pipe { color: #334155; }
-    .radio-dot {
-      width: 18px; height: 18px; border-radius: 50%; border: 2px solid #64748b; flex-shrink: 0;
-      display: grid; place-items: center;
-    }
-    .opt-radio-btn.selected .radio-dot { border-color: #818cf8; }
-    .opt-radio-btn.selected .radio-dot::after {
-      content: ""; width: 8px; height: 8px; border-radius: 50%; background: #818cf8;
-    }
-
-    .test-nav-row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 12px; }
-    .prev-big-btn {
-      background: #141c31; border: 1px solid #334155; color: #cbd5e1;
-      border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 800; cursor: pointer;
-    }
-    .save-next-btn {
-      background: linear-gradient(135deg, #6366f1, #7c3aed); border: none; color: #fff;
-      border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 800; cursor: pointer;
-    }
-
-    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .res-box {
-      background: #0b1224; border: 1px solid #334155; border-radius: 12px;
-      padding: 12px 8px; text-align: center;
-    }
-    .res-box.ok { border-color: #22c55e; color: #86efac; }
-    .res-box.no { border-color: #ef4444; color: #fca5a5; }
-    .res-box.sk { border-color: #facc15; color: #fde047; }
-    .res-num { font-size: 20px; font-weight: 900; }
-    .res-lbl { font-size: 11px; margin-top: 3px; }
-
-    .lb-row {
-      display: flex; align-items: center; justify-content: space-between;
-      background: #0b1224; border: 1px solid #d4af37; border-radius: 12px;
-      padding: 12px 14px; font-size: 14px; font-weight: 800; color: #fde047;
-    }
-    .lb-note { font-size: 12px; color: #94a3b8; margin-top: 10px; line-height: 1.45; }
-
-    .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
-    .zone-card {
-      background: #11182c; border: 1px solid #1e293b; border-radius: 14px;
-      padding: 14px 8px; text-align: center; cursor: pointer; color: #f8fafc;
-    }
-    .zone-card.power-zone { border-color: #38bdf8; }
-    .zone-ico { font-size: 22px; margin-bottom: 6px; display: block; color: #93c5fd; }
-    .zone-txt { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .footer-quote { padding: 12px 4px 20px; color: #cbd5e1; }
-    .footer-quote p { font-size: 20px; font-weight: 800; line-height: 1.3; color: #94a3b8; }
-    .footer-brand { margin-top: 8px; font-size: 12px; color: #fde047; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    /* Raised Center Power Dock */
-    .dock-wrap {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-      padding: 0 8px 8px; pointer-events: none;
-    }
-    .dock-bar {
-      position: relative; pointer-events: auto;
-      background: #0d1220; border: 1px solid #1e293b; border-radius: 20px;
-      display: grid; grid-template-columns: 1fr 1fr 84px 1fr 1fr;
-      align-items: center; padding: 6px 4px 8px;
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
-    }
-    .dock-bar::before {
-      content: ""; position: absolute; top: -1px; left: 12%; right: 12%; height: 2px;
-      background: linear-gradient(90deg, transparent, #fde047 45%, #38bdf8 75%, transparent);
-      opacity: 0.75; pointer-events: none;
-    }
-    .dock-btn {
-      background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 6px 4px; border-radius: 14px;
-    }
-    .dock-btn.active {
-      color: #38bdf8; background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .dock-power-slot { position: relative; display: flex; justify-content: center; align-items: center; }
-    .dock-power-btn {
-      position: relative; top: -22px; width: 72px; height: 72px; border-radius: 50%;
-      border: 3px solid #fde047;
-      background: radial-gradient(circle at 35% 25%, #fde047, #f59e0b 62%, #d97706 100%);
-      color: #ffffff; font-size: 11px; font-weight: 900; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-      box-shadow: 0 0 0 5px #070b16, 0 0 22px rgba(250, 204, 21, 0.65);
-      transition: transform 0.15s ease;
-    }
-    .dock-power-btn:active { transform: scale(0.95); }
-    .dock-power-ico { font-size: 24px; line-height: 1; }
-
-    #mmHardRefresh {
-      position: fixed; right: 14px; bottom: 98px; width: 48px; height: 48px;
-      border-radius: 50%; border: 2px solid #d4af37; background: #0d1220;
-      color: #fde047; font-size: 20px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.6); z-index: 99999; cursor: pointer;
-    }
+    .opt-btn.ok { border-color: #22c55e; background: rgba(34,197,94,0.18); }
+    .opt-btn.no { border-color: #ef4444; background: rgba(239,68,68,0.18); }
+    .status-note { font-size: 11px; color: #94a3b8; margin-top: 8px; line-height: 1.4; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <section id="loginGate" class="login-gate">
-    <form id="loginForm" class="login-card">
-      <div class="login-brand">
-        <h1><span class="brand-anim"><span class="brand-mind">MIND</span><span class="brand-master">MASTER</span></span></h1>
-        <p>आगे बढ़ने के लिए यूज़रनेम और पासवर्ड दर्ज करें</p>
-      </div>
-      <div id="loginError" class="login-err hidden"></div>
-      <label class="field-lbl" for="loginUser">यूज़रनेम</label>
-      <input type="text" id="loginUser" class="field-inp" placeholder="अपना नाम / यूज़रनेम लिखें" autocomplete="username" required />
-      <label class="field-lbl" for="loginPass">पासवर्ड</label>
-      <input type="password" id="loginPass" class="field-inp" placeholder="कम से कम 4 अक्षर का पासवर्ड" autocomplete="current-password" required />
-      <button type="submit" class="login-btn">लॉगिन / रजिस्टर करें</button>
-      <p class="login-note">नया यूज़रनेम डालने पर इस डिवाइस में नया अकाउंट बन जाएगा; पहले से बने यूज़रनेम पर सही पासवर्ड डालना होगा।</p>
-    </form>
-  </section>
-
-  <div id="drawerBackdrop" class="drawer-backdrop hidden">
-    <aside class="drawer-panel" role="dialog" aria-label="मेनू">
-      <div class="drawer-head">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="logo-wrap">
-            <img src="./logo.png?v=128" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
-          </div>
+  <div class="wrap">
+    <!-- Mind Map Smart ID / Pass Card -->
+    <section class="gold-card">
+      <div class="card-top">
+        <div class="card-left">
+          <div class="gold-badge" id="cardIcon">🎓</div>
           <div>
-            <div style="font-size:14px;font-weight:900;color:#fde047;" id="drawerUserName">छात्र</div>
-            <div style="font-size:11px;color:#94a3b8;">12वीं कला</div>
+            <div class="card-title" id="cardTitle">Mind Map Smart ID</div>
+            <div class="card-sub" id="cardSub">Verify • 1v1 • Mission • Target</div>
           </div>
         </div>
-        <button type="button" class="icon-btn" id="closeDrawerBtn">✕</button>
-      </div>
-
-      <div class="drawer-stats">
-        <div class="stat-pill">🔥 <span id="streakCount">0</span></div>
-        <div class="stat-pill xp">अंक <span id="xpCount">0</span></div>
-        <div class="stat-pill coin">🪙 <span id="coinCount">0</span></div>
-      </div>
-
-      <button type="button" class="drawer-item power" id="drawerPowerBtn"><span>⚡ पावर मोड</span><span>नया</span></button>
-      <button type="button" class="drawer-item" id="drawerReelsBtn"><span>🎬 रील्स क्विज़</span><span>10 प्रश्न</span></button>
-      <button type="button" class="drawer-item" id="soundBtn"><span>आवाज़</span><span id="soundStateTxt">🔊 चालू</span></button>
-      <button type="button" class="drawer-item" id="giftBtn"><span>इनाम</span><span>🎁</span></button>
-      <button type="button" class="drawer-item" id="bellBtn"><span>सूचनाएं</span><span>🔔</span></button>
-      <button type="button" class="drawer-item" id="refreshBtn"><span>ऐप रीफ्रेश</span><span>🔄</span></button>
-      <button type="button" class="drawer-item danger" id="logoutBtn"><span>लॉगआउट</span><span>🚪</span></button>
-    </aside>
-  </div>
-
-  <div id="appShell" class="hidden">
-    <header class="topbar">
-      <div class="top-left">
-        <button type="button" class="icon-btn" id="menuBtn" title="मेनू">☰</button>
-        <div class="logo-wrap">
-          <img src="./logo.png?v=128" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
+        <div id="rightSlot">
+          <button type="button" class="flip-btn" id="flipTopBtn" title="Pass dikhayein">↻</button>
         </div>
-        <span class="top-brand-txt brand-anim"><span class="brand-mind">MIND</span><span class="brand-master">MASTER</span></span>
       </div>
-      <div class="top-user-chip" id="topUserChip">छात्र</div>
-    </header>
 
-    <section class="batch-banner">
-      <div class="batch-lbl">आपका बैच</div>
-      <div class="batch-row">
-        <select id="batchSelect" class="batch-select">
-          <option value="कक्षा 12वीं">कक्षा 12वीं</option>
-          <option value="कक्षा 10वीं">कक्षा 10वीं</option>
-        </select>
-        <button type="button" class="dots-btn" id="batchDots">⋮</button>
+      <div id="smartView">
+        <div class="stats-row">
+          <div class="stat-pill">⚡ <span id="xpVal">1219</span> XP</div>
+          <div class="stat-pill">🔥 <span id="daysVal">4</span> Days</div>
+          <div class="stat-pill">◎ <span id="accVal">55</span>% Acc</div>
+        </div>
+        <button type="button" class="cta-gold" id="openPassBtn">🪪 Open Mind Map Pass →</button>
       </div>
-      <button type="button" id="installBtn" class="install-btn">📲 MIND MASTER ऐप इंस्टॉल करें</button>
+
+      <div id="passView" class="hidden">
+        <div class="pass-box">
+          <div>
+            <div class="pass-lbl">STUDENT NAME</div>
+            <div class="pass-name" id="studentName">Suman Roy</div>
+          </div>
+          <div class="topper-pill">👑 TOPPER OF THE WEEK</div>
+        </div>
+        <div class="pass-foot">
+          <div class="chip-meta">💳 12th Arts • MM-12A-129-031</div>
+          <button type="button" class="flip-btn" id="flipBackBtn" title="Smart ID dikhayein">↻</button>
+        </div>
+      </div>
     </section>
 
-    <main class="wrap">
-      <div class="pass-card">
-        <div class="pass-top">
-          <div>
-            <div class="pass-title">MIND MASTER पास</div>
-            <div class="pass-sub">आधिकारिक छात्र पहचान पत्र</div>
-          </div>
-          <div class="verified">सत्यापित ✓</div>
-        </div>
-        <div class="pass-name" id="studentNameDisplay">छात्र</div>
-        <div class="pass-meta">12वीं कला • MM-12A-129-031 • लक्ष्य 450/500</div>
+    <!-- Multiplayer Clash Lobby (1v1, 2v2, 3v3, 4v4, 1v2, 1v4) -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">⚔️ Mind Map Squad Clash</div>
+        <div class="room-code" id="roomCode">ROOM: MM-409</div>
       </div>
 
-      <div class="quick-grid">
-        <button type="button" class="quick-card" id="qClasses"><div class="q-ico q-classes">▶️</div><div class="q-label">विषय</div></button>
-        <button type="button" class="quick-card" id="qReels"><div class="q-ico q-reels">🎬</div><div class="q-label">रील्स क्विज़</div></button>
-        <button type="button" class="quick-card power-card" id="qPower"><div class="q-ico q-power">⚡</div><div class="q-label">पावर</div></button>
-        <button type="button" class="quick-card" id="qDoubts"><div class="q-ico q-lb">🏆</div><div class="q-label">रैंक</div></button>
+      <div class="mode-grid" id="modeGrid">
+        <button type="button" class="mode-btn active" data-mode="1v1">1v1</button>
+        <button type="button" class="mode-btn" data-mode="2v2">2v2</button>
+        <button type="button" class="mode-btn" data-mode="3v3">3v3</button>
+        <button type="button" class="mode-btn" data-mode="4v4">4v4</button>
+        <button type="button" class="mode-btn" data-mode="1v2">1v2</button>
+        <button type="button" class="mode-btn" data-mode="1v4">1v4</button>
       </div>
 
-      <section id="dynamicPanel" class="panel">
-        <div class="sec-head">
-          <div class="sec-title" id="panelTitle">विषय चुनें</div>
-          <button type="button" class="back-btn" id="panelClose">बंद करें</button>
+      <div class="teams-grid">
+        <div class="team-box team-a">
+          <div class="team-title">Squad A (Aapki Team)</div>
+          <div id="teamASlots"></div>
         </div>
-        <div id="panelBody"></div>
-      </section>
-
-      <div class="sec-head"><div class="sec-title">मेरा स्टडी ज़ोन</div></div>
-      <div class="zone-grid">
-        <button type="button" class="zone-card" id="zBatches"><span class="zone-ico">🖥️</span><div class="zone-txt">मेरे बैच</div></button>
-        <button type="button" class="zone-card" id="zReels"><span class="zone-ico">🎬</span><div class="zone-txt">रील्स क्विज़</div></button>
-        <button type="button" class="zone-card power-zone" id="zPower"><span class="zone-ico">⚡</span><div class="zone-txt">पावर मोड</div></button>
-        <button type="button" class="zone-card" id="zDownloads"><span class="zone-ico">🏆</span><div class="zone-txt">लीडरबोर्ड</div></button>
-        <button type="button" class="zone-card" id="zHistory"><span class="zone-ico">🕒</span><div class="zone-txt">इतिहास लॉग</div></button>
-        <button type="button" class="zone-card" id="zBattle"><span class="zone-ico">🛡️</span><div class="zone-txt">मुकाबला</div></button>
-      </div>
-
-      <div class="footer-quote">
-        <p>पढ़ लो चाहे कहीं से,<br>मंज़िल मिलेगी यहीं से...</p>
-        <div class="footer-brand">
-          <span>❤️</span>
-          <span class="brand-anim"><span class="brand-mind">MIND</span><span class="brand-master">MASTER</span></span>
-          <span>• <span id="footerName">छात्र</span></span>
+        <div class="vs-badge">VS</div>
+        <div class="team-box team-b">
+          <div class="team-title">Squad B (Bandhu)</div>
+          <div id="teamBSlots"></div>
         </div>
       </div>
-    </main>
 
-    <div class="dock-wrap">
-      <nav class="dock-bar" aria-label="मुख्य नेविगेशन">
-        <button type="button" class="dock-btn" id="navHome"><span>🏠</span>होम</button>
-        <button type="button" class="dock-btn active" id="navStudy"><span>📚</span>पढ़ाई</button>
+      <div class="clash-actions">
+        <button type="button" class="btn-primary" id="startClashBtn">▶ Clash Shuru Karein</button>
+        <button type="button" class="btn-secondary" id="copyInviteBtn">🔗 Invite Code Copy</button>
+      </div>
 
-        <div class="dock-power-slot">
-          <button type="button" class="dock-power-btn" id="navPower" aria-label="पावर मोड">
-            <span class="dock-power-ico">⚡</span>
-            <span>Power</span>
-          </button>
+      <div class="arena hidden" id="arenaBox">
+        <div class="score-bar">
+          <span style="color:#38bdf8;">Squad A: <span id="scoreA">0</span></span>
+          <span id="qCounter">Q 1/5</span>
+          <span style="color:#f87171;">Squad B: <span id="scoreB">0</span></span>
         </div>
+        <div class="q-txt" id="clashQ"></div>
+        <div id="clashOpts"></div>
+      </div>
 
-        <button type="button" class="dock-btn" id="navDownloads"><span>⬇️</span>डाउनलोड</button>
-        <button type="button" class="dock-btn" id="navOffline"><span>🏆</span>रैंक</button>
-      </nav>
-    </div>
-
-    <button id="mmHardRefresh" type="button" aria-label="ऐप रीफ्रेश करें">↻</button>
+      <p class="status-note">
+        Note: Ye abhi local/simulated match chalata hai. Doosre phones ke saath real-time sync ke liye <code>connectMultiplayerSocket(roomCode)</code> mein apna WebSocket/Firebase URL jodein.
+      </p>
+    </section>
   </div>
 
   <script>
-    const SUBJECT_CARDS = [
-      { key: "इतिहास", label: "इतिहास", sub: "15 अध्याय", icon: "🏛️", cls: "subj-history" },
-      { key: "भूगोल", label: "भूगोल", sub: "अध्याय", icon: "🌍", cls: "subj-geography" },
-      { key: "राजनीति विज्ञान", label: "राजनीति विज्ञान", sub: "अध्याय", icon: "⚖️", cls: "subj-polsci" },
-      { key: "हिंदी", label: "हिंदी", sub: "अध्याय", icon: "📖", cls: "subj-hindi" },
-      { key: "अंग्रेज़ी", label: "अंग्रेज़ी", sub: "21 पाठ", icon: "📝", cls: "subj-english" },
-      { key: "गृह विज्ञान", label: "गृह विज्ञान", sub: "अध्याय", icon: "🏠", cls: "subj-homesci" }
-    ];
-
-    const REELS_QUIZ_MCQS = [
-      { q: "1. इंस्टाग्राम रील्स और यूट्यूब शॉर्ट्स के लिए मानक वर्टिकल आस्पेक्ट रेशियो क्या है?", options: ["16:9", "9:16", "4:3", "1:1"], ans: 1 },
-      { q: "2. शॉर्ट-फॉर्म सिस्टम को सबसे ज़्यादा कौन-सा संकेत बताता है कि रील आगे दिखानी चाहिए?", options: ["4K से ऊपर रिज़ॉल्यूशन", "पूरा देखना और दोबारा देखना", "कुल ड्राफ़्ट संख्या", "फ़ाइल का साइज़"], ans: 1 },
-      { q: "3. रील के पहले 1 से 3 सेकंड के हुक का मुख्य उद्देश्य क्या है?", options: ["विषय को देर से बताना", "स्क्रॉल रोकना और साफ़ फ़ायदा बताना", "क्रेडिट लंबा करना", "वॉटरमार्क लगाना"], ans: 1 },
-      { q: "4. मुख्य टेक्स्ट और चेहरे को नीचे व दाएँ किनारे से दूर क्यों रखना चाहिए?", options: ["ऐप के बटन/ओवरले वहाँ आते हैं", "ऑडियो वहाँ कटता है", "रंग उलटे दिखते हैं", "कैमरा 50% क्रॉप करता है"], ans: 0 },
-      { q: "5. छोटी रील में सीमलेस लूप बनाने का सबसे अच्छा तरीका क्या है?", options: ["3 सेकंड का काला फ़ेड", "आखिरी फ़्रेम को शुरुआती गति से मिलाना", "240p बिटरेट", "ऑडियो सिंक बंद करना"], ans: 1 },
-      { q: "6. क्रिएटर या बिज़नेस अकाउंट पर ट्रेंडिंग कमर्शियल गाने की आम सीमा क्या है?", options: ["आस्पेक्ट लॉक होना", "लाइसेंस से कमाई या रीयूज़ रुक सकता है", "कैप्शन हटना", "3 सेकंड की सीमा"], ans: 1 },
-      { q: "7. सिंक्ड या बर्न-इन कैप्शन जोड़ने से मुख्य रूप से क्या सुधरता है?", options: ["पहुँच और बिना आवाज़ देखने पर रिटेंशन", "लेंस फ़ोकल लेंथ", "RAW डायनामिक रेंज", "स्टोरेज कम्प्रेशन"], ans: 0 },
-      { q: "8. शैक्षणिक रील्स के लिए किस शेयर एक्शन का महत्व ज़्यादा होता है?", options: ["DM में भेजना और सेव करना", "सिर्फ़ ड्राफ़्ट एक्सपोर्ट", "केवल प्रोफ़ाइल विज़िट", "थंबनेल ज़ूम"], ans: 0 },
-      { q: "9. बोलने वाली रील्स में 24 या 30 fps क्यों ज़्यादा स्वाभाविक लगता है?", options: ["देखने की गति और मोशन ब्लर से मेल खाता है", "शोर पूरी तरह हटता है", "ऑटो-फ़ोकस बंद होता है", "बैटरी दोगुनी चलती है"], ans: 0 },
-      { q: "10. दो रील आइडिया की A/B टेस्टिंग का सबसे साफ़ तरीका क्या है?", options: ["हुक, ऑडियो और विषय सब बदल दें", "विषय व फ़ॉर्मैट स्थिर रखकर एक चीज़ बदलें", "वही फ़ाइल दो बार डालें", "अलग-अलग निश वाले अकाउंट पर चलाएँ"], ans: 1 }
-    ];
-
-    const POWER_MODE_MCQS = [
-      { q: "1. पावर जाँच: बिना काले किनारों के फ़ोन रील भरने वाला फ़्रेम अनुपात कौन-सा है?", options: ["9:16", "16:9", "21:9", "4:5"], ans: 0 },
-      { q: "2. पावर जाँच: 10 सेकंड की रील दोबारा देखने पर क्या होता है?", options: ["रिटेंशन 0 होता है", "वॉच-टाइम और लूप सिग्नल बढ़ते हैं", "ऑडियो म्यूट होता है", "कैप्शन बंद होते हैं"], ans: 1 },
-      { q: "3. पावर जाँच: रील्स के दाएँ किनारे पर आमतौर पर क्या होता है?", options: ["लाइक, कमेंट और शेयर बटन", "ऊपर स्टेटस घड़ी", "ब्राउज़र एड्रेस बार", "डेस्कटॉप टास्कबार"], ans: 0 },
-      { q: "4. पावर जाँच: अगली रील में हुक रिटेंशन सुधारने का सबसे अच्छा तरीका क्या है?", options: ["नतीजे या तनाव से शुरुआत करें", "5 सेकंड का लोगो इंट्रो लगाएँ", "सबटाइटल हटाएँ", "स्थिर फ़ोटो रखें"], ans: 0 },
-      { q: "5. पावर जाँच: रील बूस्ट करने से पहले ऑडियो अधिकार क्यों देखें?", options: ["कॉपीराइट या कम पहुँच से बचने के लिए", "FPS घटाने के लिए", "फ़ॉन्ट बदलने के लिए", "रंग पलटने के लिए"], ans: 0 },
-      { q: "6. पावर जाँच: ट्यूटोरियल रील्स में 'सेव' के साथ सबसे अच्छा कौन-सा मेट्रिक जुड़ता है?", options: ["शेयर / DM भेजना", "सेव ड्राफ़्ट", "ऐप अपडेट", "वाई-फ़ाई स्पीड"], ans: 0 }
-    ];
-
-    const CHAPTER_1_100_MCQS = [
-      { q: "1. हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
-      { q: "2. हड़प्पा किस नदी के किनारे स्थित है?", options: ["सिंधु", "रावी", "सतलज", "व्यास"], ans: 1 },
-      { q: "3. हड़प्पा सभ्यता के उत्खनन का नेतृत्व किसने किया था?", options: ["राखलदास बनर्जी", "दयाराम साहनी", "जॉन मार्शल", "आर. एस. बिष्ट"], ans: 1 },
-      { q: "4. मोहनजोदड़ो की खोज किसने की थी?", options: ["दयाराम साहनी", "राखलदास बनर्जी", "माधोस्वरूप वत्स", "रंगनाथ राव"], ans: 1 },
-      { q: "5. मोहनजोदड़ो किस वर्ष खोजा गया था?", options: ["1920", "1921", "1922", "1925"], ans: 2 },
-      { q: "6. मोहनजोदड़ो किस नदी के तट पर स्थित है?", options: ["रावी", "सिंधु", "चिनाब", "घग्गर"], ans: 1 },
-      { q: "7. हड़प्पा सभ्यता किस प्रकार की सभ्यता थी?", options: ["ग्रामीण", "नगरीय", "जनजातीय", "पाषाणकालीन"], ans: 1 },
-      { q: "8. सिंधु घाटी सभ्यता का सबसे बड़ा स्थल भारत में कौन-सा है?", options: ["कालीबंगा", "लोथल", "राखीगढ़ी", "रोपड़"], ans: 2 },
-      { q: "9. 'मोहनजोदड़ो' का शाब्दिक अर्थ क्या है?", options: ["मृतकों का टीला", "जीवितों का शहर", "पवित्र नदी", "उन्नत बंदरगाह"], ans: 0 },
-      { q: "10. विशाल स्नानागार किस स्थल से मिला है?", options: ["हड़प्पा", "मोहनजोदड़ो", "लोथल", "धौलावीरा"], ans: 1 },
-      { q: "11. लोथल किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"], ans: 1 },
-      { q: "12. कालीबंगा किस राज्य में स्थित है?", options: ["गुजरात", "राजस्थान", "महाराष्ट्र", "उत्तर प्रदेश"], ans: 1 },
-      { q: "13. कालीबंगा का अर्थ क्या है?", options: ["लाल ईंटें", "काली चूड़ियाँ", "सफ़ेद पत्थर", "सूखी नदी"], ans: 1 },
-      { q: "14. हड़प्पा सभ्यता में ईंटों का अनुपात (लंबाई:चौड़ाई:मोटाई) क्या था?", options: ["2:1:1", "4:2:1", "3:2:1", "5:3:1"], ans: 1 },
-      { q: "15. हड़प्पा सभ्यता के लोगों का मुख्य व्यवसाय क्या था?", options: ["पशुपालन", "कृषि और व्यापार", "शिकार", "मछली पकड़ना"], ans: 1 },
-      { q: "16. हड़प्पा सभ्यता में 'फयॉन्स' किससे बनता था?", options: ["लोहे से", "घिसी रेत या बालू व चिपचिपे पदार्थ से", "ताँबे से", "लकड़ी से"], ans: 1 },
-      { q: "17. चन्हुदड़ो किसके लिए प्रसिद्ध था?", options: ["जहाज़ निर्माण", "मनके बनाने के कारखाने", "अनाज भंडार", "किलेबंदी"], ans: 1 },
-      { q: "18. 'भारतीय पुरातत्व का जनक' किसे कहा जाता है?", options: ["जॉन मार्शल", "अलेक्जेंडर कनिंघम", "आर. ई. एम. व्हीलर", "दयाराम साहनी"], ans: 1 },
-      { q: "19. हड़प्पा लिपि किस प्रकार की थी?", options: ["वर्णमाला आधारित", "भावचित्रात्मक (पिक्टोग्राफ़िक)", "ब्राह्मी", "खरोष्ठी"], ans: 1 },
-      { q: "20. हड़प्पा लिपि को पढ़ने में कब सफलता मिली?", options: ["1921 में", "1947 में", "अभी तक नहीं पढ़ी जा सकी", "1975 में"], ans: 2 },
-      { q: "21. धौलावीरा किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "हरियाणा", "मध्य प्रदेश"], ans: 1 },
-      { q: "22. बनावली किस राज्य में स्थित है?", options: ["पंजाब", "हरियाणा", "गुजरात", "राजस्थान"], ans: 1 },
-      { q: "23. हड़प्पा सभ्यता की मुहरें मुख्यतः किससे बनी होती थीं?", options: ["सोना", "सेलखड़ी (स्टीटाइट)", "काँच", "संगमरमर"], ans: 1 },
-      { q: "24. हड़प्पा सभ्यता में सबसे अधिक मुहरों पर किस पशु की आकृति मिलती है?", options: ["गाय", "एक सींग वाला जानवर (यूनिकॉर्न)", "घोड़ा", "शेर"], ans: 1 },
-      { q: "25. किस स्थल से जुते हुए खेत के साक्ष्य मिले हैं?", options: ["लोथल", "कालीबंगा", "हड़प्पा", "सुरकोटदा"], ans: 1 },
-      { q: "26. हड़प्पा सभ्यता में जल निकासी प्रणाली की सबसे बड़ी विशेषता क्या थी?", options: ["खुली नालियाँ", "ढकी हुई पक्की नालियाँ", "लकड़ी के पाइप", "कोई व्यवस्था नहीं"], ans: 1 },
-      { q: "27. 'ए स्टोरी ऑफ इंडियन आर्कियोलॉजी' किसकी पुस्तक है?", options: ["जॉन मार्शल", "एस. एन. राव", "कनिंघम", "बी. बी. लाल"], ans: 1 },
-      { q: "28. हड़प्पा सभ्यता में बाट किस पत्थर से बनाए जाते थे?", options: ["चर्ट (Chert)", "ग्रेनाइट", "बलुआ पत्थर", "चूना पत्थर"], ans: 0 },
-      { q: "29. हड़प्पा सभ्यता के निचले बाट किस प्रणाली पर आधारित थे?", options: ["दशमलव", "द्विआधारी (बाइनरी)", "रोमन", "अष्टक"], ans: 1 },
-      { q: "30. हड़प्पा सभ्यता के ऊपरी बाट किस प्रणाली का अनुसरण करते थे?", options: ["द्विआधारी", "दशमलव", "मैट्रिक", "कोई नहीं"], ans: 1 },
-      { q: "31. मेसोपोटामिया के लेखों में मेलुहा किस क्षेत्र को कहा गया है?", options: ["मिस्र", "सिंधु क्षेत्र (हड़प्पा)", "फ़ारस", "चीन"], ans: 1 },
-      { q: "32. ओमान से हड़प्पा सभ्यता में मुख्यतः क्या आता था?", options: ["कपास", "ताँबा", "नील", "चाँदी"], ans: 1 },
-      { q: "33. 'मातृदेवी' की मूर्तियाँ किस स्थल से बहुतायत में मिली हैं?", options: ["कालीबंगा", "हड़प्पा व मोहनजोदड़ो", "रोपड़", "आलमगीरपुर"], ans: 1 },
-      { q: "34. 'आद्य-शिव' (पशुपति) वाली मुहर कहाँ से मिली है?", options: ["हड़प्पा", "मोहनजोदड़ो", "लोथल", "धौलावीरा"], ans: 1 },
-      { q: "35. हड़प्पा सभ्यता में गाय का स्पष्ट प्रमाण दुर्लभ क्यों माना जाता है?", options: ["वे आयात करते थे", "मुहरों व कला में गाय का प्रमुख अंकन नहीं मिलता", "वे शाकाहारी नहीं थे", "उत्खनन अधूरा है"], ans: 1 },
-      { q: "36. हड़प्पा सभ्यता का सबसे दक्षिणी स्थल कौन-सा है?", options: ["मांडा", "दैमाबाद", "आलमगीरपुर", "सुत्कागेंडोर"], ans: 1 },
-      { q: "37. हड़प्पा सभ्यता का सबसे उत्तरी स्थल कौन-सा है?", options: ["मांडा", "रोपड़", "राखीगढ़ी", "बनावली"], ans: 0 },
-      { q: "38. हड़प्पा सभ्यता का सबसे पूर्वी स्थल कौन-सा है?", options: ["लोथल", "आलमगीरपुर", "कालीबंगा", "धौलावीरा"], ans: 1 },
-      { q: "39. हड़प्पा सभ्यता का सबसे पश्चिमी स्थल कौन-सा है?", options: ["सुत्कागेंडोर", "कोटदीजी", "चन्हुदड़ो", "अमरी"], ans: 0 },
-      { q: "40. दैमाबाद किस नदी के किनारे स्थित है?", options: ["नर्मदा", "प्रवरा", "ताप्ती", "कृष्णा"], ans: 1 },
-      { q: "41. हड़प्पा सभ्यता में दुर्ग आमतौर पर किस दिशा में होता था?", options: ["पूर्व", "पश्चिम", "उत्तर", "दक्षिण"], ans: 1 },
-      { q: "42. 'आर-37' कब्रिस्तान किस स्थल से मिला है?", options: ["मोहनजोदड़ो", "हड़प्पा", "लोथल", "कालीबंगा"], ans: 1 },
-      { q: "43. हड़प्पा सभ्यता में शवाधान के साथ क्या रखा जाता था?", options: ["केवल सिक्के", "मिट्टी के बर्तन व आभूषण", "लोहे के हथियार", "कागज़"], ans: 1 },
-      { q: "44. किस स्थल से गोदीवाड़ा के अवशेष माने जाते हैं?", options: ["हड़प्पा", "लोथल", "मोहनजोदड़ो", "राखीगढ़ी"], ans: 1 },
-      { q: "45. हड़प्पा सभ्यता में शासक वर्ग के बारे में इतिहासकारों में क्या स्थिति है?", options: ["एक ही राजा का प्रमाण है", "कोई एकमत नहीं; विभिन्न मत हैं", "लोकतंत्र था", "सैन्य शासन था"], ans: 1 },
-      { q: "46. 'पुरोहित राजा' की मूर्ति किस स्थल से मिली है?", options: ["हड़प्पा", "मोहनजोदड़ो", "कालीबंगा", "लोथल"], ans: 1 },
-      { q: "47. हड़प्पा सभ्यता में 'नर्तकी' की काँस्य मूर्ति कहाँ से मिली है?", options: ["हड़प्पा", "मोहनजोदड़ो", "चन्हुदड़ो", "बनावली"], ans: 1 },
-      { q: "48. हड़प्पा सभ्यता के पतन के कारणों में कौन शामिल नहीं है?", options: ["जलवायु परिवर्तन", "बाढ़ व नदियों का मार्ग बदलना", "लोहे के बड़े युद्ध टैंक", "वनों की कटाई"], ans: 2 },
-      { q: "49. भारतीय पुरातत्व सर्वेक्षण के पहले डायरेक्टर जनरल कौन थे?", options: ["जॉन मार्शल", "अलेक्जेंडर कनिंघम", "मार्टिमर व्हीलर", "दयाराम साहनी"], ans: 1 },
-      { q: "50. सिंधु घाटी सभ्यता की खोज की घोषणा किस वर्ष हुई थी?", options: ["1921", "1924", "1929", "1931"], ans: 1 },
-      { q: "51. हड़प्पा सभ्यता के किस स्थल से टेराकोटा हल का मॉडल मिला है?", options: ["लोथल", "बनावली", "हड़प्पा", "रोपड़"], ans: 1 },
-      { q: "52. 'चोलिस्तान' किस देश में स्थित रेगिस्तानी क्षेत्र है?", options: ["भारत", "पाकिस्तान", "अफ़ग़ानिस्तान", "ईरान"], ans: 1 },
-      { q: "53. हड़प्पा सभ्यता में अनाज पीसने की चक्कियाँ किस प्रकार की थीं?", options: ["विद्युत चक्की", "अवतल चक्कियाँ", "लोहे की चक्की", "पवन चक्की"], ans: 1 },
-      { q: "54. हड़प्पा सभ्यता में सिंचाई के लिए नहरों के अवशेष कहाँ मिले हैं?", options: ["शोर्तुगई (अफ़ग़ानिस्तान)", "लोथल", "कालीबंगा", "रोपड़"], ans: 0 },
-      { q: "55. हड़प्पा सभ्यता में ताँबे की प्राप्ति मुख्यतः कहाँ से होती थी?", options: ["खेतड़ी (राजस्थान)", "कोलार", "झरिया", "सलेम"], ans: 0 },
-      { q: "56. 'बालाकोट' और 'नागेश्वर' किस उद्योग के लिए जाने जाते थे?", options: ["लोहा गलाना", "शंख की वस्तुएँ बनाना", "काँच बनाना", "कपड़ा बुनना"], ans: 1 },
-      { q: "57. हड़प्पा सभ्यता में लाजवर्द मणि कहाँ से आती थी?", options: ["शोर्तुगई / बदख़्शां", "कच्छ", "मालवा", "दक्कन"], ans: 0 },
-      { q: "58. हड़प्पा सभ्यता की लिपि लिखी जाती थी:", options: ["बाएँ से दाएँ", "दाएँ से बाएँ (और कभी-कभी गोमूत्रिका शैली)", "ऊपर से नीचे", "केवल अंकों में"], ans: 1 },
-      { q: "59. 'स्ट्रेटिग्राफ़ी' का संबंध किससे है?", options: ["सिक्कों के अध्ययन से", "उत्खनन की परतों के अध्ययन से", "खगोल विज्ञान से", "भाषा विज्ञान से"], ans: 1 },
-      { q: "60. हड़प्पा सभ्यता में किस धातु का प्रयोग अज्ञात था?", options: ["ताँबा", "काँसा", "लोहा", "सोना"], ans: 2 },
-      { q: "61. हड़प्पा सभ्यता को 'काँस्य युगीन सभ्यता' क्यों कहते हैं?", options: ["यहाँ लोहा नहीं था", "काँसे के औज़ारों व वस्तुओं का व्यापक प्रयोग था", "केवल काँसे के सिक्के थे", "सोना वर्जित था"], ans: 1 },
-      { q: "62. मोहनजोदड़ो के विशाल स्नानागार को जलरोधी बनाने के लिए क्या लगाया गया था?", options: ["सीमेंट", "जिप्सम व चारकोल/बिटुमेन", "चूना पत्थर", "रबर"], ans: 1 },
-      { q: "63. हड़प्पा सभ्यता में 'दिलमन' किस आधुनिक स्थान से जुड़ा माना जाता है?", options: ["बहरीन", "मिस्र", "ग्रीस", "इराक"], ans: 0 },
-      { q: "64. हड़प्पा सभ्यता में 'मगान' किस क्षेत्र का प्राचीन नाम था?", options: ["ओमान", "सीरिया", "तुर्की", "नेपाल"], ans: 0 },
-      { q: "65. किस पुरातत्त्वविद् ने हड़प्पा के टीलों की दीवारों पर ध्यान दिलाया?", options: ["आर. ई. एम. व्हीलर", "कनिंघम", "मैक्स मूलर", "जेम्स प्रिंसेप"], ans: 0 },
-      { q: "66. उत्खनन के दौरान मिली अस्थियाँ किसकी जानकारी देती हैं?", options: ["व्यापार मार्गों की", "आहार, रोग व प्रजातियों की", "लिपि की", "मुद्रा की"], ans: 1 },
-      { q: "67. कनिंघम का 'अद्भुत संयोग' किससे जुड़ा था?", options: ["मुद्राओं से", "एक हड़प्पा मुहर जो उनके पास थी पर समय-काल नहीं समझ पाए", "ताँबे की कुल्हाड़ी से", "स्नानागार से"], ans: 1 },
-      { q: "68. किस स्थल से तीन भागों में विभाजित नगर योजना मिली है?", options: ["हड़प्पा", "धौलावीरा", "कालीबंगा", "रोपड़"], ans: 1 },
-      { q: "69. हड़प्पा सभ्यता में खिलौना गाड़ी के मॉडल कहाँ से मिले हैं?", options: ["बनावली व चन्हुदड़ो", "केवल लोथल", "मांडा", "राखीगढ़ी"], ans: 0 },
-      { q: "70. कपास की खेती का सबसे प्राचीन प्रमाण किस सभ्यता से जुड़ता है?", options: ["मिस्र", "सिंधु घाटी (हड़प्पा)", "मेसोपोटामिया", "रोम"], ans: 1 },
-      { q: "71. 'सिंडन' शब्द किसके लिए प्रयुक्त होता था?", options: ["चाँदी", "सूती वस्त्र / कपास", "गेहूँ", "हाथीदाँत"], ans: 1 },
-      { q: "72. हड़प्पा सभ्यता में ताँबे की इक्का गाड़ी कहाँ से मिली है?", options: ["हड़प्पा", "दैमाबाद", "लोथल", "कालीबंगा"], ans: 1 },
-      { q: "73. किस स्थल से अग्निकुंड के साक्ष्य मिले हैं?", options: ["मोहनजोदड़ो", "कालीबंगा व लोथल", "हड़प्पा", "धौलावीरा"], ans: 1 },
-      { q: "74. हड़प्पा सभ्यता में किसके अवशेष नहीं मिलते?", options: ["मातृदेवी", "प्रकृति/वृक्ष", "मंदिर के अवशेष", "पशुपति मुहर"], ans: 2 },
-      { q: "75. मोहनजोदड़ो में दुर्ग के भीतर कौन-सी संरचना नहीं थी?", options: ["माल गोदाम", "विशाल स्नानागार", "मंदिर के अवशेष", "ऊँचा चबूतरा"], ans: 2 },
-      { q: "76. हड़प्पा सभ्यता में वस्त्र का प्रमाण किस रूप में मिला है?", options: ["पूरे सूट", "चाँदी के पात्र से चिपका कपड़ा/मुहर पर छाप", "रेशमी साड़ी", "कंबल"], ans: 1 },
-      { q: "77. मोहरों का मुख्य उपयोग क्या था?", options: ["सिक्के की तरह", "लंबी दूरी के संचार व सामान की पहचान/सीलिंग", "खिलौने की तरह", "आभूषण की तरह"], ans: 1 },
-      { q: "78. किस स्थल से मनके में छेद करने के विशेष उपकरण मिले हैं?", options: ["चन्हुदड़ो व लोथल", "मांडा", "रोपड़", "सुरकोटदा"], ans: 0 },
-      { q: "79. हड़प्पा सभ्यता की समकालीन सभ्यता कौन-सी थी?", options: ["यूनानी", "मेसोपोटामिया", "मौर्य", "गुप्त"], ans: 1 },
-      { q: "80. हड़प्पा सभ्यता का सर्वाधिक मान्य कालखंड क्या है?", options: ["5000–3500 ई.पू.", "2600–1900 ई.पू.", "1500–1000 ई.पू.", "600–300 ई.पू."], ans: 1 },
-      { q: "81. 'परवर्ती हड़प्पा' चरण की विशेषता क्या थी?", options: ["बड़े नगरों का विस्तार", "शहरी केंद्रों का ह्रास व ग्रामीण जीवन की वापसी", "लोहे के सिक्के", "नई लिपि का आविष्कार"], ans: 1 },
-      { q: "82. बैलगाड़ी की टेराकोटा आकृतियाँ बताती हैं कि:", options: ["समुद्री यात्रा नहीं होती थी", "स्थलीय परिवहन प्रचलित था", "केवल घोड़े चलते थे", "पहिया अज्ञात था"], ans: 1 },
-      { q: "83. हड़प्पा सभ्यता में घोड़े के संदर्भ पर इतिहासकारों में क्या स्थिति है?", options: ["सर्वमान्य प्रमाण है", "विवादास्पद / अत्यंत सीमित", "मुख्य पशु था", "मुहरों पर सबसे अधिक है"], ans: 1 },
-      { q: "84. 'सुत्कागेंडोर' किस तट के निकट स्थित था?", options: ["अरब सागर तट", "बंगाल की खाड़ी", "लाल सागर", "कैस्पियन सागर"], ans: 0 },
-      { q: "85. चमड़े के बारे में मुख्यतः क्या कहा जाता है?", options: ["कोई लिखित विवरण नहीं", "प्रचुर साहित्यिक ग्रंथ हैं", "सिक्कों पर चित्र हैं", "शिलालेख हैं"], ans: 0 },
-      { q: "86. मृद्भांड पर किस रंग की चित्रकारी सामान्य थी?", options: ["हरे पर पीला", "लाल पर काला", "नीले पर सफ़ेद", "सफ़ेद पर भूरा"], ans: 1 },
-      { q: "87. किस स्थल से हड़प्पा लिपि का साइनबोर्ड मिला है?", options: ["हड़प्पा", "धौलावीरा", "लोथल", "कालीबंगा"], ans: 1 },
-      { q: "88. हड़प्पा सभ्यता में अनाज के रूप में मुख्यतः क्या उगाया जाता था?", options: ["गेहूँ, जौ, दालें व तिल", "केवल मक्का", "केवल आलू", "चाय व कॉफ़ी"], ans: 0 },
-      { q: "89. सूखने वाली नदी कौन-सी मानी जाती है?", options: ["यमुना", "घग्गर-हाकरा", "गोदावरी", "कावेरी"], ans: 1 },
-      { q: "90. कब्रों में ताँबे का दर्पण कहाँ से मिला है?", options: ["हड़प्पा", "कालीबंगा", "बनावली", "मांडा"], ans: 0 },
-      { q: "91. बस्तियाँ किस आधार पर बाँटी गई थीं?", options: ["ऊँचाई व दीवारबंदी (दुर्ग व निचला शहर)", "केवल धार्मिक वर्ण", "जातिगत सूची", "सैनिक रैंक"], ans: 0 },
-      { q: "92. जॉन मार्शल के उत्खनन की एक मुख्य आलोचना क्या थी?", options: ["उन्होंने कुछ नहीं लिखा", "समान मोटाई की क्षैतिज इकाइयों में खोदा, जिससे स्तरों का अंतर धुँधला हुआ", "उन्होंने भारत में काम नहीं किया", "उन्होंने मुहरें नष्ट कीं"], ans: 1 },
-      { q: "93. 'रंगपुर' किस राज्य में स्थित है?", options: ["राजस्थान", "गुजरात", "हरियाणा", "बिहार"], ans: 1 },
-      { q: "94. 'रोपड़' किस नदी के किनारे स्थित है?", options: ["सतलज", "सिंधु", "रावी", "नर्मदा"], ans: 0 },
-      { q: "95. उत्खनित वस्तुओं में सबसे कम क्या मिलता है?", options: ["मिट्टी के बर्तन", "पत्थर के औज़ार", "बड़े राजमहल/मंदिर", "मनके"], ans: 2 },
-      { q: "96. मानकीकरण किससे स्पष्ट होता है?", options: ["ईंट, बाट व नगर योजना से", "केवल सिक्कों से", "केवल मंदिरों से", "केवल शिलालेखों से"], ans: 0 },
-      { q: "97. 'कोटदीजी' किस देश में स्थित हड़प्पा स्थल है?", options: ["भारत", "पाकिस्तान", "नेपाल", "भूटान"], ans: 1 },
-      { q: "98. शंख के बने चूड़ियों के टुकड़े कहाँ मिले हैं?", options: ["केवल मोहनजोदड़ो", "अनेक स्थलों (लोथल, नागेश्वर, बालाकोट आदि)", "केवल मांडा", "किसी भी स्थल पर नहीं"], ans: 1 },
-      { q: "99. सोना कहाँ से मिलता था?", options: ["दक्षिण भारत (कर्नाटक/कोलार) व आयात से", "हिमालय के ग्लेशियर से", "समुद्र के नमक से", "किसी स्रोत से नहीं"], ans: 0 },
-      { q: "100. पुरातत्त्व का मुख्य महत्व क्या है?", options: ["यह केवल काल्पनिक कथाएँ देता है", "लिखित साक्ष्य न होने या अधूरे होने पर भौतिक अवशेषों से इतिहास गढ़ता है", "यह केवल सिक्कों की कीमत बताता है", "यह भाषा का अनुवाद करता है"], ans: 1 }
-    ];
-
-    const HISTORY_CHAPTERS = [
-      "अध्याय 1: हड़प्पा सभ्यता", "अध्याय 2: राजा, किसान और नगर", "अध्याय 3: बंधुत्व, जाति तथा वर्ग",
-      "अध्याय 4: विचारक, विश्वास और इमारतें", "अध्याय 5: यात्रियों के नज़रिये", "अध्याय 6: भक्ति-सूफी परंपराएँ",
-      "अध्याय 7: एक साम्राज्य की राजधानी: विजयनगर", "अध्याय 8: किसान, ज़मींदार और राज्य", "अध्याय 9: शासक और इतिवृत्त",
-      "अध्याय 10: उपनिवेशवाद और देहात", "अध्याय 11: विद्रोही और राज्य", "अध्याय 12: औपनिवेशिक शहर",
-      "अध्याय 13: महात्मा गांधी और राष्ट्रीय आंदोलन", "अध्याय 14: विभाजन को समझना", "अध्याय 15: संविधान का निर्माण"
-    ];
-
-    const ENGLISH_CHAPTERS = [
-      "अध्याय 1: भारतीय सभ्यता और संस्कृति", "अध्याय 2: भारत मेरा घर है", "अध्याय 3: एक चुटकी नसवार",
-      "अध्याय 4: मेरा एक सपना है", "अध्याय 5: मानवता को मदद देने वाले विचार", "अध्याय 6: कलाकार",
-      "अध्याय 7: एक बच्चे का जन्म", "अध्याय 8: प्रेस कितनी स्वतंत्र है", "अध्याय 9: पृथ्वी",
-      "अध्याय 10: यात्री की नज़र से भारत", "अध्याय 11: विवाह का प्रस्ताव",
-      "कविता 1: सबसे प्यारी प्रिया, मैं नहीं जाता", "कविता 2: मेरा अपना गीत", "कविता 3: अब पत्ते तेज़ी से गिर रहे हैं",
-      "कविता 4: पतझड़ को गीत", "कविता 5: एक समाधि-लेख", "कविता 6: सैनिक",
-      "कविता 7: मैकैविटी — रहस्यमयी बिल्ली", "कविता 8: अग्नि-भजन", "कविता 9: साँप", "कविता 10: मेरी नानी का घर"
-    ];
-
-    function build100(title) {
-      const list = [];
-      const topic = title.split(": ")[1] || title;
-      for (let i = 0; i < 100; i++) {
-        list.push({
-          q: `${i + 1}. ${title} — ${topic} से जुड़ा मुख्य बिंदु कौन-सा है?`,
-          options: ["मुख्य पाठ व सारांश", "शेयर बाज़ार चार्ट", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
-          ans: 0
-        });
-      }
-      return list;
-    }
-
-    const SUBJECTS = {
-      "इतिहास": {},
-      "भूगोल": { "अध्याय 1: मानव भूगोल": build100("अध्याय 1: मानव भूगोल") },
-      "राजनीति विज्ञान": { "अध्याय 1: शीत युद्ध": build100("अध्याय 1: शीत युद्ध") },
-      "हिंदी": { "अध्याय 1: बातचीत": build100("अध्याय 1: बातचीत") },
-      "अंग्रेज़ी": {},
-      "गृह विज्ञान": { "अध्याय 1: पोषण व स्वास्थ्य": build100("अध्याय 1: पोषण व स्वास्थ्य") },
-      "रील्स क्विज़": { "रील्स क्विज़ (10 प्रश्न)": REELS_QUIZ_MCQS },
-      "पावर": { "पावर आधार (6 प्रश्न)": POWER_MODE_MCQS }
-    };
-    HISTORY_CHAPTERS.forEach((ch, idx) => {
-      SUBJECTS["इतिहास"][ch] = idx === 0 ? CHAPTER_1_100_MCQS : build100(ch);
-    });
-    ENGLISH_CHAPTERS.forEach((ch) => {
-      SUBJECTS["अंग्रेज़ी"][ch] = build100(ch);
-    });
-
-    let soundEnabled = true;
-    let audioCtx = null;
-    function playSfx(type) {
-      if (!soundEnabled) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      if (type === "correct") {
-        osc.type = "triangle"; osc.frequency.setValueAtTime(660, now); osc.frequency.setValueAtTime(880, now + 0.08);
-        gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.start(now); osc.stop(now + 0.23);
-      } else if (type === "wrong") {
-        osc.type = "sawtooth"; osc.frequency.setValueAtTime(240, now); osc.frequency.linearRampToValueAtTime(150, now + 0.22);
-        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.start(now); osc.stop(now + 0.26);
-      } else {
-        osc.type = "sine"; osc.frequency.setValueAtTime(520, now);
-        gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-        osc.start(now); osc.stop(now + 0.07);
-      }
-    }
-
-    function getUsers() { return JSON.parse(localStorage.getItem("mm_users_v1") || "{}"); }
-    function saveUsers(users) { localStorage.setItem("mm_users_v1", JSON.stringify(users)); }
-
-    let currentUser = localStorage.getItem("mm_active_user") || "";
-    let xp = 0, coins = 0, streak = 0, historyLog = [];
-
-    function loadUserData(username) {
-      const rec = getUsers()[username] || {};
-      xp = Number(rec.xp || 0);
-      coins = Number(rec.coins || 0);
-      streak = Number(rec.streak || 0);
-      historyLog = Array.isArray(rec.history) ? rec.history : [];
-    }
-
-    function syncStatsUI() {
-      if (!currentUser) return;
-      const users = getUsers();
-      users[currentUser] = { ...(users[currentUser] || {}), xp, coins, streak, history: historyLog.slice(0, 20) };
-      saveUsers(users);
-      document.getElementById("studentNameDisplay").textContent = currentUser;
-      document.getElementById("footerName").textContent = currentUser;
-      document.getElementById("drawerUserName").textContent = currentUser;
-      document.getElementById("topUserChip").textContent = currentUser;
-      document.getElementById("xpCount").textContent = xp;
-      document.getElementById("coinCount").textContent = coins;
-      document.getElementById("streakCount").textContent = streak;
-    }
-
-    const loginGate = document.getElementById("loginGate");
-    const appShell = document.getElementById("appShell");
-    const loginError = document.getElementById("loginError");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-
-    function openDrawer() { playSfx("click"); drawerBackdrop.classList.remove("hidden"); }
-    function closeDrawer() { playSfx("click"); drawerBackdrop.classList.add("hidden"); }
-    function showLoginError(msg) { loginError.textContent = msg; loginError.classList.remove("hidden"); }
-
-    function enterApp(username) {
-      currentUser = username;
-      localStorage.setItem("mm_active_user", username);
-      loadUserData(username);
-      syncStatsUI();
-      loginGate.classList.add("hidden");
-      appShell.classList.remove("hidden");
-      openSubjects();
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const u = document.getElementById("loginUser").value.trim();
-      const p = document.getElementById("loginPass").value;
-      if (!u || p.length < 4) return showLoginError("कृपया यूज़रनेम और कम से कम 4 अक्षर का पासवर्ड डालें।");
-      const users = getUsers();
-      if (users[u]) {
-        if (users[u].password !== p) return showLoginError("ग़लत पासवर्ड! सही पासवर्ड डालें।");
-      } else {
-        users[u] = { password: p, xp: 0, coins: 0, streak: 0, history: [] };
-        saveUsers(users);
-      }
-      loginError.classList.add("hidden");
-      enterApp(u);
-    });
-
-    document.getElementById("logoutBtn").onclick = () => {
-      playSfx("click");
-      stopTestTimer();
-      drawerBackdrop.classList.add("hidden");
-      localStorage.removeItem("mm_active_user");
-      currentUser = "";
-      document.getElementById("loginPass").value = "";
-      appShell.classList.add("hidden");
-      loginGate.classList.remove("hidden");
+    const MODES = {
+      "1v1": [1, 1],
+      "2v2": [2, 2],
+      "3v3": [3, 3],
+      "4v4": [4, 4],
+      "1v2": [1, 2],
+      "1v4": [1, 4]
     };
 
-    let curSub = "इतिहास", curCh = HISTORY_CHAPTERS[0], curMode = "इतिहास";
-    let qList = [], userAnswers = [], reviewMarks = [], qIdx = 0;
-    let timerSec = 50 * 60, timerHandle = null;
-    let deferredPrompt = null;
+    const CLASH_QS = [
+      { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", opts: ["1919", "1921", "1924", "1930"], ans: 1 },
+      { q: "मोहनजोदड़ो किस नदी के किनारे स्थित है?", opts: ["रावी", "सिंधु", "सतलज", "व्यास"], ans: 1 },
+      { q: "लोथल किस राज्य में स्थित है?", opts: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"], ans: 1 },
+      { q: "विशाल स्नानागार किस स्थल से मिला है?", opts: ["हड़प्पा", "मोहनजोदड़ो", "धौलावीरा", "कालीबंगा"], ans: 1 },
+      { q: "हड़प्पा सभ्यता में बाट किस पत्थर से बनते थे?", opts: ["चर्ट", "ग्रेनाइट", "संगमरमर", "लोहा"], ans: 0 }
+    ];
 
-    const panel = document.getElementById("dynamicPanel");
-    const panelTitle = document.getElementById("panelTitle");
-    const panelBody = document.getElementById("panelBody");
+    let curMode = "1v1";
+    let qPos = 0, scoreA = 0, scoreB = 0, xp = 1219;
 
-    function stopTestTimer() {
-      clearInterval(timerHandle);
-      timerHandle = null;
+    const smartView = document.getElementById("smartView");
+    const passView = document.getElementById("passView");
+    const rightSlot = document.getElementById("rightSlot");
+
+    function setCardMode(isPass) {
+      smartView.classList.toggle("hidden", isPass);
+      passView.classList.toggle("hidden", !isPass);
+      document.getElementById("cardIcon").textContent = isPass ? "🏅" : "🎓";
+      document.getElementById("cardTitle").textContent = isPass ? "Mind Map Pass" : "Mind Map Smart ID";
+      document.getElementById("cardSub").textContent = isPass ? "Official Student Identity Card" : "Verify • 1v1 • Mission • Target";
+      rightSlot.innerHTML = isPass
+        ? `<div class="verified-pill">Verified ✓</div>`
+        : `<button type="button" class="flip-btn" id="flipTopBtn" title="Pass dikhayein">↻</button>`;
+      const topBtn = document.getElementById("flipTopBtn");
+      if (topBtn) topBtn.onclick = () => setCardMode(true);
     }
 
-    function fmtTimer(sec) {
-      const s = Math.max(0, sec);
-      const h = String(Math.floor(s / 3600)).padStart(2, "0");
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-      const r = String(s % 60).padStart(2, "0");
-      return `${h}:${m}:${r}`;
-    }
+    document.getElementById("openPassBtn").onclick = () => setCardMode(true);
+    document.getElementById("flipBackBtn").onclick = () => setCardMode(false);
+    document.getElementById("flipTopBtn").onclick = () => setCardMode(true);
 
-    function startTestTimer() {
-      stopTestTimer();
-      timerSec = Math.min(50 * 60, Math.max(5 * 60, qList.length * 30));
-      timerHandle = setInterval(() => {
-        timerSec -= 1;
-        const el = document.getElementById("mmTimerTxt");
-        if (el) el.textContent = fmtTimer(timerSec);
-        if (timerSec <= 0) {
-          stopTestTimer();
-          submitQuiz();
-        }
-      }, 1000);
-    }
-
-    function showPanel(title, html) {
-      panelTitle.textContent = title;
-      panelBody.innerHTML = html;
-      panel.classList.remove("hidden");
-    }
-
-    function openLeaderboard() {
-      playSfx("click");
-      stopTestTimer();
-      const users = getUsers();
-      const list = Object.keys(users).map(name => ({ name, xp: Number(users[name].xp || 0) })).sort((a, b) => b.xp - a.xp);
-      const rows = list.map((item, i) => `<div class="lb-row"><span>#${i + 1} ${item.name}</span><span>${item.xp} अंक</span></div>`).join("");
-      showPanel("लीडरबोर्ड (अंकों के अनुसार)", `
-        <div class="stack">${rows || `<div class="lb-row"><span>#1 ${currentUser}</span><span>${xp} अंक</span></div>`}</div>
-        <p class="lb-note">यहाँ कोई बॉट नहीं है; जो भी इस डिवाइस पर लॉगिन करके क्विज़ खेलेगा, उसी के अंक दिखेंगे।</p>
-      `);
-    }
-
-    function openSubjects() {
-      playSfx("click");
-      stopTestTimer();
-      const cards = SUBJECT_CARDS.map(c =>
-        `<button type="button" class="subj-card ${c.cls}" data-sub="${encodeURIComponent(c.key)}">
-          <div class="subj-ico-box">${c.icon}</div>
-          <div>
-            <div class="subj-name">${c.label}</div>
-            <div class="subj-sub">${c.sub}</div>
-          </div>
-        </button>`
+    function renderSlots() {
+      const [aCount, bCount] = MODES[curMode];
+      const aBox = document.getElementById("teamASlots");
+      const bBox = document.getElementById("teamBSlots");
+      aBox.innerHTML = Array.from({ length: aCount }, (_, i) =>
+        `<input class="slot-inp" value="${i === 0 ? "Suman Roy (Aap)" : `Bandhu A${i + 1}`}" />`
       ).join("");
-      showPanel("विषय चुनें", `<div class="subj-grid">${cards}</div>`);
-    }
-
-    function openChapters(sub) {
-      stopTestTimer();
-      curSub = sub;
-      const map = SUBJECTS[sub] || {};
-      const rows = Object.keys(map).map(ch =>
-        `<button type="button" class="row-btn" data-qsub="${encodeURIComponent(sub)}" data-qch="${encodeURIComponent(ch)}"><span>📘 ${ch}</span><span class="badge-gold">${map[ch].length} प्रश्न</span></button>`
+      bBox.innerHTML = Array.from({ length: bCount }, (_, i) =>
+        `<input class="slot-inp" value="Bandhu B${i + 1}" />`
       ).join("");
-      showPanel(`${sub} - अध्याय`, `<button type="button" class="back-btn" id="backSubBtn" style="margin-bottom:10px;">← विषय</button><div class="stack">${rows}</div>`);
     }
 
-    function startQuiz(sub, ch, modeLabel) {
-      playSfx("click");
-      curSub = sub; curCh = ch;
-      curMode = modeLabel || sub;
-      qList = (SUBJECTS[sub] && SUBJECTS[sub][ch]) ? SUBJECTS[sub][ch] : [];
-      userAnswers = new Array(qList.length).fill(null);
-      reviewMarks = new Array(qList.length).fill(false);
-      qIdx = 0;
-      startTestTimer();
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      if (!qList.length) return;
-      const item = qList[qIdx];
-      const picked = userAnswers[qIdx];
-      const isMarked = reviewMarks[qIdx];
-
-      const paletteHtml = qList.map((_, i) => {
-        const cls = [
-          "pal-btn",
-          i === qIdx ? "active" : "",
-          reviewMarks[i] ? "review" : (userAnswers[i] !== null ? "answered" : "")
-        ].filter(Boolean).join(" ");
-        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
-      }).join("");
-
-      showPanel("टेस्ट मोड", `
-        <div class="test-top-bar">
-          <div class="timer-pill">⏱ <span id="mmTimerTxt">${fmtTimer(timerSec)}</span></div>
-          <button type="button" class="submit-pill-btn" id="submitQuizBtn">Submit Test</button>
-        </div>
-        <div class="test-sub-lbl">${curSub} • ${curCh}</div>
-
-        <div class="q-palette">${paletteHtml}</div>
-
-        <div class="meta-pills">
-          <span class="pill-dark">${qIdx + 1}</span>
-          <span class="pill-dark">Marks: +1</span>
-          <span class="pill-dark">Type: Single</span>
-          <span class="pill-vvi">★ VVI • 2027</span>
-        </div>
-
-        <div class="q-text">${item.q}</div>
-
-        <label class="review-row">
-          <input type="checkbox" id="markReviewChk" ${isMarked ? "checked" : ""} />
-          <span>Mark for Review</span>
-        </label>
-
-        <div id="opts">
-          ${item.options.map((o, i) => `
-            <button type="button" class="opt-radio-btn ${picked === i ? "selected" : ""}" data-pick="${i}">
-              <span class="opt-left">
-                <span class="opt-num">${i + 1}</span>
-                <span class="opt-pipe">|</span>
-                <span>${o}</span>
-              </span>
-              <span class="radio-dot"></span>
-            </button>
-          `).join("")}
-        </div>
-
-        <div class="test-nav-row">
-          <button type="button" class="prev-big-btn" id="prevQBtn" ${qIdx === 0 ? "disabled" : ""}>Previous</button>
-          <button type="button" class="save-next-btn" id="nextQBtn">${qIdx + 1 < qList.length ? "Save & Next" : "Save & Finish"}</button>
-        </div>
-      `);
-    }
-
-    function submitQuiz() {
-      stopTestTimer();
-      let correct = 0, wrong = 0, skipped = 0;
-      for (let i = 0; i < qList.length; i++) {
-        const pick = userAnswers[i];
-        if (pick === null) skipped += 1;
-        else if (pick === qList[i].ans) correct += 1;
-        else wrong += 1;
-      }
-      const mult = curMode === "पावर" ? 15 : 10;
-      const earnedXp = correct * mult, earnedCoins = correct * 2;
-      xp += earnedXp; coins += earnedCoins;
-      if (correct > 0) streak = Math.max(streak, 1);
-      historyLog.unshift(`[${curMode}] ${curCh} — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
-      syncStatsUI();
-      playSfx(correct >= wrong ? "correct" : "wrong");
-      showPanel("अंतिम परिणाम", `
-        <div class="mode-pill">मोड: ${curMode}</div>
-        <div class="result-grid">
-          <div class="res-box ok"><div class="res-num">${correct}</div><div class="res-lbl">सही</div></div>
-          <div class="res-box no"><div class="res-num">${wrong}</div><div class="res-lbl">ग़लत</div></div>
-          <div class="res-box sk"><div class="res-num">${skipped}</div><div class="res-lbl">छोड़े गए</div></div>
-        </div>
-        <p style="font-size:14px;font-weight:800;color:#fde047;margin-bottom:12px;">
-          कुल प्रश्न: ${qList.length} • जुड़े अंक: +${earnedXp} • सिक्के: +${earnedCoins}
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="back-btn" id="openLbFromRes">🏆 लीडरबोर्ड देखें</button>
-          <button type="button" class="back-btn" id="switchToPowerBtn">⚡ पावर मोड</button>
-          <button type="button" class="back-btn" id="switchToReelsBtn">🎬 रील्स क्विज़</button>
-        </div>
-      `);
-    }
-
-    panelBody.addEventListener("change", (e) => {
-      if (e.target.id === "markReviewChk") {
-        reviewMarks[qIdx] = e.target.checked;
-        renderQuestion();
-      }
-    });
-
-    panelBody.addEventListener("click", (e) => {
-      if (e.target.id === "backSubBtn") { playSfx("click"); return openSubjects(); }
-      const subBtn = e.target.closest("[data-sub]");
-      if (subBtn) { playSfx("click"); return openChapters(decodeURIComponent(subBtn.dataset.sub)); }
-      const qBtn = e.target.closest("[data-qsub]");
-      if (qBtn) {
-        const s = decodeURIComponent(qBtn.dataset.qsub);
-        const c = decodeURIComponent(qBtn.dataset.qch);
-        return startQuiz(s, c, s === "पावर" ? "पावर" : s);
-      }
-      const jumpBtn = e.target.closest("[data-jump]");
-      if (jumpBtn) { playSfx("click"); qIdx = Number(jumpBtn.dataset.jump); return renderQuestion(); }
-      const optBtn = e.target.closest("[data-pick]");
-      if (optBtn) { playSfx("click"); userAnswers[qIdx] = Number(optBtn.dataset.pick); return renderQuestion(); }
-      if (e.target.id === "prevQBtn" && qIdx > 0) { playSfx("click"); qIdx -= 1; return renderQuestion(); }
-      if (e.target.id === "nextQBtn") {
-        playSfx("click");
-        if (qIdx + 1 < qList.length) { qIdx += 1; return renderQuestion(); }
-        return submitQuiz();
-      }
-      if (e.target.id === "submitQuizBtn") return submitQuiz();
-      if (e.target.id === "openLbFromRes") return openLeaderboard();
-      if (e.target.id === "switchToPowerBtn") return startQuiz("पावर", "पावर आधार (6 प्रश्न)", "पावर");
-      if (e.target.id === "switchToReelsBtn") return startQuiz("रील्स क्विज़", "रील्स क्विज़ (10 प्रश्न)", "रील्स क्विज़");
-    });
-
-    async function hardRefreshApp(btnEl) {
-      playSfx("click");
-      if (btnEl) { btnEl.classList.add("spinning"); btnEl.disabled = true; }
-      try {
-        if ("serviceWorker" in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map((r) => r.unregister()));
-        }
-        if ("caches" in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map((k) => caches.delete(k)));
-        }
-      } catch (e) {}
-      const u = new URL(location.href);
-      u.searchParams.set("r", Date.now());
-      location.replace(u.toString());
-    }
-
-    document.getElementById("menuBtn").onclick = openDrawer;
-    document.getElementById("closeDrawerBtn").onclick = closeDrawer;
-    drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) closeDrawer(); });
-
-    document.getElementById("drawerPowerBtn").onclick = () => { closeDrawer(); startQuiz("पावर", "पावर आधार (6 प्रश्न)", "पावर"); };
-    document.getElementById("drawerReelsBtn").onclick = () => { closeDrawer(); startQuiz("रील्स क्विज़", "रील्स क्विज़ (10 प्रश्न)", "रील्स क्विज़"); };
-
-    document.getElementById("soundBtn").onclick = () => {
-      soundEnabled = !soundEnabled;
-      document.getElementById("soundStateTxt").textContent = soundEnabled ? "🔊 चालू" : "🔇 बंद";
-      if (soundEnabled) playSfx("click");
-    };
-    document.getElementById("refreshBtn").onclick = function () { hardRefreshApp(this); };
-    document.getElementById("mmHardRefresh").onclick = function () { hardRefreshApp(this); };
-
-    document.getElementById("panelClose").onclick = () => { playSfx("click"); stopTestTimer(); panel.classList.add("hidden"); };
-    document.getElementById("qClasses").onclick = openSubjects;
-    document.getElementById("qReels").onclick = () => startQuiz("रील्स क्विज़", "रील्स क्विज़ (10 प्रश्न)", "रील्स क्विज़");
-    document.getElementById("qPower").onclick = () => startQuiz("पावर", "पावर आधार (6 प्रश्न)", "पावर");
-    document.getElementById("qDoubts").onclick = openLeaderboard;
-    document.getElementById("giftBtn").onclick = () => { closeDrawer(); showPanel("इनाम", `<p style="color:#fde047;">पावर मोड में सही जवाब पर +15 अंक मिलते हैं!</p>`); };
-    document.getElementById("bellBtn").onclick = () => { closeDrawer(); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">सभी 6 विषय कार्ड, रील्स क्विज़ और पावर मोड तैयार हैं।</p>`); };
-    document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("बैच जानकारी", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
-    document.getElementById("zBatches").onclick = openSubjects;
-    document.getElementById("zReels").onclick = () => startQuiz("रील्स क्विज़", "रील्स क्विज़ (10 प्रश्न)", "रील्स क्विज़");
-    document.getElementById("zPower").onclick = () => startQuiz("पावर", "पावर आधार (6 प्रश्न)", "पावर");
-    document.getElementById("zDownloads").onclick = openLeaderboard;
-    document.getElementById("zHistory").onclick = () => { playSfx("click"); showPanel("इतिहास लॉग", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">अभी कोई क्विज़ इतिहास नहीं है।</p>`}</div>`); };
-    document.getElementById("zBattle").onclick = () => startQuiz("पावर", "पावर आधार (6 प्रश्न)", "पावर");
-
-    const navMap = {
-      navHome: () => { stopTestTimer(); panel.classList.add("hidden"); },
-      navStudy: openSubjects,
-      navPower: () => startQuiz("पावर", "पावर आधार (6 प्रश्न)", "पावर"),
-      navDownloads: () => showPanel("डाउनलोड", `<div class="row-btn"><span>इतिहास अध्याय 1 (100 प्रश्न)</span><span class="badge-gold">तैयार</span></div>`),
-      navOffline: openLeaderboard
-    };
-    Object.keys(navMap).forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.onclick = () => {
-        playSfx("click");
-        document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
-        if (id !== "navPower") el.classList.add("active");
-        navMap[id]();
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        curMode = btn.dataset.mode;
+        renderSlots();
       };
     });
 
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
-    document.getElementById("installBtn").onclick = async () => {
-      playSfx("click");
-      if (!deferredPrompt) return alert("क्रोम के ⋮ मेनू से 'ऐप इंस्टॉल करें' दबाएँ।");
-      deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
-    };
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    function renderClashQuestion() {
+      if (qPos >= CLASH_QS.length) {
+        const winner = scoreA > scoreB ? "Squad A Jeeti!" : (scoreB > scoreA ? "Squad B Jeeti!" : "Match Draw!");
+        document.getElementById("clashQ").textContent = `${winner} (${curMode}) — A: ${scoreA} | B: ${scoreB}`;
+        document.getElementById("clashOpts").innerHTML = `<button type="button" class="btn-primary" id="rematchBtn">↻ Dobara Clash</button>`;
+        document.getElementById("rematchBtn").onclick = startClash;
+        return;
+      }
+      const item = CLASH_QS[qPos];
+      document.getElementById("qCounter").textContent = `Q ${qPos + 1}/${CLASH_QS.length}`;
+      document.getElementById("clashQ").textContent = item.q;
+      const opts = document.getElementById("clashOpts");
+      opts.innerHTML = item.opts.map((o, i) => `<button type="button" class="opt-btn" data-i="${i}">${o}</button>`).join("");
+      opts.querySelectorAll(".opt-btn").forEach(b => {
+        b.onclick = () => {
+          const pick = Number(b.dataset.i);
+          const oppCorrect = Math.random() < 0.6;
+          if (pick === item.ans) {
+            b.classList.add("ok");
+            scoreA += 10;
+            xp += 15;
+            document.getElementById("xpVal").textContent = xp;
+          } else {
+            b.classList.add("no");
+            opts.children[item.ans].classList.add("ok");
+          }
+          if (oppCorrect) scoreB += 10;
+          document.getElementById("scoreA").textContent = scoreA;
+          document.getElementById("scoreB").textContent = scoreB;
+          setTimeout(() => { qPos += 1; renderClashQuestion(); }, 650);
+        };
+      });
     }
 
-    if (currentUser && getUsers()[currentUser]) {
-      enterApp(currentUser);
+    function startClash() {
+      qPos = 0; scoreA = 0; scoreB = 0;
+      document.getElementById("scoreA").textContent = "0";
+      document.getElementById("scoreB").textContent = "0";
+      document.getElementById("arenaBox").classList.remove("hidden");
+      renderClashQuestion();
     }
+
+    document.getElementById("startClashBtn").onclick = startClash;
+    document.getElementById("copyInviteBtn").onclick = () => {
+      const code = document.getElementById("roomCode").textContent.replace("ROOM: ", "");
+      navigator.clipboard?.writeText(`Mind Map ${curMode} Room: ${code}`).catch(() => {});
+      alert(`Invite copy ho gaya: ${curMode} • ${code}`);
+    };
+
+    renderSlots();
   </script>
 </body>
 </html>
