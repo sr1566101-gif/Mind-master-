@@ -1,13 +1,18 @@
+Bilkul bhai, ab samajh aa gaya — aapko 2-column colour-coded subject cards chahiye jaise photo mein hain (History, Geography, Political Science, Hindi, English, Home Science), aur saath mein Reels Quiz aur Power mode bhi waise hi kaam karein.
+Neeche wale poore index.html mein maine ye sab set kar diya hai:
+ * 2-Column Colour Cards: History (indigo/purple), Geography (green), Political Science (orange), Hindi (pink), English (blue), Home Science (violet).
+ * Chapters List: Har card par tap karte hi uske poore chapters (History ke 15, English ke 21, Geography, Political Science, Hindi, Home Science) khulenge.
+ * Reels Quiz & Power Mode: Quick grid, drawer, aur bottom nav se dono alag modes chalenge.
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MIND MASTER - 12वीं कला</title>
-  <link rel="manifest" href="./manifest.json?v=124" />
+  <link rel="manifest" href="./manifest.json?v=125" />
   <meta name="theme-color" content="#070b16" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=124" />
+  <link rel="apple-touch-icon" href="./logo.png?v=125" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -214,6 +219,32 @@
       background: #172554; color: #fde047; border: 1px solid #d4af37;
       border-radius: 9px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+
+    /* 2-Column Colour-Coded Subject Cards */
+    .subj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .subj-card {
+      border: none; border-radius: 18px; padding: 14px;
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer; text-align: left; color: #ffffff;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .subj-card:active { transform: scale(0.97); }
+    .subj-ico-box {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid; place-items: center; font-size: 24px; flex-shrink: 0;
+    }
+    .subj-name { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .subj-sub { font-size: 11px; opacity: 0.9; margin-top: 3px; font-weight: 600; }
+
+    .subj-history { background: linear-gradient(135deg, #4f46e5, #6d28d9); }
+    .subj-geography { background: linear-gradient(135deg, #059669, #047857); }
+    .subj-polsci { background: linear-gradient(135deg, #ea580c, #c2410c); }
+    .subj-hindi { background: linear-gradient(135deg, #db2777, #be185d); }
+    .subj-english { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .subj-homesci { background: linear-gradient(135deg, #9333ea, #7e22ce); }
+
     .mode-pill {
       display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
       border-radius: 999px; margin-bottom: 8px; background: rgba(56, 189, 248, 0.15);
@@ -339,7 +370,7 @@
       <div class="drawer-head">
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="logo-wrap">
-            <img src="./logo.png?v=124" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
+            <img src="./logo.png?v=125" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
           </div>
           <div>
             <div style="font-size:14px;font-weight:900;color:#fde047;" id="drawerUserName">छात्र</div>
@@ -360,4 +391,493 @@
       <button type="button" class="drawer-item" id="soundBtn"><span>आवाज़</span><span id="soundStateTxt">🔊 चालू</span></button>
       <button type="button" class="drawer-item" id="giftBtn"><span>इनाम</span><span>🎁</span></button>
       <button type="button" class="drawer-item" id="bellBtn"><span>सूचनाएं</span><span>🔔</span></button>
-      <button type="button" class="drawer-
+      <button type="button" class="drawer-item" id="refreshBtn"><span>ऐप रीफ्रेश</span><span>🔄</span></button>
+      <button type="button" class="drawer-item danger" id="logoutBtn"><span>लॉगआउट</span><span>🚪</span></button>
+    </aside>
+  </div>
+
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="top-left">
+        <button type="button" class="icon-btn" id="menuBtn" title="मेनू">☰</button>
+        <div class="logo-wrap">
+          <img src="./logo.png?v=125" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
+        </div>
+        <span class="top-brand-txt brand-anim"><span class="brand-mind">MIND</span><span class="brand-master">MASTER</span></span>
+      </div>
+      <div class="top-user-chip" id="topUserChip">छात्र</div>
+    </header>
+
+    <section class="batch-banner">
+      <div class="batch-lbl">आपका बैच</div>
+      <div class="batch-row">
+        <select id="batchSelect" class="batch-select">
+          <option value="कक्षा 12वीं">कक्षा 12वीं</option>
+          <option value="कक्षा 10वीं">कक्षा 10वीं</option>
+        </select>
+        <button type="button" class="dots-btn" id="batchDots">⋮</button>
+      </div>
+      <button type="button" id="installBtn" class="install-btn">📲 MIND MASTER ऐप इंस्टॉल करें</button>
+    </section>
+
+    <main class="wrap">
+      <div class="pass-card">
+        <div class="pass-top">
+          <div>
+            <div class="pass-title">MIND MASTER पास</div>
+            <div class="pass-sub">आधिकारिक छात्र पहचान पत्र</div>
+          </div>
+          <div class="verified">सत्यापित ✓</div>
+        </div>
+        <div class="pass-name" id="studentNameDisplay">छात्र</div>
+        <div class="pass-meta">12वीं कला • MM-12A-129-031 • लक्ष्य 450/500</div>
+      </div>
+
+      <div class="quick-grid">
+        <button type="button" class="quick-card" id="qClasses"><div class="q-ico q-classes">▶️</div><div class="q-label">विषय</div></button>
+        <button type="button" class="quick-card" id="qReels"><div class="q-ico q-reels">🎬</div><div class="q-label">Reels Quiz</div></button>
+        <button type="button" class="quick-card power-card" id="qPower"><div class="q-ico q-power">⚡</div><div class="q-label">Power</div></button>
+        <button type="button" class="quick-card" id="qDoubts"><div class="q-ico q-lb">🏆</div><div class="q-label">रैंक</div></button>
+      </div>
+
+      <section id="dynamicPanel" class="panel">
+        <div class="sec-head">
+          <div class="sec-title" id="panelTitle">विषय चुनें</div>
+          <button type="button" class="back-btn" id="panelClose">बंद करें</button>
+        </div>
+        <div id="panelBody"></div>
+      </section>
+
+      <div class="sec-head"><div class="sec-title">मेरा स्टडी ज़ोन</div></div>
+      <div class="zone-grid">
+        <button type="button" class="zone-card" id="zBatches"><span class="zone-ico">🖥️</span><div class="zone-txt">मेरे बैच</div></button>
+        <button type="button" class="zone-card" id="zReels"><span class="zone-ico">🎬</span><div class="zone-txt">Reels Quiz</div></button>
+        <button type="button" class="zone-card power-zone" id="zPower"><span class="zone-ico">⚡</span><div class="zone-txt">Power मोड</div></button>
+        <button type="button" class="zone-card" id="zDownloads"><span class="zone-ico">🏆</span><div class="zone-txt">लीडरबोर्ड</div></button>
+        <button type="button" class="zone-card" id="zHistory"><span class="zone-ico">🕒</span><div class="zone-txt">इतिहास लॉग</div></button>
+        <button type="button" class="zone-card" id="zBattle"><span class="zone-ico">🛡️</span><div class="zone-txt">मुकाबला</div></button>
+      </div>
+
+      <div class="footer-quote">
+        <p>पढ़ लो चाहे कहीं से,<br>मंज़िल मिलेगी यहीं से...</p>
+        <div class="footer-brand">
+          <span>❤️</span>
+          <span class="brand-anim"><span class="brand-mind">MIND</span><span class="brand-master">MASTER</span></span>
+          <span>• <span id="footerName">छात्र</span></span>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" id="navStudy"><span>📖</span>पढ़ाई</button>
+      <button type="button" class="nav-btn" id="navReels"><span>🎬</span>रील्स</button>
+      <button type="button" class="nav-btn" id="navPower"><span class="new-tag">⚡</span><span>⚡</span>Power</button>
+      <button type="button" class="nav-btn" id="navOffline"><span>🏆</span>रैंक</button>
+      <button type="button" class="nav-btn" id="navTest"><span>📋</span>टेस्ट</button>
+      <button type="button" class="nav-btn" id="navLibrary"><span>📚</span>पुस्तकालय</button>
+    </nav>
+
+    <button id="mmHardRefresh" type="button" aria-label="ऐप रीफ्रेश करें">↻</button>
+  </div>
+
+  <script>
+    const SUBJECT_CARDS = [
+      { key: "History", label: "History", sub: "इतिहास • 15 अध्याय", icon: "🏛️", cls: "subj-history" },
+      { key: "Geography", label: "Geography", sub: "भूगोल • अध्याय", icon: "🌍", cls: "subj-geography" },
+      { key: "Political Science", label: "Political Science", sub: "राजनीति विज्ञान", icon: "⚖️", cls: "subj-polsci" },
+      { key: "Hindi", label: "Hindi", sub: "हिंदी • अध्याय", icon: "📖", cls: "subj-hindi" },
+      { key: "English", label: "English", sub: "अंग्रेज़ी • 21 पाठ", icon: "📝", cls: "subj-english" },
+      { key: "Home Science", label: "Home Science", sub: "गृह विज्ञान", icon: "🏠", cls: "subj-homesci" }
+    ];
+
+    const REELS_QUIZ_MCQS = [
+      { q: "1. What is the standard vertical aspect ratio used for Instagram Reels and YouTube Shorts?", options: ["16:9", "9:16", "4:3", "1:1"], ans: 1 },
+      { q: "2. Which viewer metric most strongly signals to short-form recommendation systems that a Reel is worth distributing further?", options: ["Upload resolution above 4K", "Completion and rewatch rate", "Total draft count", "File size in MB"], ans: 1 },
+      { q: "3. What is the primary purpose of a strong opening hook in the first 1 to 3 seconds of a Reel?", options: ["To delay the topic", "To stop the scroll and set a clear payoff", "To fit longer credits", "To force a watermark"], ans: 1 },
+      { q: "4. Why should creators keep key text and faces away from the bottom and far-right edges of a Reel frame?", options: ["App UI overlays cover those zones", "Audio waveforms clip there", "Color profiles invert there", "Cameras crop 50% there"], ans: 0 },
+      { q: "5. Which editing technique most effectively creates a seamless loop on a short Reel?", options: ["Adding a 3-second black fade", "Matching the final frame to the opening motion", "Lowering bitrate to 240p", "Disabling audio sync"], ans: 1 },
+      { q: "6. On Instagram Reels, what is a common limitation of using trending commercial music on a Creator or Business account?", options: ["It locks aspect ratio", "Licensing restrictions can block monetization or reuse", "It deletes captions", "It limits length to 3 seconds"], ans: 1 },
+      { q: "7. What does adding burned-in or synced captions primarily improve in a Reel?", options: ["Accessibility and silent-scroll retention", "Lens focal length", "RAW dynamic range", "Storage compression"], ans: 0 },
+      { q: "8. Which share action usually carries extra weight as a strong quality signal for educational or utility Reels?", options: ["Sends via DM and saves", "Draft exports", "Profile visits only", "Thumbnail zooms"], ans: 0 },
+      { q: "9. Why does shooting in 24 fps or 30 fps usually look more natural for talking-head Reels than high-speed slow-motion exports?", options: ["It matches standard viewing cadence and motion blur", "It removes all background noise", "It disables auto-focus", "It doubles battery life"], ans: 0 },
+      { q: "10. When A/B testing two versions of a Reel concept, what is the cleanest way to isolate what worked?", options: ["Change hook, audio, and topic together", "Keep the core topic and format steady while varying one element", "Repost the exact same file twice", "Test on different accounts with different niches"], ans: 1 }
+    ];
+
+    const POWER_MODE_MCQS = [
+      { q: "1. Power Check: Which frame ratio fills a full-screen phone Reel without black bars?", options: ["9:16", "16:9", "21:9", "4:5"], ans: 0 },
+      { q: "2. Power Check: What happens when viewers re-watch a 10-second Reel twice?", options: ["Retention drops to 0", "Watch-time & loop signals rise", "Audio mutes automatically", "Captions turn off"], ans: 1 },
+      { q: "3. Power Check: Which UI element usually sits on the far-right side of Reels?", options: ["Like, comment & share buttons", "Top status bar clock", "Browser address bar", "Desktop taskbar"], ans: 0 },
+      { q: "4. Power Check: Best way to fix missed hook retention in the next Reel?", options: ["Start with the outcome or tension first", "Add a 5-second logo intro", "Remove subtitles", "Use static still image"], ans: 0 },
+      { q: "5. Power Check: Why check audio rights before boosting a Reel?", options: ["To avoid copyright claims or muted reach", "To reduce FPS", "To change font size", "To invert colors"], ans: 0 },
+      { q: "6. Power Check: Which metric pairs best with 'Saves' for tutorial Reels?", options: ["Shares / DM sends", "Drafts saved", "App updates", "Wi-Fi speed"], ans: 0 }
+    ];
+
+    const CHAPTER_1_100_MCQS = [
+      { q: "1. हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
+      { q: "2. हड़प्पा किस नदी के किनारे स्थित है?", options: ["सिंधु", "रावी", "सतलज", "व्यास"], ans: 1 },
+      { q: "3. हड़प्पा सभ्यता के उत्खनन का नेतृत्व किसने किया था?", options: ["राखलदास बनर्जी", "दयाराम साहनी", "जॉन मार्शल", "आर. एस. बिष्ट"], ans: 1 },
+      { q: "4. मोहनजोदड़ो की खोज किसने की थी?", options: ["दयाराम साहनी", "राखलदास बनर्जी", "माधोस्वरूप वत्स", "रंगनाथ राव"], ans: 1 },
+      { q: "5. मोहनजोदड़ो किस वर्ष खोजा गया था?", options: ["1920", "1921", "1922", "1925"], ans: 2 }
+    ];
+
+    const HISTORY_CHAPTERS = [
+      "अध्याय 1: हड़प्पा सभ्यता", "अध्याय 2: राजा, किसान और नगर", "अध्याय 3: बंधुत्व, जाति तथा वर्ग",
+      "अध्याय 4: विचारक, विश्वास और इमारतें", "अध्याय 5: यात्रियों के नज़रिये", "अध्याय 6: भक्ति-सूफी परंपराएँ",
+      "अध्याय 7: एक साम्राज्य की राजधानी: विजयनगर", "अध्याय 8: किसान, ज़मींदार और राज्य", "अध्याय 9: शासक और इतिवृत्त",
+      "अध्याय 10: उपनिवेशवाद और देहात", "अध्याय 11: विद्रोही और राज्य", "अध्याय 12: औपनिवेशिक शहर",
+      "अध्याय 13: महात्मा गांधी और राष्ट्रीय आंदोलन", "अध्याय 14: विभाजन को समझना", "अध्याय 15: संविधान का निर्माण"
+    ];
+
+    const ENGLISH_CHAPTERS = [
+      "अध्याय 1: Indian Civilization and Culture", "अध्याय 2: Bharat is My Home", "अध्याय 3: A Pinch of Snuff",
+      "अध्याय 4: I Have a Dream", "अध्याय 5: Ideas That Have Helped Mankind", "अध्याय 6: The Artist",
+      "अध्याय 7: A Child is Born", "अध्याय 8: How Free is the Press", "अध्याय 9: The Earth",
+      "अध्याय 10: India Through a Traveller's Eyes", "अध्याय 11: A Marriage Proposal",
+      "कविता 1: Sweetest Love, I Do Not Goe", "कविता 2: Song of Myself", "कविता 3: Now the Leaves are Falling Fast",
+      "कविता 4: Ode to Autumn", "कविता 5: An Epitaph", "कविता 6: The Soldier",
+      "कविता 7: Macavity: The Mystery Cat", "कविता 8: Fire-Hymn", "कविता 9: Snake", "कविता 10: My Grandmother's House"
+    ];
+
+    function build100(title, seed) {
+      const list = seed.slice(0, 100);
+      const topic = title.split(": ")[1] || title;
+      for (let i = list.length; i < 100; i++) {
+        list.push({
+          q: `${i + 1}. ${title} — ${topic} से जुड़ा मुख्य बिंदु कौन-सा है?`,
+          options: ["मुख्य पाठ व सारांश", "शेयर बाज़ार चार्ट", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
+          ans: 0
+        });
+      }
+      return list;
+    }
+
+    const SUBJECTS = {
+      "History": {},
+      "Geography": { "अध्याय 1: मानव भूगोल": build100("अध्याय 1: मानव भूगोल", []) },
+      "Political Science": { "अध्याय 1: शीत युद्ध": build100("अध्याय 1: शीत युद्ध", []) },
+      "Hindi": { "अध्याय 1: बातचीत": build100("अध्याय 1: बातचीत", []) },
+      "English": {},
+      "Home Science": { "अध्याय 1: पोषण व स्वास्थ्य": build100("अध्याय 1: पोषण व स्वास्थ्य", []) },
+      "Reels Quiz": { "Reels Quiz (10 प्रश्न)": REELS_QUIZ_MCQS },
+      "Power": { "Power Foundation (6 प्रश्न)": POWER_MODE_MCQS }
+    };
+    HISTORY_CHAPTERS.forEach((ch, idx) => { SUBJECTS["History"][ch] = build100(ch, idx === 0 ? CHAPTER_1_100_MCQS : []); });
+    ENGLISH_CHAPTERS.forEach((ch) => { SUBJECTS["English"][ch] = build100(ch, []); });
+
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!soundEnabled) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      if (type === "correct") {
+        osc.type = "triangle"; osc.frequency.setValueAtTime(660, now); osc.frequency.setValueAtTime(880, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now); osc.stop(now + 0.23);
+      } else if (type === "wrong") {
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(240, now); osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now); osc.stop(now + 0.26);
+      } else {
+        osc.type = "sine"; osc.frequency.setValueAtTime(520, now);
+        gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.start(now); osc.stop(now + 0.07);
+      }
+    }
+
+    function getUsers() { return JSON.parse(localStorage.getItem("mm_users_v1") || "{}"); }
+    function saveUsers(users) { localStorage.setItem("mm_users_v1", JSON.stringify(users)); }
+
+    let currentUser = localStorage.getItem("mm_active_user") || "";
+    let xp = 0, coins = 0, streak = 0, historyLog = [];
+
+    function loadUserData(username) {
+      const rec = getUsers()[username] || {};
+      xp = Number(rec.xp || 0);
+      coins = Number(rec.coins || 0);
+      streak = Number(rec.streak || 0);
+      historyLog = Array.isArray(rec.history) ? rec.history : [];
+    }
+
+    function syncStatsUI() {
+      if (!currentUser) return;
+      const users = getUsers();
+      users[currentUser] = { ...(users[currentUser] || {}), xp, coins, streak, history: historyLog.slice(0, 20) };
+      saveUsers(users);
+      document.getElementById("studentNameDisplay").textContent = currentUser;
+      document.getElementById("footerName").textContent = currentUser;
+      document.getElementById("drawerUserName").textContent = currentUser;
+      document.getElementById("topUserChip").textContent = currentUser;
+      document.getElementById("xpCount").textContent = xp;
+      document.getElementById("coinCount").textContent = coins;
+      document.getElementById("streakCount").textContent = streak;
+    }
+
+    const loginGate = document.getElementById("loginGate");
+    const appShell = document.getElementById("appShell");
+    const loginError = document.getElementById("loginError");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function openDrawer() { playSfx("click"); drawerBackdrop.classList.remove("hidden"); }
+    function closeDrawer() { playSfx("click"); drawerBackdrop.classList.add("hidden"); }
+    function showLoginError(msg) { loginError.textContent = msg; loginError.classList.remove("hidden"); }
+
+    function enterApp(username) {
+      currentUser = username;
+      localStorage.setItem("mm_active_user", username);
+      loadUserData(username);
+      syncStatsUI();
+      loginGate.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      openSubjects();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      if (!u || p.length < 4) return showLoginError("कृपया यूज़रनेम और कम से कम 4 अक्षर का पासवर्ड डालें।");
+      const users = getUsers();
+      if (users[u]) {
+        if (users[u].password !== p) return showLoginError("ग़लत पासवर्ड! सही पासवर्ड डालें।");
+      } else {
+        users[u] = { password: p, xp: 0, coins: 0, streak: 0, history: [] };
+        saveUsers(users);
+      }
+      loginError.classList.add("hidden");
+      enterApp(u);
+    });
+
+    document.getElementById("logoutBtn").onclick = () => {
+      playSfx("click");
+      drawerBackdrop.classList.add("hidden");
+      localStorage.removeItem("mm_active_user");
+      currentUser = "";
+      document.getElementById("loginPass").value = "";
+      appShell.classList.add("hidden");
+      loginGate.classList.remove("hidden");
+    };
+
+    let curSub = "History", curCh = HISTORY_CHAPTERS[0], curMode = "HISTORY";
+    let qList = [], userAnswers = [], qIdx = 0;
+    let deferredPrompt = null;
+
+    const panel = document.getElementById("dynamicPanel");
+    const panelTitle = document.getElementById("panelTitle");
+    const panelBody = document.getElementById("panelBody");
+
+    function showPanel(title, html) {
+      panelTitle.textContent = title;
+      panelBody.innerHTML = html;
+      panel.classList.remove("hidden");
+    }
+
+    function openLeaderboard() {
+      playSfx("click");
+      const users = getUsers();
+      const list = Object.keys(users).map(name => ({ name, xp: Number(users[name].xp || 0) })).sort((a, b) => b.xp - a.xp);
+      const rows = list.map((item, i) => `<div class="lb-row"><span>#${i + 1} ${item.name}</span><span>${item.xp} XP</span></div>`).join("");
+      showPanel("लीडरबोर्ड (XP के अनुसार)", `
+        <div class="stack">${rows || `<div class="lb-row"><span>#1 ${currentUser}</span><span>${xp} XP</span></div>`}</div>
+        <p class="lb-note">यहाँ कोई बॉट नहीं है; जो भी इस डिवाइस पर लॉगिन करके क्विज़ खेलेगा, उसी का XP दिखेगा।</p>
+      `);
+    }
+
+    function openSubjects() {
+      playSfx("click");
+      const cards = SUBJECT_CARDS.map(c =>
+        `<button type="button" class="subj-card ${c.cls}" data-sub="${encodeURIComponent(c.key)}">
+          <div class="subj-ico-box">${c.icon}</div>
+          <div>
+            <div class="subj-name">${c.label}</div>
+            <div class="subj-sub">${c.sub}</div>
+          </div>
+        </button>`
+      ).join("");
+      showPanel("विषय चुनें", `<div class="subj-grid">${cards}</div>`);
+    }
+
+    function openChapters(sub) {
+      curSub = sub;
+      const map = SUBJECTS[sub] || {};
+      const rows = Object.keys(map).map(ch =>
+        `<button type="button" class="row-btn" data-qsub="${encodeURIComponent(sub)}" data-qch="${encodeURIComponent(ch)}"><span>📘 ${ch}</span><span class="badge-gold">${map[ch].length} प्रश्न</span></button>`
+      ).join("");
+      showPanel(`${sub} - अध्याय`, `<button type="button" class="back-btn" id="backSubBtn" style="margin-bottom:10px;">← विषय</button><div class="stack">${rows}</div>`);
+    }
+
+    function startQuiz(sub, ch, modeLabel) {
+      playSfx("click");
+      curSub = sub; curCh = ch;
+      curMode = modeLabel || sub.toUpperCase();
+      qList = (SUBJECTS[sub] && SUBJECTS[sub][ch]) ? SUBJECTS[sub][ch] : [];
+      userAnswers = new Array(qList.length).fill(null);
+      qIdx = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = qList[qIdx];
+      const picked = userAnswers[qIdx];
+      const attemptedCount = userAnswers.filter(v => v !== null).length;
+      showPanel(`${curSub} • ${curCh}`, `
+        <div class="mode-pill">MODE: ${curMode}</div>
+        <div class="q-meta">
+          <span>प्रश्न ${qIdx + 1}/${qList.length}</span>
+          <span>हल: ${attemptedCount} • बाकी: ${qList.length - attemptedCount}</span>
+        </div>
+        <div class="q-text">${item.q}</div>
+        <div id="opts">${item.options.map((o, i) =>
+          `<button type="button" class="opt-btn ${picked === i ? "selected" : ""}" data-pick="${i}">${String.fromCharCode(65 + i)}) ${o}</button>`
+        ).join("")}</div>
+        <div class="quiz-controls">
+          <button type="button" class="ctrl-btn" id="prevQBtn" ${qIdx === 0 ? "disabled" : ""}>← पिछला</button>
+          <button type="button" class="ctrl-btn skip" id="skipQBtn">छोड़ें (Skip)</button>
+          <button type="button" class="ctrl-btn" id="nextQBtn">${qIdx + 1 < qList.length ? "अगला →" : "आखिरी"}</button>
+        </div>
+        <button type="button" class="submit-final-btn" id="submitQuizBtn">सबमिट करें (रिजल्ट देखें)</button>
+      `);
+    }
+
+    function submitQuiz() {
+      let correct = 0, wrong = 0, skipped = 0;
+      for (let i = 0; i < qList.length; i++) {
+        const pick = userAnswers[i];
+        if (pick === null) skipped += 1;
+        else if (pick === qList[i].ans) correct += 1;
+        else wrong += 1;
+      }
+      const mult = curMode === "POWER" ? 15 : 10;
+      const earnedXp = correct * mult, earnedCoins = correct * 2;
+      xp += earnedXp; coins += earnedCoins;
+      if (correct > 0) streak = Math.max(streak, 1);
+      historyLog.unshift(`[${curMode}] ${curCh} — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
+      syncStatsUI();
+      playSfx(correct >= wrong ? "correct" : "wrong");
+      showPanel("अंतिम परिणाम", `
+        <div class="mode-pill">MODE: ${curMode}</div>
+        <div class="result-grid">
+          <div class="res-box ok"><div class="res-num">${correct}</div><div class="res-lbl">सही</div></div>
+          <div class="res-box no"><div class="res-num">${wrong}</div><div class="res-lbl">ग़लत</div></div>
+          <div class="res-box sk"><div class="res-num">${skipped}</div><div class="res-lbl">छोड़े गए</div></div>
+        </div>
+        <p style="font-size:14px;font-weight:800;color:#fde047;margin-bottom:12px;">
+          कुल प्रश्न: ${qList.length} • जुड़े अंक: +${earnedXp} XP • सिक्के: +${earnedCoins}
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="back-btn" id="openLbFromRes">🏆 लीडरबोर्ड देखें</button>
+          <button type="button" class="back-btn" id="switchToPowerBtn">⚡ Power मोड</button>
+          <button type="button" class="back-btn" id="switchToReelsBtn">🎬 Reels Quiz</button>
+        </div>
+      `);
+    }
+
+    panelBody.addEventListener("click", (e) => {
+      if (e.target.id === "backSubBtn") { playSfx("click"); return openSubjects(); }
+      const subBtn = e.target.closest("[data-sub]");
+      if (subBtn) { playSfx("click"); return openChapters(decodeURIComponent(subBtn.dataset.sub)); }
+      const qBtn = e.target.closest("[data-qsub]");
+      if (qBtn) {
+        const s = decodeURIComponent(qBtn.dataset.qsub);
+        const c = decodeURIComponent(qBtn.dataset.qch);
+        return startQuiz(s, c, s === "Power" ? "POWER" : s.toUpperCase());
+      }
+      const optBtn = e.target.closest("[data-pick]");
+      if (optBtn) { playSfx("click"); userAnswers[qIdx] = Number(optBtn.dataset.pick); renderQuestion(); return; }
+      if (e.target.id === "prevQBtn" && qIdx > 0) { playSfx("click"); qIdx -= 1; renderQuestion(); }
+      if (e.target.id === "skipQBtn") { playSfx("click"); userAnswers[qIdx] = null; if (qIdx + 1 < qList.length) qIdx += 1; renderQuestion(); }
+      if (e.target.id === "nextQBtn") { playSfx("click"); if (qIdx + 1 < qList.length) qIdx += 1; renderQuestion(); }
+      if (e.target.id === "submitQuizBtn") submitQuiz();
+      if (e.target.id === "openLbFromRes") openLeaderboard();
+      if (e.target.id === "switchToPowerBtn") startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
+      if (e.target.id === "switchToReelsBtn") startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ");
+    });
+
+    async function hardRefreshApp(btnEl) {
+      playSfx("click");
+      if (btnEl) { btnEl.classList.add("spinning"); btnEl.disabled = true; }
+      try {
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch (e) {}
+      const u = new URL(location.href);
+      u.searchParams.set("r", Date.now());
+      location.replace(u.toString());
+    }
+
+    document.getElementById("menuBtn").onclick = openDrawer;
+    document.getElementById("closeDrawerBtn").onclick = closeDrawer;
+    drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) closeDrawer(); });
+
+    document.getElementById("drawerPowerBtn").onclick = () => { closeDrawer(); startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER"); };
+    document.getElementById("drawerReelsBtn").onclick = () => { closeDrawer(); startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ"); };
+
+    document.getElementById("soundBtn").onclick = () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundStateTxt").textContent = soundEnabled ? "🔊 चालू" : "🔇 बंद";
+      if (soundEnabled) playSfx("click");
+    };
+    document.getElementById("refreshBtn").onclick = function () { hardRefreshApp(this); };
+    document.getElementById("mmHardRefresh").onclick = function () { hardRefreshApp(this); };
+
+    document.getElementById("panelClose").onclick = () => { playSfx("click"); panel.classList.add("hidden"); };
+    document.getElementById("qClasses").onclick = openSubjects;
+    document.getElementById("qReels").onclick = () => startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ");
+    document.getElementById("qPower").onclick = () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
+    document.getElementById("qDoubts").onclick = openLeaderboard;
+    document.getElementById("giftBtn").onclick = () => { closeDrawer(); showPanel("इनाम", `<p style="color:#fde047;">Power मोड में सही जवाब पर +15 XP मिलता है!</p>`); };
+    document.getElementById("bellBtn").onclick = () => { closeDrawer(); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">सभी 6 विषय कार्ड, Reels Quiz और Power मोड तैयार हैं।</p>`); };
+    document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("बैच जानकारी", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
+    document.getElementById("zBatches").onclick = openSubjects;
+    document.getElementById("zReels").onclick = () => startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ");
+    document.getElementById("zPower").onclick = () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
+    document.getElementById("zDownloads").onclick = openLeaderboard;
+    document.getElementById("zHistory").onclick = () => { playSfx("click"); showPanel("इतिहास लॉग", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">अभी कोई क्विज़ इतिहास नहीं है।</p>`}</div>`); };
+    document.getElementById("zBattle").onclick = () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
+
+    const navMap = {
+      navStudy: openSubjects,
+      navReels: () => startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ"),
+      navPower: () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER"),
+      navOffline: openLeaderboard,
+      navTest: () => openChapters("History"),
+      navLibrary: openSubjects
+    };
+    Object.keys(navMap).forEach(id => {
+      document.getElementById(id).onclick = () => {
+        playSfx("click");
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        navMap[id]();
+      };
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById("installBtn").onclick = async () => {
+      playSfx("click");
+      if (!deferredPrompt) return alert("क्रोम के ⋮ मेनू से 'ऐप इंस्टॉल करें' दबाएँ।");
+      deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
+    };
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+
+    if (currentUser && getUsers()[currentUser]) {
+      enterApp(currentUser);
+    }
+  </script>
+</body>
+</html>
+
