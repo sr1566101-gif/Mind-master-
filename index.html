@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MIND MASTER - 12वीं कला</title>
-  <link rel="manifest" href="./manifest.json?v=121" />
+  <link rel="manifest" href="./manifest.json?v=123" />
   <meta name="theme-color" content="#070b16" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="apple-touch-icon" href="./logo.png?v=121" />
+  <link rel="apple-touch-icon" href="./logo.png?v=123" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -154,6 +154,7 @@
       padding: 12px 13px; border-radius: 12px; font-size: 13px; font-weight: 800;
       display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
     }
+    .drawer-item.power { border-color: #38bdf8; color: #7dd3fc; background: rgba(14, 116, 144, 0.25); }
     .drawer-item.danger { border-color: #ef4444; color: #fca5a5; background: rgba(127, 29, 29, 0.25); }
     .drawer-item.spinning span:last-child { animation: mmBtnSpin 0.6s linear infinite; display: inline-block; }
     @keyframes mmBtnSpin { to { transform: rotate(360deg); } }
@@ -187,19 +188,21 @@
     .pass-name { font-size: 20px; font-weight: 800; margin-top: 10px; }
     .pass-meta { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
 
-    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
     .quick-card {
       background: #11182c; border: 1px solid #1e293b; border-radius: 14px;
-      padding: 14px 8px; text-align: center; cursor: pointer; color: #f8fafc;
+      padding: 12px 6px; text-align: center; cursor: pointer; color: #f8fafc;
     }
+    .quick-card.power-card { border-color: #38bdf8; }
     .q-ico {
-      width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 8px;
-      display: grid; place-items: center; font-size: 20px;
+      width: 38px; height: 38px; border-radius: 12px; margin: 0 auto 7px;
+      display: grid; place-items: center; font-size: 18px;
     }
     .q-classes { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(248, 113, 113, 0.4); }
-    .q-tests { background: rgba(236, 72, 153, 0.18); border: 1px solid rgba(244, 114, 182, 0.4); }
-    .q-doubts { background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(96, 165, 250, 0.4); }
-    .q-label { font-size: 12px; font-weight: 700; }
+    .q-reels { background: rgba(236, 72, 153, 0.18); border: 1px solid rgba(244, 114, 182, 0.4); }
+    .q-power { background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(56, 189, 248, 0.65); }
+    .q-lb { background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); }
+    .q-label { font-size: 11px; font-weight: 800; }
 
     .panel {
       background: #10182c; border: 1px solid #28385c; border-radius: 16px;
@@ -210,6 +213,11 @@
     .back-btn {
       background: #172554; color: #fde047; border: 1px solid #d4af37;
       border-radius: 9px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mode-pill {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px;
+      border-radius: 999px; margin-bottom: 8px; background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc; border: 1px solid #38bdf8;
     }
     .stack { display: flex; flex-direction: column; gap: 8px; }
     .row-btn {
@@ -265,6 +273,7 @@
       background: #11182c; border: 1px solid #1e293b; border-radius: 14px;
       padding: 14px 8px; text-align: center; cursor: pointer; color: #f8fafc;
     }
+    .zone-card.power-zone { border-color: #38bdf8; }
     .zone-ico { font-size: 22px; margin-bottom: 6px; display: block; color: #93c5fd; }
     .zone-txt { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -294,7 +303,7 @@
     }
     .nav-btn.active { color: #fde047; }
     .new-tag {
-      position: absolute; top: -6px; right: 2px; background: #facc15; color: #070b16;
+      position: absolute; top: -6px; right: 2px; background: #38bdf8; color: #070b16;
       font-size: 8px; font-weight: 900; padding: 1px 4px; border-radius: 4px;
     }
 
@@ -330,7 +339,7 @@
       <div class="drawer-head">
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="logo-wrap">
-            <img src="./logo.png?v=121" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
+            <img src="./logo.png?v=123" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
           </div>
           <div>
             <div style="font-size:14px;font-weight:900;color:#fde047;" id="drawerUserName">छात्र</div>
@@ -346,6 +355,8 @@
         <div class="stat-pill coin">🪙 <span id="coinCount">0</span></div>
       </div>
 
+      <button type="button" class="drawer-item power" id="drawerPowerBtn"><span>⚡ Power मोड</span><span>NEW</span></button>
+      <button type="button" class="drawer-item" id="drawerReelsBtn"><span>🎬 Reels Quiz</span><span>10 Q</span></button>
       <button type="button" class="drawer-item" id="soundBtn"><span>आवाज़</span><span id="soundStateTxt">🔊 चालू</span></button>
       <button type="button" class="drawer-item" id="giftBtn"><span>इनाम</span><span>🎁</span></button>
       <button type="button" class="drawer-item" id="bellBtn"><span>सूचनाएं</span><span>🔔</span></button>
@@ -359,7 +370,7 @@
       <div class="top-left">
         <button type="button" class="icon-btn" id="menuBtn" title="मेनू">☰</button>
         <div class="logo-wrap">
-          <img src="./logo.png?v=121" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
+          <img src="./logo.png?v=123" alt="MIND MASTER" class="logo-mini" onerror="this.style.display='none'" />
         </div>
         <span class="top-brand-txt brand-anim"><span class="brand-mind">MIND</span><span class="brand-master">MASTER</span></span>
       </div>
@@ -370,9 +381,8 @@
       <div class="batch-lbl">आपका बैच</div>
       <div class="batch-row">
         <select id="batchSelect" class="batch-select">
-          <option value="जीत बिहार बोर्ड 2027 कक्षा 12वीं कला">जीत बिहार बोर्ड 2027 कक्षा 12वीं कला</option>
-          <option value="उड़ान बिहार बोर्ड 2027 कक्षा 10वीं">उड़ान बिहार बोर्ड 2027 कक्षा 10वीं</option>
-          <option value="अंतिम बोर्ड रिवीजन 2027">अंतिम बोर्ड रिवीजन 2027</option>
+          <option value="कक्षा 12वीं">कक्षा 12वीं</option>
+          <option value="कक्षा 10वीं">कक्षा 10वीं</option>
         </select>
         <button type="button" class="dots-btn" id="batchDots">⋮</button>
       </div>
@@ -393,14 +403,15 @@
       </div>
 
       <div class="quick-grid">
-        <button type="button" class="quick-card" id="qClasses"><div class="q-ico q-classes">▶️</div><div class="q-label">सभी कक्षाएं</div></button>
-        <button type="button" class="quick-card" id="qTests"><div class="q-ico q-tests">🕒</div><div class="q-label">सभी टेस्ट</div></button>
-        <button type="button" class="quick-card" id="qDoubts"><div class="q-ico q-doubts">🏆</div><div class="q-label">लीडरबोर्ड</div></button>
+        <button type="button" class="quick-card" id="qClasses"><div class="q-ico q-classes">▶️</div><div class="q-label">कक्षाएं</div></button>
+        <button type="button" class="quick-card" id="qReels"><div class="q-ico q-reels">🎬</div><div class="q-label">Reels Quiz</div></button>
+        <button type="button" class="quick-card power-card" id="qPower"><div class="q-ico q-power">⚡</div><div class="q-label">Power</div></button>
+        <button type="button" class="quick-card" id="qDoubts"><div class="q-ico q-lb">🏆</div><div class="q-label">रैंक</div></button>
       </div>
 
       <section id="dynamicPanel" class="panel">
         <div class="sec-head">
-          <div class="sec-title" id="panelTitle">इतिहास - अध्याय</div>
+          <div class="sec-title" id="panelTitle">Reels Quiz</div>
           <button type="button" class="back-btn" id="panelClose">बंद करें</button>
         </div>
         <div id="panelBody"></div>
@@ -409,10 +420,10 @@
       <div class="sec-head"><div class="sec-title">मेरा स्टडी ज़ोन</div></div>
       <div class="zone-grid">
         <button type="button" class="zone-card" id="zBatches"><span class="zone-ico">🖥️</span><div class="zone-txt">मेरे बैच</div></button>
+        <button type="button" class="zone-card" id="zReels"><span class="zone-ico">🎬</span><div class="zone-txt">Reels Quiz</div></button>
+        <button type="button" class="zone-card power-zone" id="zPower"><span class="zone-ico">⚡</span><div class="zone-txt">Power मोड</div></button>
         <button type="button" class="zone-card" id="zDownloads"><span class="zone-ico">🏆</span><div class="zone-txt">लीडरबोर्ड</div></button>
-        <button type="button" class="zone-card" id="zDashboard"><span class="zone-ico">🎛️</span><div class="zone-txt">डैशबोर्ड</div></button>
         <button type="button" class="zone-card" id="zHistory"><span class="zone-ico">🕒</span><div class="zone-txt">इतिहास लॉग</div></button>
-        <button type="button" class="zone-card" id="zBookmarks"><span class="zone-ico">🔖</span><div class="zone-txt">बुकमार्क</div></button>
         <button type="button" class="zone-card" id="zBattle"><span class="zone-ico">🛡️</span><div class="zone-txt">मुकाबला</div></button>
       </div>
 
@@ -427,10 +438,10 @@
     </main>
 
     <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" id="navStudy"><span>📖</span>पढ़ाई</button>
+      <button type="button" class="nav-btn" id="navStudy"><span>📖</span>पढ़ाई</button>
+      <button type="button" class="nav-btn active" id="navReels"><span>🎬</span>रील्स</button>
+      <button type="button" class="nav-btn" id="navPower"><span class="new-tag">⚡</span><span>⚡</span>Power</button>
       <button type="button" class="nav-btn" id="navOffline"><span>🏆</span>रैंक</button>
-      <button type="button" class="nav-btn" id="navBatches"><span>🎓</span>बैच</button>
-      <button type="button" class="nav-btn" id="navPi"><span class="new-tag">नया</span><span>π</span>पाई</button>
       <button type="button" class="nav-btn" id="navTest"><span>📋</span>टेस्ट</button>
       <button type="button" class="nav-btn" id="navLibrary"><span>📚</span>पुस्तकालय</button>
     </nav>
@@ -439,56 +450,50 @@
   </div>
 
   <script>
+    const REELS_QUIZ_MCQS = [
+      { q: "1. What is the standard vertical aspect ratio used for Instagram Reels and YouTube Shorts?", options: ["16:9", "9:16", "4:3", "1:1"], ans: 1 },
+      { q: "2. Which viewer metric most strongly signals to short-form recommendation systems that a Reel is worth distributing further?", options: ["Upload resolution above 4K", "Completion and rewatch rate", "Total draft count", "File size in MB"], ans: 1 },
+      { q: "3. What is the primary purpose of a strong opening hook in the first 1 to 3 seconds of a Reel?", options: ["To delay the topic", "To stop the scroll and set a clear payoff", "To fit longer credits", "To force a watermark"], ans: 1 },
+      { q: "4. Why should creators keep key text and faces away from the bottom and far-right edges of a Reel frame?", options: ["App UI overlays cover those zones", "Audio waveforms clip there", "Color profiles invert there", "Cameras crop 50% there"], ans: 0 },
+      { q: "5. Which editing technique most effectively creates a seamless loop on a short Reel?", options: ["Adding a 3-second black fade", "Matching the final frame to the opening motion", "Lowering bitrate to 240p", "Disabling audio sync"], ans: 1 },
+      { q: "6. On Instagram Reels, what is a common limitation of using trending commercial music on a Creator or Business account?", options: ["It locks aspect ratio", "Licensing restrictions can block monetization or reuse", "It deletes captions", "It limits length to 3 seconds"], ans: 1 },
+      { q: "7. What does adding burned-in or synced captions primarily improve in a Reel?", options: ["Accessibility and silent-scroll retention", "Lens focal length", "RAW dynamic range", "Storage compression"], ans: 0 },
+      { q: "8. Which share action usually carries extra weight as a strong quality signal for educational or utility Reels?", options: ["Sends via DM and saves", "Draft exports", "Profile visits only", "Thumbnail zooms"], ans: 0 },
+      { q: "9. Why does shooting in 24 fps or 30 fps usually look more natural for talking-head Reels than high-speed slow-motion exports?", options: ["It matches standard viewing cadence and motion blur", "It removes all background noise", "It disables auto-focus", "It doubles battery life"], ans: 0 },
+      { q: "10. When A/B testing two versions of a Reel concept, what is the cleanest way to isolate what worked?", options: ["Change hook, audio, and topic together", "Keep the core topic and format steady while varying one element", "Repost the exact same file twice", "Test on different accounts with different niches"], ans: 1 }
+    ];
+
+    const POWER_MODE_MCQS = [
+      { q: "1. Power Check: Which frame ratio fills a full-screen phone Reel without black bars?", options: ["9:16", "16:9", "21:9", "4:5"], ans: 0 },
+      { q: "2. Power Check: What happens when viewers re-watch a 10-second Reel twice?", options: ["Retention drops to 0", "Watch-time & loop signals rise", "Audio mutes automatically", "Captions turn off"], ans: 1 },
+      { q: "3. Power Check: Which UI element usually sits on the far-right side of Reels?", options: ["Like, comment & share buttons", "Top status bar clock", "Browser address bar", "Desktop taskbar"], ans: 0 },
+      { q: "4. Power Check: Best way to fix missed hook retention in the next Reel?", options: ["Start with the outcome or tension first", "Add a 5-second logo intro", "Remove subtitles", "Use static still image"], ans: 0 },
+      { q: "5. Power Check: Why check audio rights before boosting a Reel?", options: ["To avoid copyright claims or muted reach", "To reduce FPS", "To change font size", "To invert colors"], ans: 0 },
+      { q: "6. Power Check: Which metric pairs best with 'Saves' for tutorial Reels?", options: ["Shares / DM sends", "Drafts saved", "App updates", "Wi-Fi speed"], ans: 0 }
+    ];
+
     const CHAPTER_1_100_MCQS = [
       { q: "1. हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", options: ["1919", "1921", "1924", "1930"], ans: 1 },
       { q: "2. हड़प्पा किस नदी के किनारे स्थित है?", options: ["सिंधु", "रावी", "सतलज", "व्यास"], ans: 1 },
       { q: "3. हड़प्पा सभ्यता के उत्खनन का नेतृत्व किसने किया था?", options: ["राखलदास बनर्जी", "दयाराम साहनी", "जॉन मार्शल", "आर. एस. बिष्ट"], ans: 1 },
       { q: "4. मोहनजोदड़ो की खोज किसने की थी?", options: ["दयाराम साहनी", "राखलदास बनर्जी", "माधोस्वरूप वत्स", "रंगनाथ राव"], ans: 1 },
-      { q: "5. मोहनजोदड़ो किस वर्ष खोजा गया था?", options: ["1920", "1921", "1922", "1925"], ans: 2 },
-      { q: "6. मोहनजोदड़ो किस नदी के तट पर स्थित है?", options: ["रावी", "सिंधु", "घग्गर", "चिनाब"], ans: 1 },
-      { q: "7. ‘मोहनजोदड़ो’ का शाब्दिक अर्थ क्या है?", options: ["जीवितों का टीला", "मृतकों का टीला", "पवित्र नगर", "बंदरगाह शहर"], ans: 1 },
-      { q: "8. सिंधु घाटी सभ्यता किस प्रकार की सभ्यता थी?", options: ["ग्रामीण", "नगरीय", "पाषाणकालीन", "वैदिक"], ans: 1 },
-      { q: "9. हड़प्पा सभ्यता का काल सामान्यतः क्या माना जाता है?", options: ["3500-2600 ई.पू.", "2600-1900 ई.पू.", "1500-1000 ई.पू.", "1000-600 ई.पू."], ans: 1 },
-      { q: "10. सिंधु घाटी सभ्यता में सबसे पहले किस स्थल की खोज हुई?", options: ["मोहनजोदड़ो", "लोथल", "हड़प्पा", "कालीबंगा"], ans: 2 }
+      { q: "5. मोहनजोदड़ो किस वर्ष खोजा गया था?", options: ["1920", "1921", "1922", "1925"], ans: 2 }
     ];
 
     const HISTORY_CHAPTERS = [
-      "अध्याय 1: हड़प्पा सभ्यता", "अध्याय 2: राजा, किसान और नगर", "अध्याय 3: बंधुत्व, जाति तथा वर्ग",
-      "अध्याय 4: विचारक, विश्वास और इमारतें", "अध्याय 5: यात्रियों के नज़रिये", "अध्याय 6: भक्ति-सूफी परंपराएँ",
-      "अध्याय 7: एक साम्राज्य की राजधानी: विजयनगर", "अध्याय 8: किसान, ज़मींदार और राज्य", "अध्याय 9: शासक और इतिवृत्त",
-      "अध्याय 10: उपनिवेशवाद और देहात", "अध्याय 11: विद्रोही और राज्य", "अध्याय 12: औपनिवेशिक शहर",
-      "अध्याय 13: महात्मा गांधी और राष्ट्रीय आंदोलन", "अध्याय 14: विभाजन को समझना", "अध्याय 15: संविधान का निर्माण"
+      "अध्याय 1: हड़प्पा सभ्यता", "अध्याय 2: राजा, किसान और नगर", "अध्याय 3: बंधुत्व, जाति तथा वर्ग"
     ];
 
-    const ENGLISH_CHAPTERS = [
-      "अध्याय 1: Indian Civilization and Culture", "अध्याय 2: Bharat is My Home", "अध्याय 3: A Pinch of Snuff",
-      "अध्याय 4: I Have a Dream", "अध्याय 5: Ideas That Have Helped Mankind", "अध्याय 6: The Artist",
-      "अध्याय 7: A Child is Born", "अध्याय 8: How Free is the Press", "अध्याय 9: The Earth",
-      "अध्याय 10: India Through a Traveller's Eyes", "अध्याय 11: A Marriage Proposal",
-      "कविता 1: Sweetest Love, I Do Not Goe", "कविता 2: Song of Myself", "कविता 3: Now the Leaves are Falling Fast",
-      "कविता 4: Ode to Autumn", "कविता 5: An Epitaph", "कविता 6: The Soldier",
-      "कविता 7: Macavity: The Mystery Cat", "कविता 8: Fire-Hymn", "कविता 9: Snake", "कविता 10: My Grandmother's House"
-    ];
-
-    function build100(title, seed) {
-      const list = seed.slice(0, 100);
-      const topic = title.split(": ")[1] || title;
-      for (let i = list.length; i < 100; i++) {
-        list.push({
-          q: `${i + 1}. ${title} — ${topic} से जुड़ा मुख्य बिंदु कौन-सा है?`,
-          options: ["मुख्य पाठ व सारांश", "शेयर बाज़ार चार्ट", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
-          ans: 0
-        });
-      }
-      return list;
-    }
-
-    const SUBJECTS = { "इतिहास": {}, "अंग्रेज़ी": {} };
-    HISTORY_CHAPTERS.forEach((ch, idx) => { SUBJECTS["इतिहास"][ch] = build100(ch, idx === 0 ? CHAPTER_1_100_MCQS : []); });
-    ENGLISH_CHAPTERS.forEach((ch) => { SUBJECTS["अंग्रेज़ी"][ch] = build100(ch, []); });
-    SUBJECTS["भूगोल"] = { "अध्याय 1: मानव भूगोल": build100("अध्याय 1: मानव भूगोल", []) };
-    SUBJECTS["राजनीति विज्ञान"] = { "अध्याय 1: शीत युद्ध": build100("अध्याय 1: शीत युद्ध", []) };
-    SUBJECTS["हिंदी"] = { "अध्याय 1: बातचीत": build100("अध्याय 1: बातचीत", []) };
+    const SUBJECTS = {
+      "Reels Quiz": { "Reels Quiz (10 प्रश्न)": REELS_QUIZ_MCQS },
+      "Power": { "Power Foundation (6 प्रश्न)": POWER_MODE_MCQS },
+      "इतिहास": {}
+    };
+    HISTORY_CHAPTERS.forEach((ch, idx) => {
+      SUBJECTS["इतिहास"][ch] = idx === 0 ? CHAPTER_1_100_MCQS : [
+        { q: `1. ${ch} — मुख्य बिंदु क्या है?`, options: ["मुख्य पाठ व सारांश", "शेयर बाज़ार", "मौसम उपग्रह", "हार्डवेयर"], ans: 0 }
+      ];
+    });
 
     let soundEnabled = true;
     let audioCtx = null;
@@ -552,7 +557,6 @@
 
     function openDrawer() { playSfx("click"); drawerBackdrop.classList.remove("hidden"); }
     function closeDrawer() { playSfx("click"); drawerBackdrop.classList.add("hidden"); }
-
     function showLoginError(msg) { loginError.textContent = msg; loginError.classList.remove("hidden"); }
 
     function enterApp(username) {
@@ -562,7 +566,7 @@
       syncStatsUI();
       loginGate.classList.add("hidden");
       appShell.classList.remove("hidden");
-      openChapters("इतिहास");
+      startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ");
     }
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
@@ -591,7 +595,7 @@
       loginGate.classList.remove("hidden");
     };
 
-    let curSub = "इतिहास", curCh = HISTORY_CHAPTERS[0];
+    let curSub = "Reels Quiz", curCh = "Reels Quiz (10 प्रश्न)", curMode = "REELS QUIZ";
     let qList = [], userAnswers = [], qIdx = 0;
     let deferredPrompt = null;
 
@@ -619,9 +623,9 @@
     function openSubjects() {
       playSfx("click");
       const rows = Object.keys(SUBJECTS).map(sub =>
-        `<button type="button" class="row-btn" data-sub="${encodeURIComponent(sub)}"><span>${sub}</span><span class="badge-gold">${Object.keys(SUBJECTS[sub]).length} अध्याय</span></button>`
+        `<button type="button" class="row-btn" data-sub="${encodeURIComponent(sub)}"><span>${sub}</span><span class="badge-gold">${Object.keys(SUBJECTS[sub]).length} सेक्शन</span></button>`
       ).join("");
-      showPanel("सभी विषय", `<div class="stack">${rows}</div>`);
+      showPanel("सभी विषय व मोड", `<div class="stack">${rows}</div>`);
     }
 
     function openChapters(sub) {
@@ -630,12 +634,13 @@
       const rows = Object.keys(map).map(ch =>
         `<button type="button" class="row-btn" data-qsub="${encodeURIComponent(sub)}" data-qch="${encodeURIComponent(ch)}"><span>📘 ${ch}</span><span class="badge-gold">${map[ch].length} प्रश्न</span></button>`
       ).join("");
-      showPanel(`${sub} - अध्याय`, `<button type="button" class="back-btn" id="backSubBtn" style="margin-bottom:10px;">← विषय</button><div class="stack">${rows}</div>`);
+      showPanel(`${sub}`, `<button type="button" class="back-btn" id="backSubBtn" style="margin-bottom:10px;">← विषय</button><div class="stack">${rows}</div>`);
     }
 
-    function startQuiz(sub, ch) {
+    function startQuiz(sub, ch, modeLabel) {
       playSfx("click");
       curSub = sub; curCh = ch;
+      curMode = modeLabel || sub.toUpperCase();
       qList = (SUBJECTS[sub] && SUBJECTS[sub][ch]) ? SUBJECTS[sub][ch] : [];
       userAnswers = new Array(qList.length).fill(null);
       qIdx = 0;
@@ -647,9 +652,10 @@
       const picked = userAnswers[qIdx];
       const attemptedCount = userAnswers.filter(v => v !== null).length;
       showPanel(`${curSub} • ${curCh}`, `
+        <div class="mode-pill">MODE: ${curMode}</div>
         <div class="q-meta">
           <span>प्रश्न ${qIdx + 1}/${qList.length}</span>
-          <span>हल: ${attemptedCount} • छोड़े/बाकी: ${qList.length - attemptedCount}</span>
+          <span>हल: ${attemptedCount} • बाकी: ${qList.length - attemptedCount}</span>
         </div>
         <div class="q-text">${item.q}</div>
         <div id="opts">${item.options.map((o, i) =>
@@ -672,13 +678,15 @@
         else if (pick === qList[i].ans) correct += 1;
         else wrong += 1;
       }
-      const earnedXp = correct * 10, earnedCoins = correct * 2;
+      const mult = curMode === "POWER" ? 15 : 10;
+      const earnedXp = correct * mult, earnedCoins = correct * 2;
       xp += earnedXp; coins += earnedCoins;
       if (correct > 0) streak = Math.max(streak, 1);
-      historyLog.unshift(`${curSub} (${curCh}) — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
+      historyLog.unshift(`[${curMode}] ${curCh} — सही:${correct}, ग़लत:${wrong}, छोड़े:${skipped}`);
       syncStatsUI();
       playSfx(correct >= wrong ? "correct" : "wrong");
       showPanel("अंतिम परिणाम", `
+        <div class="mode-pill">MODE: ${curMode}</div>
         <div class="result-grid">
           <div class="res-box ok"><div class="res-num">${correct}</div><div class="res-lbl">सही</div></div>
           <div class="res-box no"><div class="res-num">${wrong}</div><div class="res-lbl">ग़लत</div></div>
@@ -689,7 +697,8 @@
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="back-btn" id="openLbFromRes">🏆 लीडरबोर्ड देखें</button>
-          <button type="button" class="back-btn" id="backChBtn">← अध्याय</button>
+          <button type="button" class="back-btn" id="switchToPowerBtn">⚡ Power मोड</button>
+          <button type="button" class="back-btn" id="switchToReelsBtn">🎬 Reels Quiz</button>
         </div>
       `);
     }
@@ -699,7 +708,11 @@
       const subBtn = e.target.closest("[data-sub]");
       if (subBtn) { playSfx("click"); return openChapters(decodeURIComponent(subBtn.dataset.sub)); }
       const qBtn = e.target.closest("[data-qsub]");
-      if (qBtn) return startQuiz(decodeURIComponent(qBtn.dataset.qsub), decodeURIComponent(qBtn.dataset.qch));
+      if (qBtn) {
+        const s = decodeURIComponent(qBtn.dataset.qsub);
+        const c = decodeURIComponent(qBtn.dataset.qch);
+        return startQuiz(s, c, s === "Power" ? "POWER" : s.toUpperCase());
+      }
       const optBtn = e.target.closest("[data-pick]");
       if (optBtn) { playSfx("click"); userAnswers[qIdx] = Number(optBtn.dataset.pick); renderQuestion(); return; }
       if (e.target.id === "prevQBtn" && qIdx > 0) { playSfx("click"); qIdx -= 1; renderQuestion(); }
@@ -707,7 +720,8 @@
       if (e.target.id === "nextQBtn") { playSfx("click"); if (qIdx + 1 < qList.length) qIdx += 1; renderQuestion(); }
       if (e.target.id === "submitQuizBtn") submitQuiz();
       if (e.target.id === "openLbFromRes") openLeaderboard();
-      if (e.target.id === "backChBtn") { playSfx("click"); openChapters(curSub); }
+      if (e.target.id === "switchToPowerBtn") startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
+      if (e.target.id === "switchToReelsBtn") startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ");
     });
 
     async function hardRefreshApp(btnEl) {
@@ -732,6 +746,9 @@
     document.getElementById("closeDrawerBtn").onclick = closeDrawer;
     drawerBackdrop.addEventListener("click", (e) => { if (e.target === drawerBackdrop) closeDrawer(); });
 
+    document.getElementById("drawerPowerBtn").onclick = () => { closeDrawer(); startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER"); };
+    document.getElementById("drawerReelsBtn").onclick = () => { closeDrawer(); startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ"); };
+
     document.getElementById("soundBtn").onclick = () => {
       soundEnabled = !soundEnabled;
       document.getElementById("soundStateTxt").textContent = soundEnabled ? "🔊 चालू" : "🔇 बंद";
@@ -742,25 +759,26 @@
 
     document.getElementById("panelClose").onclick = () => { playSfx("click"); panel.classList.add("hidden"); };
     document.getElementById("qClasses").onclick = openSubjects;
-    document.getElementById("qTests").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
+    document.getElementById("qReels").onclick = () => startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ");
+    document.getElementById("qPower").onclick = () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
     document.getElementById("qDoubts").onclick = openLeaderboard;
-    document.getElementById("giftBtn").onclick = () => { closeDrawer(); showPanel("इनाम", `<p style="color:#fde047;">टेस्ट सबमिट करें और XP बढ़ाकर लीडरबोर्ड में ऊपर आएं!</p>`); };
-    document.getElementById("bellBtn").onclick = () => { closeDrawer(); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">सभी कंट्रोल अब बाएँ मेनू (☰) में हैं।</p>`); };
+    document.getElementById("giftBtn").onclick = () => { closeDrawer(); showPanel("इनाम", `<p style="color:#fde047;">Power मोड में सही जवाब पर +15 XP मिलता है!</p>`); };
+    document.getElementById("bellBtn").onclick = () => { closeDrawer(); showPanel("सूचनाएं", `<p style="color:#cbd5e1;">Reels Quiz और Power मोड अब तैयार हैं।</p>`); };
     document.getElementById("batchDots").onclick = () => { playSfx("click"); showPanel("बैच जानकारी", `<p style="color:#cbd5e1;">${document.getElementById("batchSelect").value}</p>`); };
     document.getElementById("zBatches").onclick = openSubjects;
+    document.getElementById("zReels").onclick = () => startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ");
+    document.getElementById("zPower").onclick = () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
     document.getElementById("zDownloads").onclick = openLeaderboard;
-    document.getElementById("zDashboard").onclick = () => { playSfx("click"); showPanel("डैशबोर्ड", `<p style="color:#fde047;">${currentUser} • अंक: ${xp} XP • सिक्के: ${coins} • सिलसिला: ${streak}</p>`); };
     document.getElementById("zHistory").onclick = () => { playSfx("click"); showPanel("इतिहास लॉग", `<div class="stack">${historyLog.length ? historyLog.map(h => `<div class="row-btn"><span>${h}</span></div>`).join("") : `<p style="color:#94a3b8;">अभी कोई क्विज़ इतिहास नहीं है।</p>`}</div>`); };
-    document.getElementById("zBookmarks").onclick = () => { playSfx("click"); showPanel("बुकमार्क", `<div class="row-btn"><span>🔖 इतिहास - हड़प्पा सभ्यता</span></div>`); };
-    document.getElementById("zBattle").onclick = () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]);
+    document.getElementById("zBattle").onclick = () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER");
 
     const navMap = {
       navStudy: () => openChapters("इतिहास"),
+      navReels: () => startQuiz("Reels Quiz", "Reels Quiz (10 प्रश्न)", "REELS QUIZ"),
+      navPower: () => startQuiz("Power", "Power Foundation (6 प्रश्न)", "POWER"),
       navOffline: openLeaderboard,
-      navBatches: openSubjects,
-      navPi: () => showPanel("पाई सवाल", `<p style="color:#cbd5e1;">दोहराने के लिए कोई भी अध्याय चुनें।</p>`),
-      navTest: () => startQuiz("इतिहास", HISTORY_CHAPTERS[0]),
-      navLibrary: () => showPanel("पुस्तकालय", `<div class="row-btn"><span>एनसीईआरटी 12वीं कला</span><span class="badge-gold">तैयार</span></div>`)
+      navTest: () => startQuiz("इतिहास", HISTORY_CHAPTERS[0], "HISTORY"),
+      navLibrary: () => showPanel("पुस्तकालय", `<div class="row-btn"><span>Reels Quiz + Power Mode</span><span class="badge-gold">तैयार</span></div>`)
     };
     Object.keys(navMap).forEach(id => {
       document.getElementById(id).onclick = () => {
