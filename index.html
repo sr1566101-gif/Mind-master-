@@ -3,94 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mind Map — Smart ID & Squad Clash</title>
+  <title>Mind Map — 12वीं कला</title>
+  <meta name="theme-color" content="#070b16" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    body { background: #070b16; color: #f8fafc; min-height: 100vh; padding: 14px 12px 48px; }
-    .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    html, body { background: #070b16; color: #f8fafc; min-height: 100vh; padding-bottom: 118px; -webkit-tap-highlight-color: transparent; }
 
-    /* Gold Smart ID / Pass Card */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: #0b1020; border-bottom: 1px solid #1e293b;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .top-logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #f59e0b);
+      color: #fff; font-weight: 900; font-size: 14px;
+      display: grid; place-items: center; border: 2px solid #fde047; flex-shrink: 0;
+    }
+    .top-title { font-size: 18px; font-weight: 900; color: #fde047; line-height: 1.1; }
+    .top-sub { font-size: 11px; color: #94a3b8; font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .round-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #141c31; border: 1px solid #334155; color: #e2e8f0;
+      display: grid; place-items: center; cursor: pointer; font-size: 14px;
+    }
+    .avatar-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      border: 2px solid #cbd5e1; color: #fff; font-weight: 900;
+      display: grid; place-items: center; cursor: pointer; font-size: 14px;
+    }
+
+    .wrap { max-width: 560px; margin: 0 auto; padding: 12px 12px 24px; display: flex; flex-direction: column; gap: 10px; }
+
+    .status-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .avatar-mini {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #e2e8f0; color: #0f172a; font-weight: 900;
+      display: grid; place-items: center; border: 2px solid #818cf8; flex-shrink: 0;
+    }
+    .strip-pills { display: flex; align-items: center; gap: 6px; }
+    .strip-pill {
+      background: #141c31; border: 1px solid #334155; color: #fde047;
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    .student-bar {
+      background: #11182c; border: 1px solid #283552; border-radius: 14px;
+      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .student-bar-txt { font-size: 14px; color: #cbd5e1; font-weight: 700; }
+    .student-bar-txt strong { color: #f8fafc; }
+    .xp-badge {
+      background: #1a2138; border: 1px solid #f59e0b; color: #fbbf24;
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 900; white-space: nowrap;
+    }
+
+    .resume-banner {
+      background: #121c38; border: 1px solid #2b3f73; border-radius: 14px;
+      padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .resume-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .resume-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .resume-actions { display: flex; align-items: center; gap: 6px; }
+    .resume-btn { background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff; border: none; border-radius: 9px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .dismiss-btn { background: #1e293b; color: #cbd5e1; border: none; border-radius: 9px; width: 30px; height: 30px; font-weight: 800; cursor: pointer; }
+
     .gold-card {
       position: relative;
       background: linear-gradient(150deg, #1b1a17 0%, #0e1424 100%);
-      border: 2px solid #eab308;
-      border-radius: 22px;
-      padding: 18px 16px;
+      border: 2px solid #eab308; border-radius: 22px; padding: 17px 15px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.55), inset 0 0 24px rgba(234,179,8,0.08);
       overflow: hidden;
     }
     .gold-card::before, .gold-card::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 18px;
-      height: 36px;
-      border: 2px solid #eab308;
-      background: #070b16;
+      content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 36px; border: 2px solid #eab308; background: #070b16;
     }
     .gold-card::before { left: -10px; border-radius: 0 20px 20px 0; border-left: none; }
     .gold-card::after { right: -10px; border-radius: 20px 0 0 20px; border-right: none; }
-
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .card-left { display: flex; align-items: center; gap: 12px; }
+    .card-left { display: flex; align-items: center; gap: 11px; }
     .gold-badge {
-      width: 48px; height: 48px; border-radius: 50%;
+      width: 46px; height: 46px; border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #fde047, #d97706);
-      color: #070b16; display: grid; place-items: center; font-size: 22px; font-weight: 900; flex-shrink: 0;
+      color: #070b16; display: grid; place-items: center; font-size: 21px; font-weight: 900; flex-shrink: 0;
     }
-    .card-title { font-size: 19px; font-weight: 900; color: #f8fafc; line-height: 1.15; }
+    .card-title { font-size: 18px; font-weight: 900; color: #f8fafc; line-height: 1.15; }
     .card-sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
     .flip-btn {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
       background: rgba(234,179,8,0.12); border: 1.5px solid #eab308;
-      color: #fde047; font-size: 18px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+      color: #fde047; font-size: 17px; font-weight: 900; cursor: pointer; flex-shrink: 0;
     }
     .verified-pill {
       background: rgba(16,185,129,0.14); border: 1.5px solid #10b981;
-      color: #34d399; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800;
+      color: #34d399; border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 800;
     }
-
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 14px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 12px; }
     .stat-pill {
       background: #0d1322; border: 1px solid rgba(234,179,8,0.35);
-      border-radius: 999px; padding: 9px 8px; text-align: center;
-      font-size: 13px; font-weight: 800; color: #f8fafc;
+      border-radius: 999px; padding: 8px; text-align: center; font-size: 12px; font-weight: 800;
     }
     .cta-gold {
-      width: 100%; border: none; border-radius: 15px; padding: 14px;
+      width: 100%; border: none; border-radius: 14px; padding: 13px;
       background: linear-gradient(135deg, #facc15, #f59e0b);
-      color: #070b16; font-size: 16px; font-weight: 900; cursor: pointer;
+      color: #070b16; font-size: 15px; font-weight: 900; cursor: pointer;
     }
-
     .pass-box {
       margin: 14px 0 12px; background: rgba(255,255,255,0.04);
       border: 1px solid rgba(234,179,8,0.35); border-radius: 16px;
-      padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .pass-lbl { font-size: 11px; letter-spacing: 0.8px; color: #eab308; font-weight: 800; }
-    .pass-name { font-size: 22px; font-weight: 900; margin-top: 2px; }
+    .pass-lbl { font-size: 10px; letter-spacing: 0.8px; color: #eab308; font-weight: 800; }
+    .pass-name { font-size: 21px; font-weight: 900; margin-top: 2px; }
     .topper-pill {
       background: rgba(234,179,8,0.16); border: 1.5px solid #eab308;
-      color: #fde047; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800;
+      color: #fde047; border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 800;
     }
     .pass-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .chip-meta {
-      flex: 1; background: #141a29; border: 1px solid #334155;
-      border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 800; color: #e2e8f0;
-    }
+    .chip-meta { flex: 1; background: #141a29; border: 1px solid #334155; border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 800; color: #e2e8f0; }
 
-    /* Multiplayer Clash Lobby & Arena */
+    .goal-bar {
+      background: #121829; border: 1px solid #3b351d; border-radius: 14px;
+      padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800;
+    }
+    .countdown-txt { color: #38bdf8; white-space: nowrap; }
+
+    .sec-lbl { font-size: 12px; letter-spacing: 0.7px; color: #94a3b8; font-weight: 900; margin-top: 4px; }
+    .subj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .subj-card {
+      border: none; border-radius: 16px; padding: 14px 12px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; color: #fff; text-align: left;
+    }
+    .subj-ico { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,0.18); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .subj-title { font-size: 15px; font-weight: 800; }
+    .c-history { background: linear-gradient(135deg, #4f46e5, #6d28d9); }
+    .c-geo { background: linear-gradient(135deg, #059669, #047857); }
+    .c-pol { background: linear-gradient(135deg, #ea580c, #c2410c); }
+    .c-hindi { background: linear-gradient(135deg, #db2777, #be185d); }
+    .c-eng { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .c-home { background: linear-gradient(135deg, #9333ea, #7e22ce); }
+
     .panel { background: #10182c; border: 1px solid #28385c; border-radius: 18px; padding: 15px; }
     .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .panel-title { font-size: 16px; font-weight: 900; color: #fde047; }
     .room-code { background: #070b16; border: 1px solid #38bdf8; color: #7dd3fc; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; }
+    .btn-sm { background: #172554; color: #fde047; border: 1px solid #d4af37; border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
     .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .mode-btn {
-      background: #0b1224; border: 1.5px solid #334155; color: #e2e8f0;
-      border-radius: 12px; padding: 10px 6px; font-size: 13px; font-weight: 900; cursor: pointer;
-    }
+    .mode-btn { background: #0b1224; border: 1.5px solid #334155; color: #e2e8f0; border-radius: 12px; padding: 10px 6px; font-size: 13px; font-weight: 900; cursor: pointer; }
     .mode-btn.active { border-color: #facc15; background: rgba(250,204,21,0.16); color: #fde047; }
 
     .teams-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 12px; }
@@ -98,39 +162,84 @@
     .team-title { font-size: 12px; font-weight: 900; margin-bottom: 6px; }
     .team-a .team-title { color: #38bdf8; }
     .team-b .team-title { color: #f87171; }
-    .slot-inp {
-      width: 100%; background: #11182c; border: 1px solid #334155; color: #f8fafc;
-      border-radius: 8px; padding: 7px 8px; font-size: 12px; margin-bottom: 6px;
-    }
+    .slot-inp { width: 100%; background: #11182c; border: 1px solid #334155; color: #f8fafc; border-radius: 8px; padding: 7px 8px; font-size: 12px; margin-bottom: 6px; }
     .vs-badge { font-size: 14px; font-weight: 900; color: #facc15; text-align: center; }
 
     .clash-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff;
-      border: none; border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer;
-    }
-    .btn-secondary {
-      background: #15213d; color: #fde047; border: 1px solid #eab308;
-      border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer;
-    }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; border: none; border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer; }
+    .btn-secondary { background: #15213d; color: #fde047; border: 1px solid #eab308; border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 900; cursor: pointer; }
 
     .arena { margin-top: 12px; background: #0b1224; border: 1px solid #334155; border-radius: 14px; padding: 12px; }
     .score-bar { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; margin-bottom: 10px; }
     .q-txt { font-size: 15px; font-weight: 800; line-height: 1.4; margin-bottom: 10px; }
-    .opt-btn {
-      width: 100%; background: #11182c; border: 1px solid #334155; color: #f8fafc;
-      border-radius: 11px; padding: 10px 12px; text-align: left; font-size: 13px; font-weight: 700;
-      margin-bottom: 7px; cursor: pointer;
-    }
+    .opt-btn { width: 100%; background: #11182c; border: 1px solid #334155; color: #f8fafc; border-radius: 11px; padding: 10px 12px; text-align: left; font-size: 13px; font-weight: 700; margin-bottom: 7px; cursor: pointer; }
     .opt-btn.ok { border-color: #22c55e; background: rgba(34,197,94,0.18); }
     .opt-btn.no { border-color: #ef4444; background: rgba(239,68,68,0.18); }
-    .status-note { font-size: 11px; color: #94a3b8; margin-top: 8px; line-height: 1.4; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .row-btn { width: 100%; background: #15213d; border: 1px solid #334155; color: #f8fafc; padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; }
+    .badge-gold { background: #2b2109; border: 1px solid #d4af37; color: #fde047; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
+
+    .dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 8px 8px; pointer-events: none; }
+    .dock-bar {
+      position: relative; pointer-events: auto; background: #0d1220; border: 1px solid #1e293b;
+      border-radius: 20px; display: grid; grid-template-columns: 1fr 1fr 84px 1fr 1fr;
+      align-items: center; padding: 6px 4px 8px; box-shadow: 0 -6px 24px rgba(0,0,0,0.55);
+    }
+    .dock-btn { background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 14px; }
+    .dock-btn.active { color: #38bdf8; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); }
+    .dock-power-slot { position: relative; display: flex; justify-content: center; align-items: center; }
+    .dock-power-btn {
+      position: relative; top: -22px; width: 72px; height: 72px; border-radius: 50%;
+      border: 3px solid #fde047; background: radial-gradient(circle at 35% 25%, #fde047, #f59e0b 62%, #d97706 100%);
+      color: #fff; font-size: 11px; font-weight: 900; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 5px #070b16, 0 0 22px rgba(250,204,21,0.65);
+    }
+    .dock-power-ico { font-size: 24px; line-height: 1; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Mind Map Smart ID / Pass Card -->
+  <header class="topbar">
+    <div class="top-left">
+      <div class="top-logo">MM</div>
+      <div>
+        <div class="top-title">Mind Map</div>
+        <div class="top-sub">12वीं कला • बोर्ड अभ्यास</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="round-btn" id="refreshBtn" title="रीफ़्रेश">↻</button>
+      <button type="button" class="avatar-btn" id="editNameBtn" title="नाम बदलें">S</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="status-strip">
+      <div class="avatar-mini" id="avatarMini">SR</div>
+      <div class="strip-pills">
+        <button type="button" class="strip-pill">🔥 <span id="streakVal">4</span></button>
+        <button type="button" class="strip-pill">🪙 <span id="coinVal">5</span></button>
+        <button type="button" class="strip-pill" id="bellBtn">🔔</button>
+      </div>
+    </div>
+
+    <div class="student-bar">
+      <div class="student-bar-txt">Student: <strong id="studentBarName">Suman Roy</strong> (12th Arts)</div>
+      <div class="xp-badge">⚡ <span id="xpVal">1219</span> XP 🏆</div>
+    </div>
+
+    <div class="resume-banner" id="resumeBanner">
+      <div>
+        <div class="resume-title">⏸ अधूरी क्विज़ सेव है</div>
+        <div class="resume-sub" id="resumeSub">History • सवाल 1/100</div>
+      </div>
+      <div class="resume-actions">
+        <button type="button" class="resume-btn" id="resumeBtn">▶ जारी रखें</button>
+        <button type="button" class="dismiss-btn" id="dismissResumeBtn">✕</button>
+      </div>
+    </div>
+
     <section class="gold-card">
       <div class="card-top">
         <div class="card-left">
@@ -147,9 +256,9 @@
 
       <div id="smartView">
         <div class="stats-row">
-          <div class="stat-pill">⚡ <span id="xpVal">1219</span> XP</div>
-          <div class="stat-pill">🔥 <span id="daysVal">4</span> Days</div>
-          <div class="stat-pill">◎ <span id="accVal">55</span>% Acc</div>
+          <div class="stat-pill">⚡ <span id="smartXp">1219</span> XP</div>
+          <div class="stat-pill">🔥 <span id="smartDays">4</span> Days</div>
+          <div class="stat-pill">◎ <span id="smartAcc">55</span>% Acc</div>
         </div>
         <button type="button" class="cta-gold" id="openPassBtn">🪪 Open Mind Map Pass →</button>
       </div>
@@ -158,7 +267,7 @@
         <div class="pass-box">
           <div>
             <div class="pass-lbl">STUDENT NAME</div>
-            <div class="pass-name" id="studentName">Suman Roy</div>
+            <div class="pass-name" id="passName">Suman Roy</div>
           </div>
           <div class="topper-pill">👑 TOPPER OF THE WEEK</div>
         </div>
@@ -169,8 +278,22 @@
       </div>
     </section>
 
-    <!-- Multiplayer Clash Lobby (1v1, 2v2, 3v3, 4v4, 1v2, 1v4) -->
-    <section class="panel">
+    <div class="goal-bar">
+      <div>◎ लक्ष्य: 450/500 (90%)</div>
+      <div class="countdown-txt" id="examCountdown">⏳ 39d : 15h : 01m : 27s</div>
+    </div>
+
+    <div class="sec-lbl">APNA SUBJECT CHUNEIN</div>
+    <div class="subj-grid">
+      <button type="button" class="subj-card c-history" data-sub="इतिहास"><div class="subj-ico">🏛️</div><div class="subj-title">History</div></button>
+      <button type="button" class="subj-card c-geo" data-sub="भूगोल"><div class="subj-ico">🌍</div><div class="subj-title">Geography</div></button>
+      <button type="button" class="subj-card c-pol" data-sub="राजनीति विज्ञान"><div class="subj-ico">⚖️</div><div class="subj-title">Political Science</div></button>
+      <button type="button" class="subj-card c-hindi" data-sub="हिंदी"><div class="subj-ico">📖</div><div class="subj-title">Hindi</div></button>
+      <button type="button" class="subj-card c-eng" data-sub="अंग्रेज़ी"><div class="subj-ico">📝</div><div class="subj-title">English</div></button>
+      <button type="button" class="subj-card c-home" data-sub="गृह विज्ञान"><div class="subj-ico">🏠</div><div class="subj-title">Home Science</div></button>
+    </div>
+
+    <section class="panel" id="clashPanel">
       <div class="panel-head">
         <div class="panel-title">⚔️ Mind Map Squad Clash</div>
         <div class="room-code" id="roomCode">ROOM: MM-409</div>
@@ -211,38 +334,61 @@
         <div class="q-txt" id="clashQ"></div>
         <div id="clashOpts"></div>
       </div>
-
-      <p class="status-note">
-        Note: Ye abhi local/simulated match chalata hai. Doosre phones ke saath real-time sync ke liye <code>connectMultiplayerSocket(roomCode)</code> mein apna WebSocket/Firebase URL jodein.
-      </p>
     </section>
+
+    <section class="panel hidden" id="studyPanel">
+      <div class="panel-head">
+        <div class="panel-title" id="studyTitle">अध्याय</div>
+        <button type="button" class="btn-sm" id="closeStudyBtn">बंद करें</button>
+      </div>
+      <div id="studyBody"></div>
+    </section>
+  </main>
+
+  <div class="dock-wrap">
+    <nav class="dock-bar">
+      <button type="button" class="dock-btn active" id="navHome"><span>🏠</span>Home</button>
+      <button type="button" class="dock-btn" id="navStudy"><span>📚</span>Study</button>
+      <div class="dock-power-slot">
+        <button type="button" class="dock-power-btn" id="navPower">
+          <span class="dock-power-ico">⚡</span>
+          <span>Power</span>
+        </button>
+      </div>
+      <button type="button" class="dock-btn" id="navClash"><span>⚔️</span>Clash</button>
+      <button type="button" class="dock-btn" id="navRank"><span>🏆</span>XP Rank</button>
+    </nav>
   </div>
 
   <script>
-    const MODES = {
-      "1v1": [1, 1],
-      "2v2": [2, 2],
-      "3v3": [3, 3],
-      "4v4": [4, 4],
-      "1v2": [1, 2],
-      "1v4": [1, 4]
+    const KEY = "mm_mindmap_v1";
+    let state = JSON.parse(localStorage.getItem(KEY) || "null") || {
+      name: "Suman Roy", xp: 1219, streak: 4, coins: 5, acc: 55
     };
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
-    const CLASH_QS = [
-      { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", opts: ["1919", "1921", "1924", "1930"], ans: 1 },
-      { q: "मोहनजोदड़ो किस नदी के किनारे स्थित है?", opts: ["रावी", "सिंधु", "सतलज", "व्यास"], ans: 1 },
-      { q: "लोथल किस राज्य में स्थित है?", opts: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"], ans: 1 },
-      { q: "विशाल स्नानागार किस स्थल से मिला है?", opts: ["हड़प्पा", "मोहनजोदड़ो", "धौलावीरा", "कालीबंगा"], ans: 1 },
-      { q: "हड़प्पा सभ्यता में बाट किस पत्थर से बनते थे?", opts: ["चर्ट", "ग्रेनाइट", "संगमरमर", "लोहा"], ans: 0 }
-    ];
+    function syncNameUI() {
+      const initials = (state.name || "SR").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      document.getElementById("avatarMini").textContent = initials;
+      document.getElementById("editNameBtn").textContent = initials[0] || "S";
+      document.getElementById("studentBarName").textContent = state.name;
+      document.getElementById("passName").textContent = state.name;
+      document.getElementById("xpVal").textContent = state.xp;
+      document.getElementById("smartXp").textContent = state.xp;
+      document.getElementById("streakVal").textContent = state.streak;
+      document.getElementById("smartDays").textContent = state.streak;
+      document.getElementById("coinVal").textContent = state.coins;
+      document.getElementById("smartAcc").textContent = state.acc;
+    }
 
-    let curMode = "1v1";
-    let qPos = 0, scoreA = 0, scoreB = 0, xp = 1219;
+    document.getElementById("editNameBtn").onclick = () => {
+      const next = prompt("Apna naam likhein:", state.name);
+      if (next && next.trim()) { state.name = next.trim(); save(); syncNameUI(); renderSlots(); }
+    };
 
     const smartView = document.getElementById("smartView");
     const passView = document.getElementById("passView");
     const rightSlot = document.getElementById("rightSlot");
-
     function setCardMode(isPass) {
       smartView.classList.toggle("hidden", isPass);
       passView.classList.toggle("hidden", !isPass);
@@ -251,27 +397,33 @@
       document.getElementById("cardSub").textContent = isPass ? "Official Student Identity Card" : "Verify • 1v1 • Mission • Target";
       rightSlot.innerHTML = isPass
         ? `<div class="verified-pill">Verified ✓</div>`
-        : `<button type="button" class="flip-btn" id="flipTopBtn" title="Pass dikhayein">↻</button>`;
-      const topBtn = document.getElementById("flipTopBtn");
-      if (topBtn) topBtn.onclick = () => setCardMode(true);
+        : `<button type="button" class="flip-btn" id="flipTopBtn">↻</button>`;
+      const t = document.getElementById("flipTopBtn");
+      if (t) t.onclick = () => setCardMode(true);
     }
-
     document.getElementById("openPassBtn").onclick = () => setCardMode(true);
     document.getElementById("flipBackBtn").onclick = () => setCardMode(false);
     document.getElementById("flipTopBtn").onclick = () => setCardMode(true);
 
+    const MODES = { "1v1": [1,1], "2v2": [2,2], "3v3": [3,3], "4v4": [4,4], "1v2": [1,2], "1v4": [1,4] };
+    const CLASH_QS = [
+      { q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", opts: ["1919", "1921", "1924", "1930"], ans: 1 },
+      { q: "मोहनजोदड़ो किस नदी के किनारे स्थित है?", opts: ["रावी", "सिंधु", "सतलज", "व्यास"], ans: 1 },
+      { q: "लोथल किस राज्य में स्थित है?", opts: ["राजस्थान", "गुजरात", "हरियाणा", "पंजाब"], ans: 1 },
+      { q: "विशाल स्नानागार किस स्थल से मिला है?", opts: ["हड़प्पा", "मोहनजोदड़ो", "धौलावीरा", "कालीबंगा"], ans: 1 },
+      { q: "हड़प्पा सभ्यता में बाट किस पत्थर से बनते थे?", opts: ["चर्ट", "ग्रेनाइट", "संगमरमर", "लोहा"], ans: 0 }
+    ];
+    let curMode = "1v1", qPos = 0, scoreA = 0, scoreB = 0;
+
     function renderSlots() {
       const [aCount, bCount] = MODES[curMode];
-      const aBox = document.getElementById("teamASlots");
-      const bBox = document.getElementById("teamBSlots");
-      aBox.innerHTML = Array.from({ length: aCount }, (_, i) =>
-        `<input class="slot-inp" value="${i === 0 ? "Suman Roy (Aap)" : `Bandhu A${i + 1}`}" />`
+      document.getElementById("teamASlots").innerHTML = Array.from({ length: aCount }, (_, i) =>
+        `<input class="slot-inp" value="${i === 0 ? `${state.name} (Aap)` : `Bandhu A${i + 1}`}" />`
       ).join("");
-      bBox.innerHTML = Array.from({ length: bCount }, (_, i) =>
+      document.getElementById("teamBSlots").innerHTML = Array.from({ length: bCount }, (_, i) =>
         `<input class="slot-inp" value="Bandhu B${i + 1}" />`
       ).join("");
     }
-
     document.querySelectorAll(".mode-btn").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
@@ -283,8 +435,8 @@
 
     function renderClashQuestion() {
       if (qPos >= CLASH_QS.length) {
-        const winner = scoreA > scoreB ? "Squad A Jeeti!" : (scoreB > scoreA ? "Squad B Jeeti!" : "Match Draw!");
-        document.getElementById("clashQ").textContent = `${winner} (${curMode}) — A: ${scoreA} | B: ${scoreB}`;
+        const res = scoreA > scoreB ? "Squad A Jeeti!" : (scoreB > scoreA ? "Squad B Jeeti!" : "Draw!");
+        document.getElementById("clashQ").textContent = `${res} (${curMode}) — A: ${scoreA} | B: ${scoreB}`;
         document.getElementById("clashOpts").innerHTML = `<button type="button" class="btn-primary" id="rematchBtn">↻ Dobara Clash</button>`;
         document.getElementById("rematchBtn").onclick = startClash;
         return;
@@ -292,29 +444,20 @@
       const item = CLASH_QS[qPos];
       document.getElementById("qCounter").textContent = `Q ${qPos + 1}/${CLASH_QS.length}`;
       document.getElementById("clashQ").textContent = item.q;
-      const opts = document.getElementById("clashOpts");
-      opts.innerHTML = item.opts.map((o, i) => `<button type="button" class="opt-btn" data-i="${i}">${o}</button>`).join("");
-      opts.querySelectorAll(".opt-btn").forEach(b => {
+      const box = document.getElementById("clashOpts");
+      box.innerHTML = item.opts.map((o, i) => `<button type="button" class="opt-btn" data-i="${i}">${o}</button>`).join("");
+      box.querySelectorAll(".opt-btn").forEach(b => {
         b.onclick = () => {
           const pick = Number(b.dataset.i);
-          const oppCorrect = Math.random() < 0.6;
-          if (pick === item.ans) {
-            b.classList.add("ok");
-            scoreA += 10;
-            xp += 15;
-            document.getElementById("xpVal").textContent = xp;
-          } else {
-            b.classList.add("no");
-            opts.children[item.ans].classList.add("ok");
-          }
-          if (oppCorrect) scoreB += 10;
+          if (pick === item.ans) { b.classList.add("ok"); scoreA += 10; state.xp += 15; save(); syncNameUI(); }
+          else { b.classList.add("no"); box.children[item.ans].classList.add("ok"); }
+          if (Math.random() < 0.6) scoreB += 10;
           document.getElementById("scoreA").textContent = scoreA;
           document.getElementById("scoreB").textContent = scoreB;
-          setTimeout(() => { qPos += 1; renderClashQuestion(); }, 650);
+          setTimeout(() => { qPos += 1; renderClashQuestion(); }, 600);
         };
       });
     }
-
     function startClash() {
       qPos = 0; scoreA = 0; scoreB = 0;
       document.getElementById("scoreA").textContent = "0";
@@ -322,7 +465,6 @@
       document.getElementById("arenaBox").classList.remove("hidden");
       renderClashQuestion();
     }
-
     document.getElementById("startClashBtn").onclick = startClash;
     document.getElementById("copyInviteBtn").onclick = () => {
       const code = document.getElementById("roomCode").textContent.replace("ROOM: ", "");
@@ -330,6 +472,37 @@
       alert(`Invite copy ho gaya: ${curMode} • ${code}`);
     };
 
+    const studyPanel = document.getElementById("studyPanel");
+    function openStudy(title, html) {
+      document.getElementById("studyTitle").textContent = title;
+      document.getElementById("studyBody").innerHTML = html;
+      studyPanel.classList.remove("hidden");
+      studyPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    document.querySelectorAll(".subj-card").forEach(btn => {
+      btn.onclick = () => openStudy(`${btn.dataset.sub} — अध्याय`, `
+        <div class="stack">
+          <button type="button" class="row-btn" onclick="startClash()"><span>📘 अध्याय 1 (100 MCQ — Clash Mode)</span><span class="badge-gold">100</span></button>
+        </div>
+      `);
+    });
+    document.getElementById("closeStudyBtn").onclick = () => studyPanel.classList.add("hidden");
+    document.getElementById("resumeBtn").onclick = () => { document.getElementById("clashPanel").scrollIntoView({ behavior: "smooth" }); startClash(); };
+    document.getElementById("dismissResumeBtn").onclick = () => document.getElementById("resumeBanner").classList.add("hidden");
+    document.getElementById("refreshBtn").onclick = () => location.reload();
+    document.getElementById("bellBtn").onclick = () => openStudy("सूचनाएं", `<div class="row-btn"><span>Mind Map Squad Clash तैयार है</span><span class="badge-gold">Live UI</span></div>`);
+
+    function setDock(id) {
+      document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+      if (id !== "navPower") document.getElementById(id).classList.add("active");
+    }
+    document.getElementById("navHome").onclick = () => { setDock("navHome"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    document.getElementById("navStudy").onclick = () => { setDock("navStudy"); openStudy("विषय", `<div class="row-btn"><span>History Ch 1</span><span class="badge-gold">100 MCQ</span></div>`); };
+    document.getElementById("navPower").onclick = () => { document.getElementById("clashPanel").scrollIntoView({ behavior: "smooth" }); startClash(); };
+    document.getElementById("navClash").onclick = () => { setDock("navClash"); document.getElementById("clashPanel").scrollIntoView({ behavior: "smooth" }); };
+    document.getElementById("navRank").onclick = () => { setDock("navRank"); openStudy("XP Rank", `<div class="row-btn"><span>#1 ${state.name}</span><span class="badge-gold">${state.xp} XP</span></div>`); };
+
+    syncNameUI();
     renderSlots();
   </script>
 </body>
