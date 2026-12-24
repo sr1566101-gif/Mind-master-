@@ -2,59 +2,390 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mini Master — Logo Fix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mini Master — 12th Arts</title>
   <link rel="manifest" href="./manifest.json?v=131" />
+  <meta name="theme-color" content="#070b16" />
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    html, body { background: #070b16; color: #f8fafc; min-height: 100vh; padding-bottom: 118px; -webkit-tap-highlight-color: transparent; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: #0b1020; border-bottom: 1px solid #1e293b;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; }
     .logo-ring {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      padding: 2px;
+      width: 44px; height: 44px; border-radius: 50%; padding: 2px;
       background: linear-gradient(135deg, #2563eb, #f59e0b);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .logo-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #0b1020;
-      display: none;
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      background: #0b1020; display: none;
     }
     .logo-fallback {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #0b1020;
-      display: grid;
-      place-items: center;
+      width: 100%; height: 100%; border-radius: 50%; background: #0b1020;
+      display: grid; place-items: center;
     }
+    .brand-txt { font-size: 20px; font-weight: 900; color: #facc15; line-height: 1.05; }
+    .brand-sub { font-size: 11px; color: #94a3b8; font-weight: 600; margin-top: 2px; }
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .round-ico {
+      width: 34px; height: 34px; border-radius: 50%; background: #141c31;
+      border: 1px solid #334155; color: #e2e8f0; display: grid; place-items: center; cursor: pointer;
+    }
+    .avatar-top {
+      width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      border: 2px solid #93c5fd; color: #070b16; font-weight: 900; display: grid; place-items: center; cursor: pointer;
+    }
+
+    .wrap { max-width: 560px; margin: 0 auto; padding: 10px 12px 24px; display: flex; flex-direction: column; gap: 10px; }
+
+    .mini-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .menu-sq {
+      width: 42px; height: 38px; border-radius: 10px; background: #141c31;
+      border: 1px solid #334155; color: #f8fafc; font-size: 17px; cursor: pointer;
+    }
+    .pills-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: #121a2e; border: 1px solid #2b3a5c; color: #f8fafc;
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .pill.xp { border-color: #3b82f6; color: #93c5fd; }
+    .pill.coin { border-color: #eab308; color: #fde047; }
+
+    .student-bar {
+      background: #11182c; border: 1px solid #253352; border-radius: 14px;
+      padding: 11px 14px; font-size: 14px; font-weight: 800; color: #e2e8f0;
+    }
+
+    .gold-card {
+      position: relative; background: linear-gradient(150deg, #1b1a17 0%, #0e1424 100%);
+      border: 2px solid #eab308; border-radius: 20px; padding: 15px 14px; overflow: hidden;
+    }
+    .gold-card::before, .gold-card::after {
+      content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 32px; border: 2px solid #eab308; background: #070b16;
+    }
+    .gold-card::before { left: -9px; border-radius: 0 18px 18px 0; border-left: none; }
+    .gold-card::after { right: -9px; border-radius: 18px 0 0 18px; border-right: none; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-left { display: flex; align-items: center; gap: 11px; }
+    .gold-badge {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fde047, #d97706);
+      color: #070b16; display: grid; place-items: center; font-size: 20px; font-weight: 900; flex-shrink: 0;
+    }
+    .card-title { font-size: 17px; font-weight: 900; color: #f8fafc; }
+    .card-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .flip-btn {
+      width: 36px; height: 36px; border-radius: 50%; background: rgba(234,179,8,0.12);
+      border: 1.5px solid #eab308; color: #fde047; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 13px 0 11px; }
+    .stat-pill {
+      background: #0d1322; border: 1px solid rgba(234,179,8,0.35);
+      border-radius: 999px; padding: 8px 6px; text-align: center; font-size: 12px; font-weight: 800;
+    }
+    .cta-gold {
+      width: 100%; border: none; border-radius: 13px; padding: 12px;
+      background: linear-gradient(135deg, #facc15, #f59e0b); color: #070b16;
+      font-size: 15px; font-weight: 900; cursor: pointer;
+    }
+    .pass-box {
+      margin: 12px 0 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(234,179,8,0.35);
+      border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .pass-name { font-size: 20px; font-weight: 900; }
+    .verified-tag { background: rgba(16,185,129,0.15); border: 1px solid #10b981; color: #34d399; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800; }
+
+    .goal-bar {
+      background: #121829; border: 1px solid #3b351d; border-radius: 14px;
+      padding: 10px 13px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 800;
+    }
+    .countdown { color: #38bdf8; white-space: nowrap; }
+
+    .sec-lbl { font-size: 12px; letter-spacing: 0.7px; color: #94a3b8; font-weight: 900; margin-top: 2px; }
+    .subj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .subj-card {
+      border: none; border-radius: 15px; padding: 13px 12px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; color: #fff; text-align: left;
+    }
+    .subj-ico { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 18px; }
+    .subj-title { font-size: 15px; font-weight: 800; }
+    .c-history { background: linear-gradient(135deg, #4f46e5, #6d28d9); }
+    .c-geo { background: linear-gradient(135deg, #059669, #047857); }
+    .c-pol { background: linear-gradient(135deg, #ea580c, #c2410c); }
+    .c-hindi { background: linear-gradient(135deg, #db2777, #be185d); }
+    .c-eng { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .c-home { background: linear-gradient(135deg, #9333ea, #7e22ce); }
+
+    .tile-card {
+      border-radius: 16px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+    }
+    .tile-wrong { background: linear-gradient(135deg, #4c1d4b, #231942); border: 1px solid #c084fc; }
+    .tile-model { background: linear-gradient(135deg, #1d4ed8, #0284c7); border: 1px solid #7dd3fc; }
+    .tile-doubt { background: #1e1b4b; border: 1px solid #4f46e5; justify-content: center; font-weight: 800; font-size: 15px; }
+    .tile-perf { background: #0f172a; border: 1px solid #28385c; }
+    .tile-title { font-size: 15px; font-weight: 900; }
+    .tile-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .badge-green { background: #10b981; color: #052e16; border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 900; white-space: nowrap; }
+    .badge-dark { background: #0b1224; border: 1px solid #93c5fd; color: #e0f2fe; border-radius: 10px; padding: 6px 11px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+
+    .panel { background: #10182c; border: 1px solid #28385c; border-radius: 16px; padding: 14px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .panel-title { font-size: 16px; font-weight: 900; color: #fde047; }
+    .btn-sm { background: #172554; color: #fde047; border: 1px solid #d4af37; border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .row-btn { width: 100%; background: #15213d; border: 1px solid #334155; color: #f8fafc; padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; }
+
+    .footer-quote { padding: 10px 4px 16px; color: #94a3b8; }
+    .footer-quote p { font-size: 21px; font-weight: 800; line-height: 1.3; }
+    .footer-from { margin-top: 8px; font-size: 13px; font-weight: 700; color: #cbd5e1; }
+
+    .dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 8px 8px; pointer-events: none; }
+    .dock-bar {
+      position: relative; pointer-events: auto; background: #0d1220; border: 1px solid #1e293b;
+      border-radius: 20px; display: grid; grid-template-columns: 1fr 1fr 84px 1fr 1fr;
+      align-items: center; padding: 6px 4px 8px; box-shadow: 0 -6px 24px rgba(0,0,0,0.55);
+    }
+    .dock-btn { background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 14px; }
+    .dock-btn.active { color: #38bdf8; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); }
+    .dock-power-slot { position: relative; display: flex; justify-content: center; align-items: center; }
+    .dock-power-btn {
+      position: relative; top: -22px; width: 72px; height: 72px; border-radius: 50%;
+      border: 3px solid #fde047; background: radial-gradient(circle at 35% 25%, #fde047, #f59e0b 62%, #d97706 100%);
+      color: #fff; font-size: 11px; font-weight: 900; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 5px #070b16, 0 0 22px rgba(250,204,21,0.65);
+    }
+    .dock-power-ico { font-size: 24px; line-height: 1; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="logo-ring" id="mmLogoRing">
-    <img
-      src="./logo.png?v=131"
-      alt="Mini Master"
-      class="logo-img"
-      onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
-      onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-    />
-    <div class="logo-fallback" aria-label="Mini Master Logo">
-      <svg viewBox="0 0 64 64" width="32" height="32" role="img">
-        <defs>
-          <linearGradient id="mmGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="100%" stop-color="#facc15" />
-          </linearGradient>
-        </defs>
-        <circle cx="32" cy="32" r="29" fill="#0b1020" stroke="url(#mmGrad)" stroke-width="4" />
-        <text x="32" y="39" text-anchor="middle" fill="#fde047" font-size="20" font-weight="900">MM</text>
-      </svg>
+  <header class="topbar">
+    <div class="top-left">
+      <div class="logo-ring" id="mmLogoRing">
+        <img
+          src="./logo.png?v=131"
+          alt="Mini Master"
+          class="logo-img"
+          onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <div class="logo-fallback" aria-label="Mini Master Logo">
+          <svg viewBox="0 0 64 64" width="32" height="32" role="img">
+            <defs>
+              <linearGradient id="mmGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#facc15" />
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="#0b1020" stroke="url(#mmGrad)" stroke-width="4" />
+            <text x="32" y="39" text-anchor="middle" fill="#fde047" font-size="20" font-weight="900">MM</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="brand-txt">Mini Master</div>
+        <div class="brand-sub">Class 12 Arts • Board Prep</div>
+      </div>
     </div>
+    <div class="top-right">
+      <button type="button" class="round-ico" id="refreshTop" title="रीफ़्रेश">↻</button>
+      <button type="button" class="avatar-top" id="editNameBtn" title="नाम बदलें">S</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="mini-strip">
+      <button type="button" class="menu-sq" id="menuBtn">☰</button>
+      <div class="pills-row">
+        <button type="button" class="pill" id="themeBtn">☀️</button>
+        <button type="button" class="pill">🔥 <span id="streakVal">4</span></button>
+        <button type="button" class="pill xp">+ <span id="xpVal">1511</span></button>
+        <button type="button" class="pill coin">🪙 <span id="coinVal">10</span></button>
+        <button type="button" class="pill" id="bellBtn">🔔</button>
+      </div>
+    </div>
+
+    <div class="student-bar">Student: <span id="studentName">SUMAN ROY</span> (12th Arts)</div>
+
+    <section class="gold-card">
+      <div class="card-top">
+        <div class="card-left">
+          <div class="gold-badge">🎓</div>
+          <div>
+            <div class="card-title" id="cardTitle">Mini Master Smart ID</div>
+            <div class="card-sub" id="cardSub">Verify • 1v1 • Mission • Target</div>
+          </div>
+        </div>
+        <button type="button" class="flip-btn" id="flipCardBtn" title="बदलें">↻</button>
+      </div>
+
+      <div id="smartView">
+        <div class="stats-3">
+          <div class="stat-pill">⚡ <span id="smartXp">1511</span> XP</div>
+          <div class="stat-pill">🔥 <span id="smartDays">4</span> Days</div>
+          <div class="stat-pill">◎ <span id="smartAcc">27</span>% Acc</div>
+        </div>
+        <button type="button" class="cta-gold" id="openHubBtn">🪪 Open Smart ID Hub →</button>
+      </div>
+
+      <div id="passView" class="hidden">
+        <div class="pass-box">
+          <div>
+            <div style="font-size:10px;color:#eab308;font-weight:800;">STUDENT NAME</div>
+            <div class="pass-name" id="passName">SUMAN ROY</div>
+          </div>
+          <div class="verified-tag">Verified ✓</div>
+        </div>
+        <div style="font-size:12px;color:#cbd5e1;font-weight:700;">12th Arts • MM-12A-129-031</div>
+      </div>
+    </section>
+
+    <div class="goal-bar">
+      <div>◎ लक्ष्य: 450/500 (90%)</div>
+      <div class="countdown" id="countdownTxt">⏳ 38d : 21h : 48m : 56s</div>
+    </div>
+
+    <div class="sec-lbl">APNA SUBJECT CHUNEIN</div>
+    <div class="subj-grid">
+      <button type="button" class="subj-card c-history" data-sub="History"><div class="subj-ico">🏛️</div><div class="subj-title">History</div></button>
+      <button type="button" class="subj-card c-geo" data-sub="Geography"><div class="subj-ico">🌍</div><div class="subj-title">Geography</div></button>
+      <button type="button" class="subj-card c-pol" data-sub="Political Science"><div class="subj-ico">⚖️</div><div class="subj-title">Political Science</div></button>
+      <button type="button" class="subj-card c-hindi" data-sub="Hindi"><div class="subj-ico">📖</div><div class="subj-title">Hindi</div></button>
+      <button type="button" class="subj-card c-eng" data-sub="English"><div class="subj-ico">📝</div><div class="subj-title">English</div></button>
+      <button type="button" class="subj-card c-home" data-sub="Home Science"><div class="subj-ico">🏠</div><div class="subj-title">Home Science</div></button>
+    </div>
+
+    <div class="tile-card tile-wrong" id="wrongTile">
+      <div>
+        <div class="tile-title">Wrong Question Copy (12th)</div>
+        <div class="tile-sub">आज: 0 ग़लत • इस सप्ताह: 1 ग़लत</div>
+      </div>
+      <div class="badge-green">सब साफ़ ✓</div>
+    </div>
+
+    <div class="tile-card tile-model" id="modelTile">
+      <div>
+        <div class="tile-title">Model Paper</div>
+        <div class="tile-sub">Board PDF • Mini Master हल</div>
+      </div>
+      <div class="badge-dark">6 PDF →</div>
+    </div>
+
+    <div class="tile-card tile-doubt" id="doubtTile">💬 Ask a Doubt (Live Forum)</div>
+
+    <div class="tile-card tile-perf" id="perfTile">
+      <div>
+        <div class="tile-title">Performance</div>
+        <div class="tile-sub">स्कोर, सटीकता और अपनी प्रगति देखें</div>
+      </div>
+      <div class="badge-dark">Open →</div>
+    </div>
+
+    <section class="panel hidden" id="panel">
+      <div class="panel-head">
+        <div class="panel-title" id="panelTitle">सेक्शन</div>
+        <button type="button" class="btn-sm" id="panelClose">बंद करें</button>
+      </div>
+      <div id="panelBody" class="stack"></div>
+    </section>
+
+    <div class="footer-quote">
+      <p>Padhlo chahe kahi se,<br>Manzil milegi yahi se...</p>
+      <div class="footer-from">❤️ From Mini Master</div>
+    </div>
+  </main>
+
+  <div class="dock-wrap">
+    <nav class="dock-bar">
+      <button type="button" class="dock-btn active" id="navHome"><span>🏠</span>Home</button>
+      <button type="button" class="dock-btn" id="navStudy"><span>📚</span>Study</button>
+      <div class="dock-power-slot">
+        <button type="button" class="dock-power-btn" id="navPower"><span class="dock-power-ico">⚡</span><span>Power</span></button>
+      </div>
+      <button type="button" class="dock-btn" id="navDownloads"><span>⬇️</span>Downloads</button>
+      <button type="button" class="dock-btn" id="navRank"><span>🏆</span>XP Rank</button>
+    </nav>
   </div>
+
+  <script>
+    const KEY = "mm_dash_v1";
+    let state = JSON.parse(localStorage.getItem(KEY) || "null") || {
+      name: "SUMAN ROY", xp: 1511, streak: 4, coins: 10, acc: 27
+    };
+    const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+    function syncUI() {
+      document.getElementById("studentName").textContent = state.name;
+      document.getElementById("passName").textContent = state.name;
+      document.getElementById("editNameBtn").textContent = (state.name[0] || "S").toUpperCase();
+      document.getElementById("xpVal").textContent = state.xp;
+      document.getElementById("smartXp").textContent = state.xp;
+      document.getElementById("streakVal").textContent = state.streak;
+      document.getElementById("smartDays").textContent = state.streak;
+      document.getElementById("coinVal").textContent = state.coins;
+      document.getElementById("smartAcc").textContent = state.acc;
+    }
+
+    const panel = document.getElementById("panel");
+    function openPanel(title, rows) {
+      document.getElementById("panelTitle").textContent = title;
+      document.getElementById("panelBody").innerHTML = rows.map(r => `<div class="row-btn"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("");
+      panel.classList.remove("hidden");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    let passMode = false;
+    function flipCard() {
+      passMode = !passMode;
+      document.getElementById("smartView").classList.toggle("hidden", passMode);
+      document.getElementById("passView").classList.toggle("hidden", !passMode);
+      document.getElementById("cardTitle").textContent = passMode ? "Mini Master Pass" : "Mini Master Smart ID";
+      document.getElementById("cardSub").textContent = passMode ? "Official Student Identity Card" : "Verify • 1v1 • Mission • Target";
+    }
+    document.getElementById("flipCardBtn").onclick = flipCard;
+    document.getElementById("openHubBtn").onclick = flipCard;
+
+    document.getElementById("editNameBtn").onclick = () => {
+      const n = prompt("नाम लिखें:", state.name);
+      if (n && n.trim()) { state.name = n.trim(); save(); syncUI(); }
+    };
+    document.getElementById("refreshTop").onclick = () => location.reload();
+    document.getElementById("panelClose").onclick = () => panel.classList.add("hidden");
+
+    document.querySelectorAll(".subj-card").forEach(btn => {
+      btn.onclick = () => openPanel(btn.dataset.sub, [["अध्याय 1 (100 MCQ)", "तैयार"], ["Squad Clash (1v1–4v4)", "उपलब्ध"]]);
+    });
+    document.getElementById("wrongTile").onclick = () => openPanel("Wrong Question Copy", [["आज के ग़लत प्रश्न", "0"], ["इस सप्ताह", "1"]]);
+    document.getElementById("modelTile").onclick = () => openPanel("Model Papers", [["History Set 1", "PDF"], ["Geography Set 1", "PDF"], ["Pol Sci Set 1", "PDF"]]);
+    document.getElementById("doubtTile").onclick = () => openPanel("Live Forum", [["अपना सवाल पूछें", "Mini Master"]]);
+    document.getElementById("perfTile").onclick = () => openPanel("Performance", [["XP", `${state.xp}`], ["Accuracy", `${state.acc}%`]]);
+
+    function setNav(id) {
+      document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+      if (id !== "navPower") document.getElementById(id).classList.add("active");
+    }
+    document.getElementById("navHome").onclick = () => { setNav("navHome"); panel.classList.add("hidden"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    document.getElementById("navStudy").onclick = () => { setNav("navStudy"); openPanel("Study", [["History", "15 अध्याय"], ["English", "21 पाठ"]]); };
+    document.getElementById("navPower").onclick = () => openPanel("Power Mode", [["Reels Quiz", "10 प्रश्न"], ["Squad Clash", "1v1 • 2v2 • 3v3 • 4v4"]]);
+    document.getElementById("navDownloads").onclick = () => { setNav("navDownloads"); openPanel("Downloads", [["History Ch-1", "Offline"]]); };
+    document.getElementById("navRank").onclick = () => { setNav("navRank"); openPanel("XP Rank", [[`#1 ${state.name}`, `${state.xp} XP`]]); };
+
+    const endAt = Date.now() + ((38 * 86400) + (21 * 3600) + (48 * 60) + 56) * 1000;
+    setInterval(() => {
+      const rem = Math.max(0, Math.floor((endAt - Date.now()) / 1000));
+      const d = Math.floor(rem / 86400), h = Math.floor((rem % 86400) / 3600), m = Math.floor((rem % 3600) / 60), s = rem % 60;
+      document.getElementById("countdownTxt").textContent = `⏳ ${d}d : ${String(h).padStart(2,"0")}h : ${String(m).padStart(2,"0")}m : ${String(s).padStart(2,"0")}s`;
+    }, 1000);
+
+    syncUI();
+  </script>
 </body>
 </html>
