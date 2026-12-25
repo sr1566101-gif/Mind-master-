@@ -5,583 +5,200 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mind Master • Class 12 Arts • Bihar Board</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html, body { background: #060b17; color: #f8fafc; min-height: 100vh; padding-bottom: 112px; }
 
-    html, body {
-      background: #060b17;
-      color: #f8fafc;
-      min-height: 100vh;
-      padding-bottom: 110px;
-    }
+    .app-wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
 
-    .app-wrap {
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    /* HEADER */
     .mm-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      background: #091022;
-      border-bottom: 1px solid #162238;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; background: #091022; border-bottom: 1px solid #162238;
+      position: sticky; top: 0; z-index: 20;
     }
-
-    .mm-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .mm-logo-ring {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: conic-gradient(from 180deg, #38bdf8, #0f172a, #f59e0b, #38bdf8);
-      flex-shrink: 0;
-    }
-
-    .mm-logo-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 900;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #091022;
-      overflow: hidden;
-    }
-
-    .mm-logo-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .mm-title {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .mm-title span {
-      color: #f59e0b;
-    }
-
-    .mm-sub {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-
-    .mm-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .mm-title { font-size: 20px; font-weight: 800; }
+    .mm-title span { color: #f59e0b; }
+    .mm-sub { font-size: 12px; color: #94a3b8; }
     .mm-refresh {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #101b33;
-      border: 1px solid #263554;
-      color: #f8fafc;
-      font-size: 19px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      background: #101b33; border: 1px solid #263554; color: #f8fafc;
+      border-radius: 12px; padding: 8px 14px; font-weight: 700; cursor: pointer;
     }
 
-    .mm-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; font-size: 14px; font-weight: 700;
+    }
+    .sec-sub { color: #38bdf8; font-size: 12.5px; }
+
+    .subject-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .sub-card {
+      border-radius: 20px; padding: 16px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      border: 1.5px solid rgba(255,255,255,0.16);
+    }
+    .sub-top { display: flex; justify-content: space-between; align-items: center; }
+    .sub-ico { font-size: 26px; }
+    .ch-pill {
+      background: rgba(15,23,42,0.75); color: #38bdf8; font-size: 12px;
+      font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .sub-name { font-size: 19px; font-weight: 800; }
+    .sub-meta { font-size: 12.5px; color: #e2e8f0; opacity: 0.9; }
+    .sub-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .bar { height: 5px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar > i { display: block; height: 100%; background: #f59e0b; }
+
+    .c-history { background: linear-gradient(145deg, #2b2118, #0f172a); border-color: #d97706; }
+    .c-geo { background: linear-gradient(145deg, #0c2f29, #0f172a); border-color: #10b981; }
+    .c-pol { background: linear-gradient(145deg, #1b1e4b, #0f172a); border-color: #6366f1; }
+    .c-hindi { background: linear-gradient(145deg, #3b1126, #0f172a); border-color: #ec4899; }
+    .c-eng { background: linear-gradient(145deg, #0c2a44, #0f172a); border-color: #0ea5e9; }
+    .c-hs { background: linear-gradient(145deg, #2d1447, #0f172a); border-color: #a855f7; }
+
+    .panel {
+      background: #0d1629; border: 1px solid #1e2d4a; border-radius: 18px; padding: 16px;
+    }
+    .chap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .chap-btn {
+      background: #111d36; border: 1px solid #26385c; color: #f8fafc;
+      padding: 12px; border-radius: 14px; font-weight: 700; text-align: left; cursor: pointer;
     }
 
-    .mm-avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #1e3a5f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-    }
-
-    /* TOP STATS STRIP */
-    .stats-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 10px 14px;
-    }
-
-    .menu-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: #101a30;
-      border: 1px solid #1e2d4a;
-      color: #f8fafc;
-      font-size: 18px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .stats-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-    }
-
-    .pill {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      border: 1px solid #243252;
-      background: #101a30;
-      color: #f8fafc;
-    }
-
-    .pill.xp {
-      background: linear-gradient(135deg, #1e3a8a, #0369a1);
-      border-color: #38bdf8;
-    }
-
-    .pill.coins {
-      background: linear-gradient(135deg, #78350f, #b45309);
-      border-color: #fbbf24;
-    }
-
-    .icon-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #101a30;
-      border: 1px solid #243252;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    /* GOAL & TIMER BAR */
-    .goal-card {
-      margin: 4px 14px 14px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: #0d1629;
-      border: 1px solid #253454;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .goal-text {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #e2e8f0;
-      white-space: nowrap;
-    }
-
-    .timer-pill {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #38bdf8;
-      background: #091326;
-      border: 1px solid #1e3a5f;
-      padding: 6px 10px;
-      border-radius: 10px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* SUBJECT PICKER */
-    .section-block {
-      padding: 0 14px 14px;
-    }
-
-    .subject-heading {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-
-    .subject-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .subject-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 12px 10px;
-      border-radius: 18px;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.15s ease;
-    }
-
-    .subject-btn:active {
-      transform: scale(0.97);
-    }
-
-    .sub-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      flex-shrink: 0;
-    }
-
-    .sub-history { background: linear-gradient(135deg, #6366f1, #4338ca); border: 1.5px solid #818cf8; }
-    .sub-geography { background: linear-gradient(135deg, #10b981, #047857); border: 1.5px solid #34d399; }
-    .sub-polsci { background: linear-gradient(135deg, #f97316, #b45309); border: 1.5px solid #fb923c; }
-    .sub-hindi { background: linear-gradient(135deg, #ec4899, #be185d); border: 1.5px solid #f472b6; }
-    .sub-english { background: linear-gradient(135deg, #0ea5e9, #0369a1); border: 1.5px solid #38bdf8; }
-    .sub-homescience { background: linear-gradient(135deg, #a855f7, #6b21a8); border: 1.5px solid #c084fc; }
-
-    /* FEATURE CARDS */
-    .action-card {
-      margin: 0 14px 12px;
-      padding: 14px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .card-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .card-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.25;
-    }
-
-    .card-sub {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    .card-badge {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .card-wrong {
-      background: linear-gradient(135deg, #2d1223, #171226);
-      border: 1px solid #9f1239;
-    }
-    .card-wrong .card-badge { background: #e11d48; color: #fff; }
-
-    .card-model {
-      background: linear-gradient(135deg, #1d285c, #0f1b3d);
-      border: 1px solid #4f46e5;
-    }
-    .card-model .card-badge { background: #0284c7; color: #fff; }
-
-    .card-doubt {
-      margin: 0 14px 12px;
-      padding: 13px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #172554, #1e293b);
-      border: 1px solid #334155;
-      color: #f8fafc;
-      font-size: 15px;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .card-perf {
-      background: linear-gradient(135deg, #0a2e36, #0d1b2a);
-      border: 1px solid #0d9488;
-    }
-    .card-perf .card-badge { background: #10b981; color: #052e16; }
-
-    /* BOTTOM NAV BAR */
     .nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0d1629;
-      border-top: 1px solid #1e2d4a;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      padding: 8px 6px 12px;
-      z-index: 30;
-      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.55);
+      position: fixed; bottom: 0; left: 0; right: 0; background: #0d1629;
+      border-top: 1px solid #1e2d4a; border-top-left-radius: 24px; border-top-right-radius: 24px;
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+      padding: 8px 6px 12px; z-index: 30;
     }
-
     .nav button {
-      background: none;
-      border: none;
-      color: #cbd5e1;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 4px;
-      border-radius: 16px;
+      background: none; border: none; color: #cbd5e1; font-size: 12px;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
     }
-
-    .nav button .nav-ico { font-size: 22px; line-height: 1; }
-    .nav button.active { background: #102a43; color: #38bdf8; font-weight: 600; }
-
+    .nav button.active { background: #102a43; color: #38bdf8; font-weight: 700; border-radius: 16px; }
     .nav .power-btn {
-      position: relative;
-      top: -22px;
-      margin: 0 auto;
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
+      position: relative; top: -22px; margin: 0 auto; width: 72px; height: 72px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b 65%, #ea580c);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13px;
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 26px rgba(245, 158, 11, 0.75), 0 0 10px rgba(255, 255, 255, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 0;
+      color: #fff; font-weight: 800; border: 3px solid #fff; justify-content: center;
     }
-
-    .nav .power-btn .nav-ico { font-size: 24px; }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-
-    <!-- HEADER -->
-    <header class="mm-header">
-      <div class="mm-brand">
-        <div class="mm-logo-ring">
-          <div class="mm-logo-inner">
-            <img src="logo.png" alt="MM" onerror="this.remove(); this.parentNode.textContent='MM';" />
-          </div>
-        </div>
-        <div>
-          <div class="mm-title">Mind <span>Master</span></div>
-          <div class="mm-sub">Class 12 Arts • Bihar Board</div>
-        </div>
-      </div>
-      <div class="mm-actions">
-        <button type="button" class="mm-refresh" id="refreshBtn" title="Refresh">↻</button>
-        <div class="mm-avatar" title="Profile">
-          <div class="mm-avatar-inner">🧑</div>
-        </div>
-      </div>
-    </header>
-
-    <!-- STATS BAR -->
-    <div class="stats-strip">
-      <button type="button" class="menu-btn" title="Menu">☰</button>
-      <div class="stats-pills">
-        <div class="icon-circle">☀️</div>
-        <div class="pill">🔥 5</div>
-        <div class="pill xp">⚡ 1793</div>
-        <div class="pill coins">🪙 0</div>
-        <div class="icon-circle">🔔</div>
-      </div>
+  <header class="mm-header">
+    <div>
+      <div class="mm-title">Mind <span>Master</span></div>
+      <div class="mm-sub">Class 12 Arts • Bihar Board</div>
     </div>
+    <button type="button" class="mm-refresh" id="refreshBtn">↻ Refresh</button>
+  </header>
 
-    <!-- GOAL & TIMER -->
-    <div class="goal-card">
-      <div class="goal-text">🎯 लक्ष्य: 450/500 (90%)</div>
-      <div class="timer-pill">⏳ 37d : 13h : 20m : 09s</div>
-    </div>
+  <main class="app-wrap">
+    <!-- HOME VIEW: 6 Subject Cards yahan rahenge -->
+    <section class="view active" id="view-home">
+      <div class="sec-head">
+        <span>📚 सभी विषय चुनें</span>
+        <span class="sec-sub">Notes • Quiz • VVI</span>
+      </div>
+      <div class="subject-grid" id="homeSubjectGrid"></div>
+    </section>
 
-    <!-- SUBJECT PICKER -->
-    <section class="section-block">
-      <div class="subject-heading">APNA SUBJECT CHUNEIN</div>
-      <div class="subject-grid">
-        <button type="button" class="subject-btn sub-history" data-subject="History">
-          <span class="sub-ico">🏛️</span>
-          <span>History</span>
-        </button>
-        <button type="button" class="subject-btn sub-geography" data-subject="Geography">
-          <span class="sub-ico">🌍</span>
-          <span>Geography</span>
-        </button>
-        <button type="button" class="subject-btn sub-polsci" data-subject="Political Science">
-          <span class="sub-ico">⚖️</span>
-          <span>Political Science</span>
-        </button>
-        <button type="button" class="subject-btn sub-hindi" data-subject="Hindi">
-          <span class="sub-ico">📖</span>
-          <span>Hindi</span>
-        </button>
-        <button type="button" class="subject-btn sub-english" data-subject="English">
-          <span class="sub-ico">📝</span>
-          <span>English</span>
-        </button>
-        <button type="button" class="subject-btn sub-homescience" data-subject="Home Science">
-          <span class="sub-ico">🏠</span>
-          <span>Home Science</span>
-        </button>
+    <!-- STUDY VIEW: Subject cards nahi, sirf selected subject ke chapters -->
+    <section class="view" id="view-study">
+      <div class="panel">
+        <div class="sec-head">
+          <span id="studySubjectTitle">History</span>
+          <span class="sec-sub" id="studyChapterCount">15 Chapters</span>
+        </div>
+        <div class="chap-list" id="chapterList"></div>
       </div>
     </section>
 
-    <!-- WRONG QUESTION COPY -->
-    <div class="action-card card-wrong">
-      <div class="card-left">
-        <div class="card-ico">📓</div>
-        <div>
-          <div class="card-title">Wrong Question Copy (12th)</div>
-          <div class="card-sub">आज: 0 गलत • इस सप्ताह: 11 गलत</div>
-        </div>
-      </div>
-      <div class="card-badge">11 हल करें</div>
-    </div>
+    <section class="view" id="view-power">
+      <div class="panel">⚡ Power Mode • Quick Revision &amp; Marathon</div>
+    </section>
 
-    <!-- MODEL PAPER -->
-    <div class="action-card card-model">
-      <div class="card-left">
-        <div class="card-ico">📄</div>
-        <div>
-          <div class="card-title">Model Paper</div>
-          <div class="card-sub">Bihar Board PDF • AI Guru हल</div>
-        </div>
-      </div>
-      <div class="card-badge">6 PDF →</div>
-    </div>
+    <section class="view" id="view-downloads">
+      <div class="panel">⬇️ Downloads • Saved PDFs &amp; Offline Sets</div>
+    </section>
 
-    <!-- ASK A DOUBT -->
-    <div class="card-doubt">💬 Ask a Doubt (Live Forum)</div>
+    <section class="view" id="view-rank">
+      <div class="panel">🏆 XP Rank • Bihar Board Arts Leaderboard</div>
+    </section>
+  </main>
 
-    <!-- PERFORMANCE -->
-    <div class="action-card card-perf">
-      <div class="card-left">
-        <div class="card-ico">📈</div>
-        <div>
-          <div class="card-title">Performance</div>
-          <div class="card-sub">स्कोर, सटीकता और अपनी प्रगति देखें</div>
-        </div>
-      </div>
-      <div class="card-badge">Open →</div>
-    </div>
-
-  </div>
-
-  <!-- BOTTOM NAVIGATION -->
   <nav class="nav">
-    <button type="button" class="active" data-tab="home">
-      <span class="nav-ico">🏠</span>
-      <span>Home</span>
-    </button>
-    <button type="button" data-tab="study">
-      <span class="nav-ico">📚</span>
-      <span>Study</span>
-    </button>
-    <button type="button" class="power-btn" data-tab="power">
-      <span class="nav-ico">⚡</span>
-      <span>Power</span>
-    </button>
-    <button type="button" data-tab="downloads">
-      <span class="nav-ico">⬇️</span>
-      <span>Downloads</span>
-    </button>
-    <button type="button" data-tab="rank">
-      <span class="nav-ico">🏆</span>
-      <span>XP Rank</span>
-    </button>
+    <button type="button" class="active" data-tab="home"><span>🏠</span><span>Home</span></button>
+    <button type="button" data-tab="study"><span>📚</span><span>Study</span></button>
+    <button type="button" class="power-btn" data-tab="power"><span>⚡</span><span>Power</span></button>
+    <button type="button" data-tab="downloads"><span>⬇️</span><span>Downloads</span></button>
+    <button type="button" data-tab="rank"><span>🏆</span><span>XP Rank</span></button>
   </nav>
 
   <script>
-    document.getElementById("refreshBtn").addEventListener("click", () => location.reload());
+    const SUBJECTS = [
+      { key: "History", hi: "इतिहास", ico: "🏛️", ch: 15, qs: "1500 Qs", pct: "32% Active", w: "32%", cls: "c-history" },
+      { key: "Geography", hi: "भूगोल", ico: "🌍", ch: 22, qs: "2200 Qs", pct: "28% Active", w: "28%", cls: "c-geo" },
+      { key: "Political Sci.", hi: "राजनीति विज्ञान", ico: "⚖️", ch: 18, qs: "1800 Qs", pct: "40% Active", w: "40%", cls: "c-pol" },
+      { key: "Hindi", hi: "हिंदी", ico: "📖", ch: 29, qs: "145 Qs", pct: "60% Active", w: "60%", cls: "c-hindi" },
+      { key: "English", hi: "Rainbow + Story", ico: "📝", ch: 27, qs: "270 Qs", pct: "16% Active", w: "16%", cls: "c-eng" },
+      { key: "Home Science", hi: "गृह विज्ञान", ico: "🏠", ch: 16, qs: "1600 Qs", pct: "Start Now", w: "8%", cls: "c-hs" }
+    ];
+
+    let activeSubject = SUBJECTS[0];
+
+    function setTab(tab) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById("view-" + tab)?.classList.add("active");
+      document.querySelectorAll(".nav button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab && tab !== "power");
+      });
+      if (tab === "study") renderChapters(activeSubject);
+    }
+
+    function renderHomeSubjects() {
+      const grid = document.getElementById("homeSubjectGrid");
+      grid.innerHTML = SUBJECTS.map((s) => `
+        <article class="sub-card ${s.cls}" data-key="${s.key}">
+          <div class="sub-top">
+            <span class="sub-ico">${s.ico}</span>
+            <span class="ch-pill">${s.ch} Ch</span>
+          </div>
+          <div>
+            <div class="sub-name">${s.key}</div>
+            <div class="sub-meta">${s.hi} • ${s.qs}</div>
+          </div>
+          <div>
+            <div class="sub-foot"><span>${s.pct}</span><span>→</span></div>
+            <div class="bar"><i style="width:${s.w}"></i></div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".sub-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const picked = SUBJECTS.find((item) => item.key === card.dataset.key) || SUBJECTS[0];
+          activeSubject = picked;
+          setTab("study");
+        });
+      });
+    }
+
+    function renderChapters(subj) {
+      document.getElementById("studySubjectTitle").textContent = `${subj.ico} ${subj.key}`;
+      document.getElementById("studyChapterCount").textContent = `${subj.ch} Chapters`;
+      document.getElementById("chapterList").innerHTML = Array.from({ length: subj.ch }, (_, i) => `
+        <button type="button" class="chap-btn">Chapter ${i + 1}</button>
+      `).join("");
+    }
 
     document.querySelectorAll(".nav button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.classList.contains("power-btn")) return;
-        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
     });
+    document.getElementById("refreshBtn").addEventListener("click", () => location.reload());
+
+    renderHomeSubjects();
+    renderChapters(activeSubject);
   </script>
 </body>
 </html>
