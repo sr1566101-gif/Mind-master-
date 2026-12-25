@@ -112,7 +112,6 @@
     .study-bar { width: 100%; height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 4px; }
     .study-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #22c55e); }
 
-    /* Character DP Picker (Boys & Girls tabs) */
     .dp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .dp-tab {
       border: 1px solid #2c3e66; background: #0d1526; color: #cbd5e1;
@@ -326,6 +325,7 @@
     const loadData = () => {
       try {
         const p = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+        const validDp = ALL_DPS.some((c) => c.id === p.dpId) ? p.dpId : "b-earbud";
         return {
           wrong: p.wrong || [],
           doubts: p.doubts || [],
@@ -333,17 +333,15 @@
           xp: Number(p.xp) || 0,
           coins: Number(p.coins) || 0,
           streak: Number(p.streak) || 0,
-          dpId: p.dpId || "b-earbud",
-          customDp: p.customDp || ""
+          dpId: validDp
         };
       } catch {
-        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0, dpId: "b-earbud", customDp: "" };
+        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0, dpId: "b-earbud" };
       }
     };
     const saveData = (d) => { localStorage.setItem(STORE_KEY, JSON.stringify(d)); syncHomeCounters(); };
 
     function getActiveDpSrc(d) {
-      if (d.dpId === "custom" && d.customDp) return d.customDp;
       const found = ALL_DPS.find((c) => c.id === d.dpId) || BOYS_DPS[6];
       return svgToUrl(found.svg);
     }
@@ -408,10 +406,6 @@
           <button type="button" class="dp-tab ${dpTab === "girls" ? "active" : ""}" onclick="openProfileDp('girls')">👧 लड़कियाँ (Girls)</button>
         </div>
         <div class="dp-grid">${choicesHtml}</div>
-        <div style="margin-top:14px;">
-          <div class="sub" style="margin-bottom:6px;">Ya apni photo upload karein:</div>
-          <input type="file" accept="image/*" class="mini-input" onchange="uploadCustomDp(this)" />
-        </div>
       `;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -421,20 +415,6 @@
       d.dpId = dpId;
       saveData(d);
       openProfileDp(dpTab);
-    }
-
-    function uploadCustomDp(input) {
-      const file = input && input.files ? input.files[0] : null;
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const d = loadData();
-        d.customDp = String(reader.result || "");
-        d.dpId = "custom";
-        saveData(d);
-        openProfileDp(dpTab);
-      };
-      reader.readAsDataURL(file);
     }
 
     async function hardRefresh() {
