@@ -9,13 +9,64 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
     html, body { background: #070b16 !important; color: #f8fafc !important; min-height: 100vh; padding-bottom: 120px; -webkit-tap-highlight-color: transparent; }
 
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #0b1020; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 30; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .mm-badge { width: 44px; height: 44px; border-radius: 50%; background: #11182c; border: 2.5px solid #facc15; color: #fde047; font-weight: 900; font-size: 14px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
-    .mm-badge img { width: 44px; height: 44px; max-width: 44px; object-fit: cover; border-radius: 50%; display: block; }
-    .title { font-size: 20px; font-weight: 900; color: #facc15; line-height: 1.1; }
-    .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; font-weight: 600; }
-    .refresh-btn { border: none; border-radius: 12px; padding: 8px 14px; font-size: 13px; font-weight: 800; color: #fff; background: #5b46e8; cursor: pointer; }
+    /* Focus Board style top header */
+    .fb-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #091021;
+      border-bottom: 1px solid #1b2844;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fb-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .fb-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mm-badge {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #0d1528; border: 2.5px solid #f59e0b;
+      color: #fde047; font-weight: 900; font-size: 14px;
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .mm-badge img { width: 48px; height: 48px; max-width: 48px; object-fit: cover; border-radius: 50%; display: block; }
+    .fb-title { font-size: 21px; font-weight: 900; color: #f8fafc; line-height: 1.05; letter-spacing: 0.2px; }
+    .fb-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .fb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .fb-icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #101b33; border: 1px solid #293b63;
+      color: #e2e8f0; font-size: 18px; font-weight: 800;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .fb-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      border: 2px solid #818cf8; color: #fff; font-weight: 900; font-size: 14px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    .fb-stats-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .fb-pill {
+      height: 36px; padding: 0 11px; border-radius: 999px;
+      background: #0d162b; border: 1px solid #24365c;
+      color: #e2e8f0; font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .fb-pill-xp { border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; }
+    .fb-pill-coin { border-color: rgba(250, 204, 21, 0.55); color: #facc15; }
+    .fb-pill-bell { width: 38px; padding: 0; justify-content: center; color: #facc15; }
+
+    .fb-student-strip {
+      background: #0e172c; border: 1px solid #25365a;
+      border-radius: 16px; padding: 11px 14px;
+      font-size: 14px; color: #cbd5e1; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .fb-student-strip strong { color: #f8fafc; letter-spacing: 0.4px; }
 
     .wrap { max-width: 560px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .card { background: #10182c; border: 1px solid #24324d; border-radius: 16px; padding: 14px; line-height: 1.5; }
@@ -82,24 +133,40 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="mm-badge">
-        <img src="./logo.png" alt="Mind Master Logo" onerror="this.style.display='none'; this.parentElement.textContent='MM';" />
+  <header class="fb-header">
+    <div class="fb-top-row">
+      <div class="fb-brand">
+        <div class="mm-badge">
+          <img src="./logo.png" alt="Mind Master Logo" onerror="this.style.display='none'; this.parentElement.textContent='FB';" />
+        </div>
+        <div style="min-width:0;">
+          <div class="fb-title">Focus Board</div>
+          <div class="fb-sub">Class 12 Arts • Mind Master</div>
+        </div>
       </div>
-      <div>
-        <div class="title">Mind Master</div>
-        <div class="sub">Kaksha 12 Kala • Suman Roy</div>
+      <div class="fb-right">
+        <button type="button" class="fb-icon-btn" onclick="hardRefresh()" title="Refresh">↻</button>
+        <div class="fb-avatar">SR</div>
       </div>
     </div>
-    <button type="button" class="refresh-btn" onclick="hardRefresh()">Refresh</button>
+
+    <div class="fb-stats-row">
+      <button type="button" class="fb-pill" onclick="openPanel('Study')">☰</button>
+      <button type="button" class="fb-pill" onclick="openPanel('Focus Mode')">☀️</button>
+      <button type="button" class="fb-pill" onclick="openPanel('Streak')">🔥 <span id="streakVal">0</span></button>
+      <button type="button" class="fb-pill fb-pill-xp" onclick="openPanel('XP Rank')">⚡ <span id="xpVal">0</span></button>
+      <button type="button" class="fb-pill fb-pill-coin" onclick="openPanel('Coins')">₹ <span id="coinVal">0</span></button>
+      <button type="button" class="fb-pill fb-pill-bell" onclick="openPanel('Alerts')">🔔</button>
+    </div>
+
+    <div class="fb-student-strip">
+      <span>Student:</span>
+      <strong>SUMAN ROY (12th Arts)</strong>
+    </div>
   </header>
 
   <main class="wrap">
     <section id="subjectsView">
-      <div class="card" style="margin-bottom:12px;">
-        <strong>Status:</strong> XP: <span id="xpVal">1511</span> • Streak: 4 din
-      </div>
       <div class="sec-title">APNA SUBJECT CHUNEIN</div>
       <div class="sub-grid">
         <button type="button" class="sub-card bg-his" onclick="openSubject('History')"><span class="sub-ico">🏛️</span><span>History</span></button>
@@ -198,7 +265,7 @@
     const chaptersView = document.getElementById("chaptersView");
     const panelView = document.getElementById("panelView");
     const chaptersContainer = document.getElementById("chaptersContainer");
-    const STORE_KEY = "mm_tools_v2";
+    const STORE_KEY = "mm_tools_v3";
     let activePdfUrl = null;
 
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -206,8 +273,17 @@
     const loadData = () => {
       try {
         const p = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-        return { wrong: p.wrong || [], doubts: p.doubts || [], papers: p.papers || [] };
-      } catch { return { wrong: [], doubts: [], papers: [] }; }
+        return {
+          wrong: p.wrong || [],
+          doubts: p.doubts || [],
+          papers: p.papers || [],
+          xp: Number(p.xp) || 0,
+          coins: Number(p.coins) || 0,
+          streak: Number(p.streak) || 0
+        };
+      } catch {
+        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0 };
+      }
     };
     const saveData = (d) => { localStorage.setItem(STORE_KEY, JSON.stringify(d)); syncHomeCounters(); };
 
@@ -228,12 +304,20 @@
       const pending = d.wrong.filter((x) => !x.solved).length;
       const todayWrong = d.wrong.filter((x) => x.date === todayKey()).length;
       const pdfCount = d.papers.filter((p) => p.hasFile).length;
+
       const wp = document.getElementById("wrongPill");
       const ws = document.getElementById("wrongSubText");
       const mp = document.getElementById("modelPill");
+      const xp = document.getElementById("xpVal");
+      const coin = document.getElementById("coinVal");
+      const streak = document.getElementById("streakVal");
+
       if (wp) wp.textContent = `${pending} hal karein`;
       if (ws) ws.textContent = `Aaj: ${todayWrong} galat • Is saptah: ${d.wrong.length} galat`;
       if (mp) mp.textContent = `${pdfCount} PDF →`;
+      if (xp) xp.textContent = String(d.xp);
+      if (coin) coin.textContent = String(d.coins);
+      if (streak) streak.textContent = String(d.streak);
     }
 
     async function hardRefresh() {
@@ -311,7 +395,7 @@
         `;
       } else {
         const solved = d.wrong.filter((x) => x.solved).length;
-        panelView.innerHTML = `<div class="ch-head"><strong style="color:#34d399;">Performance</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div>XP: <strong>${escHtml(document.getElementById("xpVal").textContent)}</strong></div><div>PDFs: <strong>${d.papers.filter((p) => p.hasFile).length}</strong></div><div>Wrong Solved: <strong>${solved} / ${d.wrong.length}</strong></div>`;
+        panelView.innerHTML = `<div class="ch-head"><strong style="color:#34d399;">Performance</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div>XP: <strong>${escHtml(String(d.xp))}</strong></div><div>Coins: <strong>₹${escHtml(String(d.coins))}</strong></div><div>PDFs: <strong>${d.papers.filter((p) => p.hasFile).length}</strong></div><div>Wrong Solved: <strong>${solved} / ${d.wrong.length}</strong></div>`;
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -350,7 +434,8 @@
         panelView.innerHTML = `<div class="ch-head"><div style="font-size:17px;font-weight:900;color:#facc15;">Study Tracker</div><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div class="study-grid">${cards}</div>`;
         return;
       }
-      panelView.innerHTML = `<div class="ch-head"><strong>${escHtml(name)}</strong><button type="button" class="back-btn" onclick="showSubjects()">Band</button></div><div>${name === "XP Rank" ? "#1 Suman Roy — " + escHtml(document.getElementById("xpVal").textContent) + " XP" : escHtml(name) + " active hai."}</div>`;
+      const d = loadData();
+      panelView.innerHTML = `<div class="ch-head"><strong>${escHtml(name)}</strong><button type="button" class="back-btn" onclick="showSubjects()">Band</button></div><div>${name === "XP Rank" ? "#1 SUMAN ROY — " + escHtml(String(d.xp)) + " XP" : escHtml(name) + " active hai."}</div>`;
     }
 
     function setActiveTab(el, name) {
