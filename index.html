@@ -107,9 +107,7 @@
       transition: transform 0.25s ease;
     }
 
-    .icon-btn.spinning {
-      transform: rotate(360deg);
-    }
+    .icon-btn.spinning { transform: rotate(360deg); }
 
     .toast {
       position: fixed;
@@ -130,20 +128,16 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
 
     .views {
       display: none;
       padding: 16px;
     }
 
-    .views.active {
-      display: block;
-    }
+    .views.active { display: block; }
 
-    /* Mind Master Pass (Student ID Card) */
+    /* Mind Master Pass */
     .id-pass-card {
       background: linear-gradient(145deg, #10192d 0%, #0b1222 60%, #151c2e 100%);
       border: 2px solid rgba(245, 158, 11, 0.72);
@@ -151,31 +145,7 @@
       padding: 18px;
       margin-bottom: 18px;
       position: relative;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(251, 191, 36, 0.14);
-    }
-
-    .id-pass-card::before,
-    .id-pass-card::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 34px;
-      border: 2px solid rgba(245, 158, 11, 0.65);
-      background: #091020;
-    }
-
-    .id-pass-card::before {
-      left: -2px;
-      border-left: none;
-      border-radius: 0 18px 18px 0;
-    }
-
-    .id-pass-card::after {
-      right: -2px;
-      border-right: none;
-      border-radius: 18px 0 0 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .pass-top {
@@ -183,143 +153,79 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .pass-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .pass-brand { display: flex; align-items: center; gap: 12px; }
 
     .pass-medal {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b 65%, #b45309);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 21px;
       color: #1e3a8a;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
       flex-shrink: 0;
     }
 
-    .pass-title {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .pass-subtitle {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
+    .pass-title { font-size: 17px; font-weight: 800; }
+    .pass-subtitle { font-size: 12px; color: #94a3b8; }
 
     .verified-badge {
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid #10b981;
       color: #34d399;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .pass-label-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .pass-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #94a3b8;
-      text-transform: uppercase;
-    }
+    .pass-label-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .pass-label { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #94a3b8; }
 
     .star-pill {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.65);
       color: #fbbf24;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.6px;
     }
 
-    .student-name {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
+    .student-name { font-size: 24px; font-weight: 900; margin-bottom: 14px; }
 
-    .pass-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .pass-meta-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .pass-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .pass-meta-left { display: flex; align-items: center; gap: 10px; }
 
     .card-chip {
-      width: 44px;
-      height: 32px;
-      border-radius: 7px;
+      width: 42px;
+      height: 30px;
+      border-radius: 6px;
       background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #d97706);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      position: relative;
       flex-shrink: 0;
     }
 
-    .card-chip::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(120, 53, 15, 0.55);
-      border-radius: 3px;
-    }
-
-    .pass-code {
-      font-size: 14px;
-      font-weight: 700;
-      color: #e2e8f0;
-      letter-spacing: 0.3px;
-    }
+    .pass-code { font-size: 13px; font-weight: 700; color: #e2e8f0; }
 
     .pass-refresh-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: rgba(245, 158, 11, 0.08);
       border: 1.5px solid rgba(245, 158, 11, 0.7);
       color: #fbbf24;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       transition: transform 0.25s ease;
     }
 
-    .pass-refresh-btn.spinning {
-      transform: rotate(360deg);
-    }
+    .pass-refresh-btn.spinning { transform: rotate(360deg); }
 
     /* Home Screen */
     .home-heading {
@@ -328,14 +234,9 @@
       letter-spacing: 0.7px;
       color: #e2e8f0;
       margin-bottom: 14px;
-      text-transform: uppercase;
     }
 
-    .home-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
     .home-card {
       border: none;
@@ -348,30 +249,24 @@
       color: #ffffff;
       text-align: left;
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .home-card:active { transform: scale(0.96); }
-    .home-card:hover { filter: brightness(1.06); }
 
     .home-icon-box {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
     }
 
-    .home-card span {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
+    .home-card span { font-size: 16px; font-weight: 700; line-height: 1.2; }
     .grad-history { background: linear-gradient(135deg, #6366f1, #4338ca); }
     .grad-geography { background: linear-gradient(135deg, #10b981, #047857); }
     .grad-political { background: linear-gradient(135deg, #f97316, #c2410c); }
@@ -399,11 +294,7 @@
       cursor: pointer;
     }
 
-    .subject-pill-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: #38bdf8;
-    }
+    .subject-pill-title { font-size: 14px; font-weight: 800; color: #38bdf8; }
 
     .chapter-card {
       background: linear-gradient(180deg, #172038 0%, #12182b 100%);
@@ -413,19 +304,8 @@
       margin-bottom: 14px;
     }
 
-    .chapter-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-
-    .chapter-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
+    .chapter-title { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .chapter-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 
     .act-btn {
       border: none;
@@ -445,22 +325,235 @@
     .btn-download { background: #0f2942; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
     .btn-mindmap { background: #3a1d39; color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.35); }
 
-    /* Study Tab (Accuracy Tracker) */
-    .study-head {
+    /* Objective Test Screen */
+    .quiz-topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .timer-pill {
+      background: #141e33;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .submit-test-btn {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quiz-sub-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: #38bdf8;
       margin-bottom: 14px;
     }
 
-    .study-head h2 { font-size: 17px; font-weight: 800; }
-    .study-head span { font-size: 12px; color: #38bdf8; font-weight: 700; }
+    .q-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
 
-    .study-grid {
+    .q-strip::-webkit-scrollbar { display: none; }
+
+    .q-num-btn {
+      min-width: 44px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #172238;
+      color: #cbd5e1;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .q-num-btn.active {
+      border: 2px solid #ef4444;
+      color: #ffffff;
+      background: #1e293b;
+    }
+
+    .q-num-btn.answered {
+      background: #065f46;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-badge-num {
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .q-badge-meta {
+      background: #172238;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .q-badge-year {
+      background: #f59e0b;
+      color: #111827;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .question-text {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #f8fafc;
+      margin-bottom: 16px;
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .review-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #38bdf8;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #121a2d;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .option-row.selected {
+      border-color: #38bdf8;
+      background: #172742;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .option-idx { color: #94a3b8; min-width: 16px; }
+    .option-divider { color: #334155; }
+
+    .radio-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-row.selected .radio-circle { border-color: #38bdf8; }
+    .option-row.selected .radio-circle::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .quiz-footer-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-top: 16px;
     }
+
+    .btn-prev {
+      background: #1e2942;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-save-next {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .result-card {
+      background: #131e33;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .result-card h3 { font-size: 20px; margin-bottom: 8px; color: #34d399; }
+    .result-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+
+    /* Study / Downloads / Rank */
+    .study-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .study-head h2 { font-size: 17px; font-weight: 800; }
+    .study-head span { font-size: 12px; color: #38bdf8; font-weight: 700; }
+    .study-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .study-card {
       background: #141e33;
@@ -472,21 +565,8 @@
 
     .study-card h3 { font-size: 15px; margin-bottom: 4px; }
     .study-card p { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
-
-    .bar-track {
-      width: 100%;
-      height: 6px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: #38bdf8;
-      border-radius: 6px;
-      transition: width 0.3s ease;
-    }
+    .bar-track { width: 100%; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .bar-fill { height: 100%; background: #38bdf8; border-radius: 6px; }
 
     .info-box {
       background: #141e33;
@@ -499,7 +579,7 @@
       line-height: 1.6;
     }
 
-    /* Modals */
+    /* Notes / Mind Map Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -523,24 +603,7 @@
     }
 
     .modal-card h3 { font-size: 17px; margin-bottom: 8px; }
-    .modal-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.55; }
-
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 11px 13px;
-      margin-bottom: 8px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #1a2740;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .opt-btn.correct { background: #065f46; border-color: #10b981; }
-    .opt-btn.wrong { background: #7f1d1d; border-color: #ef4444; }
+    .modal-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.55; }
 
     .close-btn {
       width: 100%;
@@ -551,10 +614,9 @@
       color: #ffffff;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 4px;
     }
 
-    /* Bottom Navigation Bar */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -571,7 +633,6 @@
       align-items: center;
       justify-content: space-between;
       z-index: 50;
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.6);
     }
 
     .nav-btn {
@@ -591,11 +652,7 @@
 
     .nav-btn span:first-child { font-size: 20px; }
     .nav-btn span:last-child { font-size: 11px; font-weight: 600; }
-
-    .nav-btn.active {
-      background: rgba(14, 165, 233, 0.14);
-      color: #38bdf8;
-    }
+    .nav-btn.active { background: rgba(14, 165, 233, 0.14); color: #38bdf8; }
 
     .nav-btn.active::before {
       content: "";
@@ -606,15 +663,9 @@
       height: 3.5px;
       border-radius: 4px;
       background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
     }
 
-    .power-space {
-      width: 76px;
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
+    .power-space { width: 76px; position: relative; display: flex; justify-content: center; }
 
     .power-btn {
       position: absolute;
@@ -638,10 +689,9 @@
 </head>
 <body>
   <div class="app-container">
-    <!-- Top Header -->
     <header class="header">
       <div class="brand-left">
-        <div class="logo-circle" title="Mind Master">
+        <div class="logo-circle">
           <img
             id="adminLogoImg"
             src="./logo.png"
@@ -657,15 +707,14 @@
       </div>
       <div class="header-right">
         <button id="headerRefreshBtn" class="icon-btn" title="Refresh Updates" onclick="refreshApp()">↻</button>
-        <button class="icon-btn" title="Profile">🧑</button>
+        <button class="icon-btn" title="Profile" onclick="switchTab('home')">🧑</button>
       </div>
     </header>
 
     <div id="toast" class="toast"></div>
 
-    <!-- HOME SCREEN -->
+    <!-- HOME -->
     <section id="view-home" class="views active">
-      <!-- Student Identity Pass -->
       <div class="id-pass-card">
         <div class="pass-top">
           <div class="pass-brand">
@@ -677,13 +726,11 @@
           </div>
           <div class="verified-badge">Verified ✓</div>
         </div>
-
         <div class="pass-label-row">
           <span class="pass-label">STUDENT NAME</span>
           <span class="star-pill">★ STAR MEMBER</span>
         </div>
         <div class="student-name" id="studentNameText">SUMAN ROY</div>
-
         <div class="pass-bottom">
           <div class="pass-meta-left">
             <div class="card-chip"></div>
@@ -696,42 +743,72 @@
       <div class="home-heading">APNA SUBJECT CHUNEIN</div>
       <div class="home-grid">
         <button class="home-card grad-history" onclick="openSubjectChapters('history')">
-          <div class="home-icon-box">🏛️</div>
-          <span>History</span>
+          <div class="home-icon-box">🏛️</div><span>History</span>
         </button>
         <button class="home-card grad-geography" onclick="openSubjectChapters('geography')">
-          <div class="home-icon-box">🌍</div>
-          <span>Geography</span>
+          <div class="home-icon-box">🌍</div><span>Geography</span>
         </button>
         <button class="home-card grad-political" onclick="openSubjectChapters('political')">
-          <div class="home-icon-box">⚖️</div>
-          <span>Political Science</span>
+          <div class="home-icon-box">⚖️</div><span>Political Science</span>
         </button>
         <button class="home-card grad-hindi" onclick="openSubjectChapters('hindi')">
-          <div class="home-icon-box">📖</div>
-          <span>Hindi</span>
+          <div class="home-icon-box">📖</div><span>Hindi</span>
         </button>
         <button class="home-card grad-english" onclick="openSubjectChapters('english')">
-          <div class="home-icon-box">📝</div>
-          <span>English</span>
+          <div class="home-icon-box">📝</div><span>English</span>
         </button>
         <button class="home-card grad-homescience" onclick="openSubjectChapters('homescience')">
-          <div class="home-icon-box">🏠</div>
-          <span>Home Science</span>
+          <div class="home-icon-box">🏠</div><span>Home Science</span>
         </button>
       </div>
     </section>
 
-    <!-- CHAPTERS SCREEN -->
+    <!-- CHAPTERS -->
     <section id="view-chapters" class="views">
       <div class="chapter-top-bar">
         <button class="back-btn" onclick="switchTab('home')">← Home</button>
-        <div class="subject-pill-title" id="chaptersSubjectTitle">History</div>
+        <div class="subject-pill-title" id="chaptersSubjectTitle">History • Chapters</div>
       </div>
       <div id="chaptersList"></div>
     </section>
 
-    <!-- STUDY TAB (Accuracy Tracker) -->
+    <!-- OBJECTIVE TEST SCREEN -->
+    <section id="view-quiz" class="views">
+      <div class="quiz-topbar">
+        <div class="timer-pill" id="quizTimer">🕒 00:49:59</div>
+        <button class="submit-test-btn" onclick="submitQuizTest()">Submit Test</button>
+      </div>
+      <div class="quiz-sub-label" id="quizSubLabel">History • ईंटें, मनके तथा अस्थियाँ</div>
+
+      <div id="questionStrip" class="q-strip"></div>
+
+      <div id="quizPlayArea">
+        <div class="q-meta-row">
+          <span class="q-badge-num" id="qBadgeNum">1</span>
+          <span class="q-badge-meta">Marks: +1 0</span>
+          <span class="q-badge-meta">Type: Single</span>
+          <span class="q-badge-year" id="qBadgeYear">2022</span>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <label class="review-row">
+          <input type="checkbox" id="markReviewChk" onchange="toggleReviewMark()" />
+          <span>Mark for Review</span>
+        </label>
+
+        <div id="optionsContainer"></div>
+
+        <div class="quiz-footer-btns">
+          <button class="btn-prev" onclick="prevQuestion()">Previous</button>
+          <button class="btn-save-next" onclick="saveAndNext()">Save & Next</button>
+        </div>
+      </div>
+
+      <div id="quizResultArea" class="result-card" style="display:none;"></div>
+    </section>
+
+    <!-- STUDY -->
     <section id="view-study" class="views">
       <div class="study-head">
         <h2>Study Accuracy</h2>
@@ -740,121 +817,183 @@
       <div id="studyGrid" class="study-grid"></div>
     </section>
 
-    <!-- DOWNLOADS TAB -->
+    <!-- DOWNLOADS -->
     <section id="view-downloads" class="views">
       <div class="info-box" id="downloadsBox">अभी तक कोई अध्याय डाउनलोड नहीं हुआ है।</div>
     </section>
 
-    <!-- XP RANK TAB -->
+    <!-- XP RANK -->
     <section id="view-rank" class="views">
       <div class="info-box">🏆 आपका कुल XP: <strong id="rankXpText">0</strong></div>
     </section>
 
-    <!-- Bottom Navigation -->
+    <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-        <span>🏠</span>
-        <span>Home</span>
+        <span>🏠</span><span>Home</span>
       </button>
       <button class="nav-btn" data-tab="study" onclick="switchTab('study')">
-        <span>📚</span>
-        <span>Study</span>
+        <span>📚</span><span>Study</span>
       </button>
       <div class="power-space">
         <button class="power-btn" onclick="openSubjectChapters('history')">
-          <div>⚡</div>
-          <span>Power</span>
+          <div>⚡</div><span>Power</span>
         </button>
       </div>
       <button class="nav-btn" data-tab="downloads" onclick="switchTab('downloads')">
-        <span>⬇️</span>
-        <span>Downloads</span>
+        <span>⬇️</span><span>Downloads</span>
       </button>
       <button class="nav-btn" data-tab="rank" onclick="switchTab('rank')">
-        <span>🏆</span>
-        <span>XP Rank</span>
+        <span>🏆</span><span>XP Rank</span>
       </button>
     </nav>
   </div>
 
-  <!-- Modal for Quiz / Notes / Mind Map -->
+  <!-- Notes / Mind Map Modal -->
   <div id="infoModal" class="modal">
     <div class="modal-card">
       <h3 id="modalTitle">Title</h3>
       <p id="modalBody"></p>
-      <div id="modalOptions"></div>
       <button class="close-btn" onclick="closeModal()">बंद करें</button>
     </div>
   </div>
 
   <script>
-    // Admin-controlled global logo path (सारे यूज़र्स के लिए एक ही लोगो)
     const ADMIN_LOGO_URL = './logo.png';
-
-    const STUDENT_PROFILE = {
-      name: 'SUMAN ROY',
-      meta: '12th Arts • MM-12A-129-031'
-    };
+    const STUDENT_PROFILE = { name: 'SUMAN ROY', meta: '12th Arts • MM-12A-129-031' };
 
     const SUBJECTS = {
       history: {
-        name: 'History (इतिहास)',
+        name: 'History',
         chapters: [
-          { id: 'h1', num: 1, title: 'ईंटें, मनके तथा अस्थियाँ', qs: 100, q: 'हड़प्पा सभ्यता की खोज किसने की थी?', opts: ['दयाराम साहनी', 'राखालदास बनर्जी', 'जॉन मार्शल'], ans: 0, notes: 'हड़प्पा सभ्यता सिंधु घाटी की प्रमुख नगरीय सभ्यता थी।' },
-          { id: 'h2', num: 2, title: 'राजा, किसान और नगर', qs: 120, q: 'मौर्य साम्राज्य के संस्थापक कौन थे?', opts: ['अशोक', 'चन्द्रगुप्त मौर्य', 'बिन्दुसार'], ans: 1, notes: 'चन्द्रगुप्त मौर्य ने कौटिल्य की सहायता से मौर्य वंश की स्थापना की।' },
-          { id: 'h3', num: 3, title: 'बंधुत्व, जाति तथा वर्ग', qs: 95, q: 'महाभारत का मूल नाम क्या है?', opts: ['जयसंहिता', 'रामायण', 'अर्थशास्त्र'], ans: 0, notes: 'महाभारत में सामाजिक वर्गों और विवाह के नियमों का वर्णन है।' },
-          { id: 'h4', num: 4, title: 'विचारक, विश्वास और इमारतें', qs: 110, q: 'सांची का स्तूप किस राज्य में है?', opts: ['बिहार', 'मध्य प्रदेश', 'उत्तर प्रदेश'], ans: 1, notes: 'बौद्ध और जैन धर्म के प्रमुख स्तूपों व ग्रंथों का अध्ययन।' },
-          { id: 'h5', num: 5, title: 'यात्रियों के नज़रिए', qs: 85, q: 'अल-बिरूनी किसके साथ भारत आया था?', opts: ['महमूद ग़ज़नवी', 'बाबर', 'अकबर'], ans: 0, notes: 'इब्न बतूता, अल-बिरूनी और बर्नियर के यात्रा वृत्तांत।' },
-          { id: 'h6', num: 6, title: 'भक्ति-सूफी परंपराएँ', qs: 105, q: 'कबीर किस भक्ति धारा से जुड़े थे?', opts: ['निर्गुण भक्ति', 'सगुण भक्ति', 'वैष्णव भक्ति'], ans: 0, notes: 'भक्ति आंदोलन और सूफी संतों की सामाजिक भूमिका।' }
+          {
+            id: 'h1', num: 1, title: 'ईंटें, मनके तथा अस्थियाँ', qs: 100,
+            notes: 'हड़प्पा सभ्यता सिंधु घाटी की प्रमुख नगरीय सभ्यता थी।',
+            questions: [
+              { year: '2022', q: 'विशाल स्नानागार (Great Bath) कहाँ मिला है?', opts: ['मोहनजोदड़ो', 'लोथल', 'कालीबंगा', 'हड़प्पा'], ans: 0 },
+              { year: '2021', q: 'हड़प्पा सभ्यता की खोज किसने की थी?', opts: ['दयाराम साहनी', 'राखालदास बनर्जी', 'जॉन मार्शल', 'आर.एस. बिष्ट'], ans: 0 },
+              { year: '2023', q: 'लोथल किस राज्य में स्थित है?', opts: ['राजस्थान', 'गुजरात', 'पंजाब', 'हरियाणा'], ans: 1 },
+              { year: '2020', q: 'सिंधु घाटी सभ्यता में हल के प्रमाण कहाँ से मिले?', opts: ['कालीबंगा', 'राखीगढ़ी', 'चन्हूदड़ो', 'धोलावीरा'], ans: 0 },
+              { year: '2024', q: 'हड़प्पा किस नदी के किनारे स्थित है?', opts: ['सिंधु', 'रावी', 'सतलज', 'व्यास'], ans: 1 },
+              { year: '2019', q: 'मोहनजोदड़ो का शाब्दिक अर्थ क्या है?', opts: ['मृतकों का टीला', 'व्यापार केंद्र', 'पवित्र नगर', 'दुर्ग शहर'], ans: 0 },
+              { year: '2022', q: 'जूते हुए खेत के साक्ष्य कहाँ मिले हैं?', opts: ['कालीबंगा', 'हड़प्पा', 'बनावली', 'रोपड़'], ans: 0 },
+              { year: '2021', q: 'हड़प्पावासी किस धातु से परिचित नहीं थे?', opts: ['ताँबा', 'काँसा', 'लोहा', 'सोना'], ans: 2 },
+              { year: '2023', q: 'धोलावीरा किसके लिए प्रसिद्ध है?', opts: ['जल संचयन प्रणाली', 'अन्न भंडार', 'बंदरगाह', 'मुद्रा टकसाल'], ans: 0 }
+            ]
+          },
+          {
+            id: 'h2', num: 2, title: 'राजा, किसान और नगर', qs: 120,
+            notes: 'मौर्य साम्राज्य और महाजनपदों का अध्ययन।',
+            questions: [
+              { year: '2022', q: 'मौर्य साम्राज्य के संस्थापक कौन थे?', opts: ['अशोक', 'चन्द्रगुप्त मौर्य', 'बिन्दुसार', 'कनिष्क'], ans: 1 },
+              { year: '2021', q: 'अर्थशास्त्र के लेखक कौन हैं?', opts: ['मेगस्थनीज', 'कौटिल्य', 'बाणभट्ट', 'कालिदास'], ans: 1 },
+              { year: '2023', q: 'पाटलिपुत्र की स्थापना किसने की?', opts: ['अजातशत्रु', 'उदायिन', 'बिम्बिसार', 'अशोक'], ans: 1 },
+              { year: '2020', q: 'कलिंग युद्ध कब हुआ था?', opts: ['261 ई.पू.', '321 ई.पू.', '78 ई.', '1526 ई.'], ans: 0 }
+            ]
+          }
         ]
       },
       geography: {
-        name: 'Geography (भूगोल)',
+        name: 'Geography',
         chapters: [
-          { id: 'g1', num: 1, title: 'मानव भूगोल प्रकृति एवं विषय क्षेत्र', qs: 90, q: 'नव-निश्चयवाद की संकल्पना किसने दी?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट'], ans: 0, notes: 'पर्यावरण और मानव के बीच संतुलन का अध्ययन।' },
-          { id: 'g2', num: 2, title: 'विश्व जनसंख्या वितरण, घनत्व और वृद्धि', qs: 80, q: 'सबसे अधिक जनसंख्या वाला महाद्वीप कौन सा है?', opts: ['अफ्रीका', 'एशिया', 'यूरोप'], ans: 1, notes: 'जनसंख्या घनत्व और प्रवास के कारक।' }
+          {
+            id: 'g1', num: 1, title: 'मानव भूगोल प्रकृति एवं विषय क्षेत्र', qs: 90,
+            notes: 'पर्यावरण और मानव के बीच संतुलन का अध्ययन।',
+            questions: [
+              { year: '2022', q: 'नव-निश्चयवाद की संकल्पना किसने दी?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट', 'ब्लांश'], ans: 0 },
+              { year: '2021', q: 'मानव भूगोल का जनक किसे कहा जाता है?', opts: ['रेटजेल', 'हम्बोल्ट', 'कार्ल रिटर', 'कोपरनिकस'], ans: 0 },
+              { year: '2023', q: 'संभववाद शब्द का प्रयोग किसने किया?', opts: ['लुसियन फेव्रे', 'टेलर', 'डार्विन', 'स्पेंसर'], ans: 0 },
+              { year: '2020', q: 'भूगोल का मुख्य उद्देश्य क्या है?', opts: ['पृथ्वी का अध्ययन', 'खगोल अध्ययन', 'रसायन अध्ययन', 'जीव अध्ययन'], ans: 0 }
+            ]
+          }
         ]
       },
       political: {
-        name: 'Political Science (राजनीति विज्ञान)',
+        name: 'Political Science',
         chapters: [
-          { id: 'p1', num: 1, title: 'राष्ट्र निर्माण की चुनौतियाँ', qs: 95, q: 'स्वतंत्र भारत के प्रथम गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार पटेल', 'राजेन्द्र प्रसाद'], ans: 1, notes: 'रियासतों के विलीनीकरण और विभाजन की चुनौतियाँ।' },
-          { id: 'p2', num: 2, title: 'एक दल के प्रभुत्व का दौर', qs: 85, q: 'भारत में पहला आम चुनाव कब हुआ?', opts: ['1951-52', '1947', '1962'], ans: 0, notes: 'लोकतांत्रिक संस्थाओं की शुरुआत।' }
+          {
+            id: 'p1', num: 1, title: 'राष्ट्र निर्माण की चुनौतियाँ', qs: 95,
+            notes: 'रियासतों के विलीनीकरण और विभाजन की चुनौतियाँ।',
+            questions: [
+              { year: '2022', q: 'स्वतंत्र भारत के प्रथम गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार पटेल', 'राजेन्द्र प्रसाद', 'अम्बेडकर'], ans: 1 },
+              { year: '2021', q: 'भारतीय संविधान कब लागू हुआ?', opts: ['1947', '1949', '1950', '1952'], ans: 2 },
+              { year: '2023', q: 'द्वि-राष्ट्र सिद्धांत किसने दिया?', opts: ['जिन्ना', 'गांधी', 'पटेल', 'आज़ाद'], ans: 0 },
+              { year: '2020', q: 'राज्य पुनर्गठन आयोग कब बना?', opts: ['1953', '1956', '1960', '1948'], ans: 0 }
+            ]
+          }
         ]
       },
       hindi: {
-        name: 'Hindi (हिंदी)',
+        name: 'Hindi',
         chapters: [
-          { id: 'hi1', num: 1, title: 'बातचीत (बालकृष्ण भट्ट)', qs: 70, q: '‘बातचीत’ शीर्षक निबंध के लेखक कौन हैं?', opts: ['बालकृष्ण भट्ट', 'रामचंद्र शुक्ल', 'प्रेमचंद'], ans: 0, notes: 'संवाद की कला और महत्व पर आधारित निबंध।' },
-          { id: 'hi2', num: 2, title: 'उसने कहा था (चंद्रधर शर्मा गुलेरी)', qs: 75, q: '‘उसने कहा था’ किस विधा की रचना है?', opts: ['कहानी', 'नाटक', 'उपन्यास'], ans: 0, notes: 'प्रथम विश्व युद्ध की पृष्ठभूमि पर आधारित कहानी।' }
+          {
+            id: 'hi1', num: 1, title: 'बातचीत (बालकृष्ण भट्ट)', qs: 70,
+            notes: 'संवाद की कला और महत्व पर आधारित निबंध।',
+            questions: [
+              { year: '2022', q: '‘बातचीत’ शीर्षक निबंध के लेखक कौन हैं?', opts: ['बालकृष्ण भट्ट', 'रामचंद्र शुक्ल', 'प्रेमचंद', 'दिनकर'], ans: 0 },
+              { year: '2021', q: 'बालकृष्ण भट्ट किस युग के लेखक थे?', opts: ['भारतेन्दु युग', 'छायावाद', 'प्रगतिवाद', 'रीतिकाल'], ans: 0 },
+              { year: '2023', q: 'बातचीत से मन कैसा हो जाता है?', opts: ['हल्का और स्वच्छ', 'भारी', 'उदास', 'कठोर'], ans: 0 },
+              { year: '2020', q: 'असली बातचीत कितने लोगों में हो सकती है?', opts: ['दो', 'तीन', 'चार', 'पाँच'], ans: 0 }
+            ]
+          }
         ]
       },
       english: {
-        name: 'English (Rainbow)',
+        name: 'English',
         chapters: [
-          { id: 'e1', num: 1, title: 'Indian Civilization and Culture', qs: 80, q: 'Who wrote Indian Civilization and Culture?', opts: ['Mahatma Gandhi', 'Dr. Zakir Hussain', 'H.E. Bates'], ans: 0, notes: 'Core values of Indian civilization.' },
-          { id: 'e2', num: 2, title: 'Bharat is My Home', qs: 70, q: 'Who delivered the speech Bharat is My Home?', opts: ['Dr. Zakir Hussain', 'Mahatma Gandhi', 'Nehru'], ans: 0, notes: 'Presidential address themes.' }
+          {
+            id: 'e1', num: 1, title: 'Indian Civilization and Culture', qs: 80,
+            notes: 'Core values of Indian civilization.',
+            questions: [
+              { year: '2022', q: 'Who wrote Indian Civilization and Culture?', opts: ['Mahatma Gandhi', 'Dr. Zakir Hussain', 'H.E. Bates', 'Bertrand Russell'], ans: 0 },
+              { year: '2021', q: 'Pharaohs were rulers of ancient?', opts: ['Egypt', 'India', 'China', 'Greece'], ans: 0 },
+              { year: '2023', q: 'Mind is a restless bird; the more it gets the more it?', opts: ['wants', 'sleeps', 'stops', 'hates'], ans: 0 },
+              { year: '2020', q: 'Gandhiji went to Champaran in?', opts: ['1917', '1920', '1930', '1942'], ans: 0 }
+            ]
+          }
         ]
       },
       homescience: {
-        name: 'Home Science (गृह विज्ञान)',
+        name: 'Home Science',
         chapters: [
-          { id: 'hs1', num: 1, title: 'कार्य, आजीविका तथा जीविका', qs: 65, q: 'संतुलित आहार किसके लिए आवश्यक है?', opts: ['स्वस्थ जीवन', 'केवल बच्चों', 'केवल बुजुर्गों'], ans: 0, notes: 'पोषण और परिवार प्रबंधन के मूल सिद्धांत।' }
+          {
+            id: 'hs1', num: 1, title: 'कार्य, आजीविका तथा जीविका', qs: 65,
+            notes: 'पोषण और परिवार प्रबंधन के मूल सिद्धांत।',
+            questions: [
+              { year: '2022', q: 'संतुलित आहार किसके लिए आवश्यक है?', opts: ['स्वस्थ जीवन', 'केवल बच्चों', 'केवल बुजुर्गों', 'केवल खिलाड़ियों'], ans: 0 },
+              { year: '2021', q: 'गृह विज्ञान का मुख्य केंद्र क्या है?', opts: ['परिवार', 'उद्योग', 'बैंक', 'रेलवे'], ans: 0 },
+              { year: '2023', q: 'प्रोटीन का मुख्य स्रोत क्या है?', opts: ['दालें', 'चीनी', 'नमक', 'पानी'], ans: 0 },
+              { year: '2020', q: 'विटामिन-C की कमी से कौन सा रोग होता है?', opts: ['स्कर्वी', 'रिकेट्स', 'रतौंधी', 'बेरी-बेरी'], ans: 0 }
+            ]
+          }
         ]
       }
     };
 
-    const STATS_KEY = 'mind_master_stats_v4';
-    const DL_KEY = 'mind_master_downloads_v4';
+    const STATS_KEY = 'mind_master_stats_v6';
+    const DL_KEY = 'mind_master_downloads_v6';
 
-    let stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
-    let downloads = JSON.parse(localStorage.getItem(DL_KEY) || '[]');
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let stats = safeLoad(STATS_KEY, {});
+    let downloads = safeLoad(DL_KEY, []);
     let currentTab = 'home';
     let currentSubjectKey = 'history';
+    let quizSession = null;
+    let timerInterval = null;
 
     function saveAll() {
-      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-      localStorage.setItem(DL_KEY, JSON.stringify(downloads));
+      try {
+        localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+        localStorage.setItem(DL_KEY, JSON.stringify(downloads));
+      } catch (e) {}
     }
 
     function showToast(msg) {
@@ -865,9 +1004,7 @@
       window.toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
     }
 
-    function getChStats(id) {
-      return stats[id] || { played: 0, correct: 0 };
-    }
+    function getChStats(id) { return stats[id] || { played: 0, correct: 0 }; }
 
     function getSubjectAccuracy(key) {
       const chs = SUBJECTS[key].chapters;
@@ -880,11 +1017,17 @@
       return played ? Math.round((correct / played) * 100) : 0;
     }
 
-    function switchTab(tab) {
-      currentTab = tab;
+    function setActiveView(viewId, navTab) {
+      currentTab = viewId;
       document.querySelectorAll('.views').forEach(v => v.classList.remove('active'));
-      document.getElementById(`view-${tab}`).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === navTab));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      setActiveView(tab, tab);
       if (tab === 'study') renderStudy();
       if (tab === 'downloads') renderDownloads();
       if (tab === 'rank') renderRank();
@@ -892,9 +1035,9 @@
 
     function openSubjectChapters(key) {
       currentSubjectKey = key;
-      currentTab = 'chapters';
       const subj = SUBJECTS[key];
-      document.getElementById('chaptersSubjectTitle').textContent = subj.name;
+      if (!subj) return;
+      document.getElementById('chaptersSubjectTitle').textContent = `${subj.name} • Chapters`;
 
       const list = document.getElementById('chaptersList');
       list.innerHTML = '';
@@ -909,7 +1052,7 @@
         item.innerHTML = `
           <div class="chapter-title">${ch.num}. ${ch.title}</div>
           <div class="chapter-actions">
-            <button class="act-btn btn-quiz" onclick="openQuiz('${key}','${ch.id}')">Play Quiz</button>
+            <button class="act-btn btn-quiz" onclick="startChapterQuiz('${key}','${ch.id}')">Play Quiz</button>
             <button class="act-btn btn-notes" onclick="openNotes('${key}','${ch.id}')">Read Notes</button>
             ${
               showCompletedBadge
@@ -922,55 +1065,160 @@
         list.appendChild(item);
       });
 
-      document.querySelectorAll('.views').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-chapters').classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setActiveView('chapters', 'home');
     }
 
-    function openQuiz(key, chId) {
-      const ch = SUBJECTS[key].chapters.find(c => c.id === chId);
-      document.getElementById('modalTitle').textContent = `${ch.num}. ${ch.title}`;
-      document.getElementById('modalBody').textContent = ch.q;
-      const optBox = document.getElementById('modalOptions');
-      optBox.innerHTML = '';
+    function startChapterQuiz(key, chId) {
+      const subj = SUBJECTS[key];
+      const ch = subj && subj.chapters.find(c => c.id === chId);
+      if (!ch || !ch.questions || !ch.questions.length) return;
 
-      ch.opts.forEach((opt, idx) => {
+      quizSession = {
+        key,
+        ch,
+        index: 0,
+        answers: {},
+        reviews: {},
+        secondsLeft: 49 * 60 + 59
+      };
+
+      document.getElementById('quizSubLabel').textContent = `${subj.name} • ${ch.title}`;
+      document.getElementById('quizPlayArea').style.display = 'block';
+      document.getElementById('quizResultArea').style.display = 'none';
+
+      clearInterval(timerInterval);
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        if (quizSession && quizSession.secondsLeft > 0) {
+          quizSession.secondsLeft -= 1;
+          updateTimerText();
+        }
+      }, 1000);
+
+      setActiveView('quiz', 'home');
+      renderQuizQuestion();
+    }
+
+    function updateTimerText() {
+      const t = quizSession.secondsLeft;
+      const h = String(Math.floor(t / 3600)).padStart(2, '0');
+      const m = String(Math.floor((t % 3600) / 60)).padStart(2, '0');
+      const s = String(t % 60).padStart(2, '0');
+      document.getElementById('quizTimer').textContent = `🕒 ${h}:${m}:${s}`;
+    }
+
+    function renderQuizQuestion() {
+      const { ch, index, answers, reviews } = quizSession;
+      const qObj = ch.questions[index];
+
+      const strip = document.getElementById('questionStrip');
+      strip.innerHTML = '';
+      ch.questions.forEach((_, idx) => {
         const btn = document.createElement('button');
-        btn.className = 'opt-btn';
-        btn.textContent = opt;
+        btn.className = 'q-num-btn';
+        if (idx === index) btn.classList.add('active');
+        if (answers[idx] !== undefined) btn.classList.add('answered');
+        btn.textContent = idx + 1;
         btn.onclick = () => {
-          optBox.querySelectorAll('button').forEach(b => b.disabled = true);
-          if (!stats[ch.id]) stats[ch.id] = { played: 0, correct: 0 };
-          stats[ch.id].played += 1;
-          if (idx === ch.ans) {
-            btn.classList.add('correct');
-            stats[ch.id].correct += 1;
-          } else {
-            btn.classList.add('wrong');
-            optBox.children[ch.ans].classList.add('correct');
-          }
-          saveAll();
-          openSubjectChapters(key);
+          quizSession.index = idx;
+          renderQuizQuestion();
         };
-        optBox.appendChild(btn);
+        strip.appendChild(btn);
       });
 
-      document.getElementById('infoModal').classList.add('show');
+      document.getElementById('qBadgeNum').textContent = index + 1;
+      document.getElementById('qBadgeYear').textContent = qObj.year;
+      document.getElementById('questionText').textContent = qObj.q;
+      document.getElementById('markReviewChk').checked = !!reviews[index];
+
+      const optBox = document.getElementById('optionsContainer');
+      optBox.innerHTML = '';
+      qObj.opts.forEach((opt, optIdx) => {
+        const isSel = answers[index] === optIdx;
+        const row = document.createElement('div');
+        row.className = `option-row ${isSel ? 'selected' : ''}`;
+        row.onclick = () => {
+          quizSession.answers[index] = optIdx;
+          renderQuizQuestion();
+        };
+        row.innerHTML = `
+          <div class="option-left">
+            <span class="option-idx">${optIdx + 1}</span>
+            <span class="option-divider">|</span>
+            <span>${opt}</span>
+          </div>
+          <div class="radio-circle"></div>
+        `;
+        optBox.appendChild(row);
+      });
+    }
+
+    function toggleReviewMark() {
+      if (!quizSession) return;
+      quizSession.reviews[quizSession.index] = document.getElementById('markReviewChk').checked;
+    }
+
+    function prevQuestion() {
+      if (quizSession && quizSession.index > 0) {
+        quizSession.index -= 1;
+        renderQuizQuestion();
+      }
+    }
+
+    function saveAndNext() {
+      if (!quizSession) return;
+      if (quizSession.index < quizSession.ch.questions.length - 1) {
+        quizSession.index += 1;
+        renderQuizQuestion();
+      } else {
+        submitQuizTest();
+      }
+    }
+
+    function submitQuizTest() {
+      if (!quizSession) return;
+      clearInterval(timerInterval);
+      const { key, ch, answers } = quizSession;
+      let correct = 0;
+      let attempted = 0;
+
+      ch.questions.forEach((q, idx) => {
+        if (answers[idx] !== undefined) {
+          attempted += 1;
+          if (answers[idx] === q.ans) correct += 1;
+        }
+      });
+
+      if (!stats[ch.id]) stats[ch.id] = { played: 0, correct: 0 };
+      stats[ch.id].played += Math.max(attempted, 1);
+      stats[ch.id].correct += correct;
+      saveAll();
+
+      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+      document.getElementById('quizPlayArea').style.display = 'none';
+      const resBox = document.getElementById('quizResultArea');
+      resBox.style.display = 'block';
+      resBox.innerHTML = `
+        <h3>Test Submitted ✓</h3>
+        <p>
+          <strong>${ch.num}. ${ch.title}</strong><br>
+          Score: <strong>${correct} / ${ch.questions.length}</strong><br>
+          Accuracy: <strong>${acc}%</strong> • XP Earned: <strong>+${correct * 10} XP</strong>
+        </p>
+        <button class="submit-test-btn" onclick="openSubjectChapters('${key}')">Chapters Par Wapas Jayein</button>
+      `;
     }
 
     function openNotes(key, chId) {
       const ch = SUBJECTS[key].chapters.find(c => c.id === chId);
       document.getElementById('modalTitle').textContent = `Notes • ${ch.title}`;
       document.getElementById('modalBody').textContent = ch.notes;
-      document.getElementById('modalOptions').innerHTML = '';
       document.getElementById('infoModal').classList.add('show');
     }
 
     function openMindMap(title) {
       document.getElementById('modalTitle').textContent = `Mind Map • ${title}`;
       document.getElementById('modalBody').textContent = `${title} → मुख्य बिंदु → तिथियाँ/परिभाषाएँ → Objective VVI प्रश्न`;
-      document.getElementById('modalOptions').innerHTML = '';
       document.getElementById('infoModal').classList.add('show');
     }
 
@@ -994,7 +1242,7 @@
         card.className = 'study-card';
         card.onclick = () => openSubjectChapters(key);
         card.innerHTML = `
-          <h3>${subj.name.split(' ')[0]}</h3>
+          <h3>${subj.name}</h3>
           <p>${subj.chapters.length} Chapters • ${acc}% Accuracy</p>
           <div class="bar-track"><div class="bar-fill" style="width:${acc}%"></div></div>
         `;
@@ -1025,11 +1273,8 @@
       document.getElementById('rankXpText').textContent = totalCorrect * 10;
     }
 
-    function closeModal() {
-      document.getElementById('infoModal').classList.remove('show');
-    }
+    function closeModal() { document.getElementById('infoModal').classList.remove('show'); }
 
-    // Sirf refresh: XP, accuracy aur downloads bilkul delete nahi honge
     function refreshApp() {
       const btns = [document.getElementById('headerRefreshBtn'), document.getElementById('passRefreshBtn')];
       btns.forEach(b => b && b.classList.add('spinning'));
@@ -1047,7 +1292,7 @@
       if (currentTab === 'downloads') renderDownloads();
       if (currentTab === 'rank') renderRank();
 
-      showToast('Refreshed • Progress safe hai');
+      showToast('Refreshed • XP aur progress safe hai');
       setTimeout(() => btns.forEach(b => b && b.classList.remove('spinning')), 450);
     }
 
