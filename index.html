@@ -104,6 +104,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .icon-btn.spinning {
+      transform: rotate(360deg);
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #13223b;
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 300;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
 
     .views {
@@ -274,7 +302,7 @@
       letter-spacing: 0.3px;
     }
 
-    .pass-reset-btn {
+    .pass-refresh-btn {
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -286,6 +314,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .pass-refresh-btn.spinning {
+      transform: rotate(360deg);
     }
 
     /* Home Screen */
@@ -412,7 +445,7 @@
     .btn-download { background: #0f2942; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
     .btn-mindmap { background: #3a1d39; color: #f472b6; border: 1px solid rgba(244, 114, 182, 0.35); }
 
-    /* Study Tab (0% Accuracy Tracker) */
+    /* Study Tab (Accuracy Tracker) */
     .study-head {
       display: flex;
       justify-content: space-between;
@@ -623,10 +656,12 @@
         </div>
       </div>
       <div class="header-right">
-        <button class="icon-btn" title="Reset 0% Progress" onclick="resetProgress()">↻</button>
+        <button id="headerRefreshBtn" class="icon-btn" title="Refresh Updates" onclick="refreshApp()">↻</button>
         <button class="icon-btn" title="Profile">🧑</button>
       </div>
     </header>
+
+    <div id="toast" class="toast"></div>
 
     <!-- HOME SCREEN -->
     <section id="view-home" class="views active">
@@ -654,7 +689,7 @@
             <div class="card-chip"></div>
             <div class="pass-code" id="studentIdText">12th Arts • MM-12A-129-031</div>
           </div>
-          <button class="pass-reset-btn" title="Reset 0% Progress" onclick="resetProgress()">↻</button>
+          <button id="passRefreshBtn" class="pass-refresh-btn" title="Refresh Updates" onclick="refreshApp()">↻</button>
         </div>
       </div>
 
@@ -696,7 +731,7 @@
       <div id="chaptersList"></div>
     </section>
 
-    <!-- STUDY TAB (0% Accuracy Tracker) -->
+    <!-- STUDY TAB (Accuracy Tracker) -->
     <section id="view-study" class="views">
       <div class="study-head">
         <h2>Study Accuracy</h2>
@@ -814,10 +849,20 @@
 
     let stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
     let downloads = JSON.parse(localStorage.getItem(DL_KEY) || '[]');
+    let currentTab = 'home';
+    let currentSubjectKey = 'history';
 
     function saveAll() {
       localStorage.setItem(STATS_KEY, JSON.stringify(stats));
       localStorage.setItem(DL_KEY, JSON.stringify(downloads));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
     }
 
     function getChStats(id) {
@@ -836,6 +881,7 @@
     }
 
     function switchTab(tab) {
+      currentTab = tab;
       document.querySelectorAll('.views').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${tab}`).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -845,6 +891,8 @@
     }
 
     function openSubjectChapters(key) {
+      currentSubjectKey = key;
+      currentTab = 'chapters';
       const subj = SUBJECTS[key];
       document.getElementById('chaptersSubjectTitle').textContent = subj.name;
 
@@ -981,18 +1029,29 @@
       document.getElementById('infoModal').classList.remove('show');
     }
 
-    function resetProgress() {
-      if (confirm('क्या आप accuracy 0% और downloads रीसेट करना चाहते हैं?')) {
-        stats = {};
-        downloads = [];
-        saveAll();
-        renderStudy();
-        renderDownloads();
-        renderRank();
-      }
+    // Sirf refresh: XP, accuracy aur downloads bilkul delete nahi honge
+    function refreshApp() {
+      const btns = [document.getElementById('headerRefreshBtn'), document.getElementById('passRefreshBtn')];
+      btns.forEach(b => b && b.classList.add('spinning'));
+
+      const logoImg = document.getElementById('adminLogoImg');
+      logoImg.style.display = 'block';
+      document.getElementById('logoFallback').style.display = 'none';
+      logoImg.src = `${ADMIN_LOGO_URL}?v=${Date.now()}`;
+
+      document.getElementById('studentNameText').textContent = STUDENT_PROFILE.name;
+      document.getElementById('studentIdText').textContent = STUDENT_PROFILE.meta;
+
+      if (currentTab === 'chapters') openSubjectChapters(currentSubjectKey);
+      if (currentTab === 'study') renderStudy();
+      if (currentTab === 'downloads') renderDownloads();
+      if (currentTab === 'rank') renderRank();
+
+      showToast('Refreshed • Progress safe hai');
+      setTimeout(() => btns.forEach(b => b && b.classList.remove('spinning')), 450);
     }
 
-    document.getElementById('adminLogoImg').src = ADMIN_LOGO_URL;
+    document.getElementById('adminLogoImg').src = `${ADMIN_LOGO_URL}?v=${Date.now()}`;
     document.getElementById('studentNameText').textContent = STUDENT_PROFILE.name;
     document.getElementById('studentIdText').textContent = STUDENT_PROFILE.meta;
     renderStudy();
