@@ -2,466 +2,113 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mind Master — 12th Arts</title>
-  <meta name="theme-color" content="#070b16" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Master • Class 12 Arts • Bihar Board</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    html, body { background: #070b16 !important; color: #f8fafc !important; min-height: 100vh; padding-bottom: 120px; -webkit-tap-highlight-color: transparent; }
-
-    .mm-header { position: sticky; top: 0; z-index: 30; background: #091021; border-bottom: 1px solid #1b2844; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
-    .mm-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .mm-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .mm-badge { width: 48px; height: 48px; border-radius: 50%; background: #0d1528; border: 2.5px solid #f59e0b; color: #fde047; font-weight: 900; font-size: 14px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
-    .mm-badge img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; display: block; }
-    .mm-title { font-size: 21px; font-weight: 900; color: #f8fafc; line-height: 1.05; }
-    .mm-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mm-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .mm-icon-btn { width: 40px; height: 40px; border-radius: 50%; background: #101b33; border: 1px solid #293b63; color: #e2e8f0; font-size: 18px; font-weight: 800; display: grid; place-items: center; cursor: pointer; }
-    .mm-avatar-btn { width: 44px; height: 44px; border-radius: 50%; background: #101b33; border: 2px solid #38bdf8; padding: 0; overflow: hidden; cursor: pointer; flex-shrink: 0; }
-    .mm-avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .mm-stats-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .mm-pill { height: 36px; padding: 0 11px; border-radius: 999px; background: #0d162b; border: 1px solid #24365c; color: #e2e8f0; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
-    .mm-pill-xp { border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; }
-    .mm-pill-coin { border-color: rgba(250, 204, 21, 0.55); color: #facc15; }
-    .mm-pill-bell { width: 38px; padding: 0; justify-content: center; color: #facc15; }
-
-    .mm-student-strip { background: #0e172c; border: 1px solid #25365a; border-radius: 16px; padding: 11px 14px; font-size: 14px; color: #cbd5e1; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .mm-student-strip strong { color: #f8fafc; }
-
-    .wrap { max-width: 560px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: #10182c; border: 1px solid #24324d; border-radius: 16px; padding: 14px; line-height: 1.5; }
-    .sec-title { font-size: 13px; font-weight: 800; color: #cbd5e1; letter-spacing: 0.6px; margin-bottom: 10px; }
-
-    .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .sub-card { border: 1px solid rgba(255,255,255,0.22); border-radius: 18px; padding: 12px 13px; display: flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; text-align: left; }
-    .sub-ico { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 19px; flex-shrink: 0; }
-    .bg-his { background: linear-gradient(135deg, #6b5be6, #4338ca); }
-    .bg-geo { background: linear-gradient(135deg, #10b981, #047857); }
-    .bg-pol { background: linear-gradient(135deg, #f97316, #b45309); }
-    .bg-hin { background: linear-gradient(135deg, #f43f5e, #be123c); }
-    .bg-eng { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
-    .bg-hom { background: linear-gradient(135deg, #a855f7, #6b21a8); }
-
-    .home-extras { margin-top: 14px; display: flex; flex-direction: column; gap: 11px; }
-    .tool-card { width: 100%; border-radius: 20px; padding: 14px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); }
-    .tool-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .tool-ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; background: rgba(255,255,255,0.14); flex-shrink: 0; }
-    .tool-title { font-size: 16px; font-weight: 900; line-height: 1.2; }
-    .tool-sub { font-size: 12px; color: rgba(248,250,252,0.82); margin-top: 3px; }
-    .tool-pill { border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
-    .tc-wrong { background: linear-gradient(135deg, #2b111c, #170d18); border-color: rgba(244,63,94,0.45); }
-    .tc-wrong .tool-pill { background: #e11d48; color: #fff; }
-    .tc-model { background: linear-gradient(135deg, #3b28cc, #1d4ed8); border-color: rgba(96,165,250,0.45); }
-    .tc-model .tool-pill { background: rgba(15,23,42,0.55); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.2); }
-    .tc-doubt { background: linear-gradient(135deg, #16224a, #0e162e); justify-content: center; padding: 15px; font-weight: 900; font-size: 15px; }
-    .tc-perf { background: linear-gradient(135deg, #0d2b2a, #0b1824); border-color: rgba(16,185,129,0.45); }
-    .tc-perf .tool-pill { background: #059669; color: #ecfdf5; }
-
-    .focus-quote { margin-top: 8px; padding: 8px 4px 18px; color: #64748b; }
-    .focus-quote .big { font-size: 20px; font-weight: 800; line-height: 1.35; }
-    .focus-quote .by { margin-top: 8px; font-size: 13px; color: #94a3b8; }
-
-    .ch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .back-btn { background: #172554; color: #fde047; border: 1px solid #38bdf8; border-radius: 11px; padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
-    .ch-card { background: #121a2e; border: 1px solid #263452; border-radius: 18px; padding: 16px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 14px; }
-    .ch-title { font-size: 18px; font-weight: 900; color: #f8fafc; line-height: 1.35; }
-    .ch-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .act-btn { border-radius: 12px; padding: 10px 8px; font-size: 12px; font-weight: 800; cursor: pointer; color: #fff; border: 1px solid transparent; }
-    .act-quiz { background: #5b46e8; border-color: #818cf8; }
-    .act-notes { background: #059669; border-color: #34d399; }
-    .act-dl { background: #0f3b52; border-color: #38bdf8; color: #bae6fd; }
-    .act-map { background: #3b1d5e; border-color: #c084fc; color: #f3e8ff; }
-
-    /* Test UI */
-    .test-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .test-timer { background: #0b1020; border: 1px solid #263452; border-radius: 999px; padding: 6px 12px; font-weight: 900; font-size: 13px; color: #e2e8f0; }
-    .q-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
-    .q-num { min-width: 36px; height: 34px; border-radius: 10px; border: 1px solid #2a3b61; background: #0b1020; color: #cbd5e1; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-    .q-num.curr { border-color: #f43f5e; box-shadow: 0 0 0 1px #f43f5e; color: #fff; }
-    .q-num.ans { background: #14532d; border-color: #22c55e; color: #dcfce7; }
-    .q-num.rev { background: #4c1d95; border-color: #a855f7; color: #f3e8ff; }
-    .q-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; font-weight: 800; }
-    .q-chip { background: #172554; color: #93c5fd; border-radius: 999px; padding: 4px 10px; }
-    .q-text { font-size: 17px; font-weight: 900; color: #f8fafc; margin-bottom: 12px; line-height: 1.45; }
-    .opt-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #0b1020; border: 1px solid #263452; border-radius: 14px; padding: 12px 14px; color: #f8fafc; font-size: 15px; font-weight: 700; margin-bottom: 9px; cursor: pointer; text-align: left; }
-    .opt-btn.picked { border-color: #6366f1; background: #17224b; }
-    .test-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-
-    .dp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-    .dp-tab { border: 1px solid #2c3e66; background: #0d1526; color: #cbd5e1; border-radius: 999px; padding: 10px 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .dp-tab.active { background: #6366f1; border-color: #818cf8; color: #fff; }
-    .dp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-    .dp-choice { background: #0d1526; border: 2px solid #263452; border-radius: 16px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #e2e8f0; font-size: 12px; font-weight: 800; }
-    .dp-choice.active { border-color: #38bdf8; background: #11223d; }
-    .dp-choice img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; }
-
-    .mini-input, .mini-area { width: 100%; background: #0b1020; color: #f8fafc; border: 1px solid #263452; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
-    .pdf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #0b1020; border: 1px solid #1e2d4a; margin-bottom: 8px; }
-
-    .dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 10px 10px; pointer-events: none; }
-    .dock-bar { position: relative; pointer-events: auto; max-width: 560px; margin: 0 auto; background: #0d1526; border: 1px solid #1e2d4a; border-radius: 22px; display: grid; grid-template-columns: 1fr 1fr 90px 1fr 1fr; align-items: center; padding: 8px 6px; }
-    .dock-btn { background: transparent; border: 1px solid transparent; color: #94a3b8; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; border-radius: 16px; }
-    .dock-btn .ico { font-size: 20px; line-height: 1; }
-    .dock-btn.active { background: #132c45; border-color: rgba(56,189,248,0.4); color: #38bdf8; }
-    .dock-power-slot { position: relative; display: flex; justify-content: center; align-items: center; }
-    .dock-power-btn { position: relative; top: -26px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b 65%, #d97706 100%); color: #fff; font-size: 11px; font-weight: 900; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .hidden { display: none !important; }
+    :root { --bg:#080d1a; --card:#11192e; --border:#243252; --text:#f1f5f9; --muted:#94a3b8; --accent:#6d4aff; --pill:#eab308; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; padding-bottom:92px; }
+    .mm-header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:#0b1224; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .mm-brand { display:flex; align-items:center; gap:12px; }
+    .mm-brand img { width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid #f59e0b; }
+    .mm-title { font-size:20px; font-weight:700; line-height:1.15; }
+    .mm-sub { font-size:13px; color:var(--muted); margin-top:2px; }
+    .mm-refresh { background:var(--accent); color:#fff; border:none; border-radius:12px; padding:10px 18px; font-weight:600; cursor:pointer; }
+    .wrap { max-width:960px; margin:18px auto; padding:0 14px; }
+    .panel { background:#0c1428; border:1px solid var(--border); border-radius:20px; padding:18px; }
+    .panel-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .panel-top h2 { font-size:20px; }
+    .home-btn { background:#0e2240; color:#60a5fa; border:1px solid #2563eb; border-radius:12px; padding:8px 14px; font-weight:600; cursor:pointer; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+    .sub-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:18px; cursor:pointer; transition:transform .15s,border-color .15s; }
+    .sub-card:hover { transform:translateY(-2px); border-color:#4f46e5; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .icon { font-size:28px; }
+    .badge { background:var(--pill); color:#111827; font-weight:800; font-size:13px; padding:5px 12px; border-radius:999px; }
+    .sub-name { font-size:20px; font-weight:700; margin-bottom:8px; }
+    .sub-meta { color:#cbd5e1; font-size:14px; margin-bottom:14px; }
+    .bar { height:5px; background:#1e293b; border-radius:999px; overflow:hidden; }
+    .bar > i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#3b82f6,#a855f7); }
+    .nav { position:fixed; bottom:0; left:0; right:0; background:#0b1224; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 6px; z-index:20; }
+    .nav button { background:none; border:none; color:var(--muted); font-size:12px; cursor:pointer; padding:6px 4px; }
+    .nav button.active { color:#60a5fa; font-weight:700; }
   </style>
 </head>
 <body>
   <header class="mm-header">
-    <div class="mm-top-row">
-      <div class="mm-brand">
-        <div class="mm-badge">
-          <img src="./logo.png" alt="Mind Master Logo" onerror="this.style.display='none'; this.parentElement.textContent='MM';" />
-        </div>
-        <div style="min-width:0;">
-          <div class="mm-title">Mind Master</div>
-          <div class="mm-sub">Class 12 Arts • Focus Engine</div>
-        </div>
-      </div>
-      <div class="mm-right">
-        <button type="button" class="mm-icon-btn" onclick="hardRefresh()" title="Refresh">↻</button>
-        <button type="button" class="mm-avatar-btn" onclick="openProfileDp()" title="DP Badlein">
-          <img id="headerDpImg" alt="Student DP" />
-        </button>
+    <div class="mm-brand">
+      <img id="appLogo" src="logo.png" alt="Mind Master" onerror="this.onerror=null;this.style.display='none';" />
+      <div>
+        <div class="mm-title">Mind Master</div>
+        <div class="mm-sub">Class 12 Arts • Bihar Board</div>
       </div>
     </div>
-
-    <div class="mm-stats-row">
-      <button type="button" class="mm-pill" onclick="openPanel('Study')">☰</button>
-      <button type="button" class="mm-pill" onclick="openPanel('Focus Mode')">☀️</button>
-      <button type="button" class="mm-pill" onclick="openPanel('Streak')">🔥 <span id="streakVal">0</span></button>
-      <button type="button" class="mm-pill mm-pill-xp" onclick="openPanel('XP Rank')">⚡ <span id="xpVal">0</span></button>
-      <button type="button" class="mm-pill mm-pill-coin" onclick="openPanel('Coins')">₹ <span id="coinVal">0</span></button>
-      <button type="button" class="mm-pill mm-pill-bell" onclick="openPanel('Alerts')">🔔</button>
-    </div>
-
-    <div class="mm-student-strip">
-      <span>Student:</span>
-      <strong>SUMAN ROY (12th Arts)</strong>
-    </div>
+    <button class="mm-refresh" id="refreshBtn" type="button">Refresh</button>
   </header>
 
   <main class="wrap">
-    <section id="subjectsView">
-      <div class="sec-title">APNA SUBJECT CHUNEIN</div>
-      <div class="sub-grid">
-        <button type="button" class="sub-card bg-his" onclick="openSubject('History')"><span class="sub-ico">🏛️</span><span>History</span></button>
-        <button type="button" class="sub-card bg-geo" onclick="openSubject('Geography')"><span class="sub-ico">🌍</span><span>Geography</span></button>
-        <button type="button" class="sub-card bg-pol" onclick="openSubject('Political Science')"><span class="sub-ico">⚖️</span><span>Political Science</span></button>
-        <button type="button" class="sub-card bg-hin" onclick="openSubject('Hindi')"><span class="sub-ico">📖</span><span>Hindi</span></button>
-        <button type="button" class="sub-card bg-eng" onclick="openSubject('English')"><span class="sub-ico">📝</span><span>English</span></button>
-        <button type="button" class="sub-card bg-hom" onclick="openSubject('Home Science')"><span class="sub-ico">🏠</span><span>Home Science</span></button>
+    <section class="panel" id="studyView">
+      <div class="panel-top">
+        <h2>Study Tracker</h2>
+        <button class="home-btn" id="homeBtn" type="button">← Home</button>
       </div>
-
-      <div class="home-extras">
-        <button type="button" class="tool-card tc-wrong" onclick="openHomeTool('wrong')">
-          <div class="tool-left"><span class="tool-ico">📓</span><div><div class="tool-title">Wrong Question Copy (12th)</div><div class="tool-sub" id="wrongSubText">Aaj: 0 galat • Is saptah: 0 galat</div></div></div>
-          <span class="tool-pill" id="wrongPill">0 hal karein</span>
-        </button>
-        <button type="button" class="tool-card tc-model" onclick="openHomeTool('model')">
-          <div class="tool-left"><span class="tool-ico">📄</span><div><div class="tool-title">Model Paper</div><div class="tool-sub">Admin PDF Catalog • Offline Save</div></div></div>
-          <span class="tool-pill" id="modelPill">0 PDF →</span>
-        </button>
-        <button type="button" class="tool-card tc-doubt" onclick="openHomeTool('doubt')">💬 Ask a Doubt (Live Forum)</button>
-        <button type="button" class="tool-card tc-perf" onclick="openHomeTool('perf')">
-          <div class="tool-left"><span class="tool-ico">📈</span><div><div class="tool-title">Performance</div><div class="tool-sub">Score, satikata aur apni pragati dekhein</div></div></div>
-          <span class="tool-pill">Open →</span>
-        </button>
-        <div class="focus-quote"><div class="big">Padhlo chahe kahi se,<br>Manzil milegi yahi se...</div><div class="by">❤️ From Mind Master</div></div>
-      </div>
+      <div class="grid" id="subjectGrid"></div>
     </section>
-
-    <section id="chaptersView" class="hidden">
-      <div class="ch-head">
-        <div id="activeSubTitle" style="font-size:18px;font-weight:900;color:#facc15;"></div>
-        <button type="button" class="back-btn" onclick="showSubjects()">← Subjects</button>
-      </div>
-      <div id="chaptersContainer"></div>
-    </section>
-
-    <section id="panelView" class="card hidden"></section>
   </main>
 
-  <div class="dock-wrap">
-    <nav class="dock-bar">
-      <button type="button" class="dock-btn active" onclick="setActiveTab(this, 'Home')"><span class="ico">🏠</span><span>Home</span></button>
-      <button type="button" class="dock-btn" onclick="setActiveTab(this, 'Study')"><span class="ico">📚</span><span>Study</span></button>
-      <div class="dock-power-slot"><button type="button" class="dock-power-btn" onclick="openPanel('Power Mode')"><span style="font-size:22px;line-height:1;">⚡</span><span>Power</span></button></div>
-      <button type="button" class="dock-btn" onclick="setActiveTab(this, 'Downloads')"><span class="ico">⬇️</span><span>Downloads</span></button>
-      <button type="button" class="dock-btn" onclick="setActiveTab(this, 'XP Rank')"><span class="ico">🏆</span><span>XP Rank</span></button>
-    </nav>
-  </div>
+  <nav class="nav">
+    <button type="button" data-tab="home">Home</button>
+    <button type="button" class="active" data-tab="study">Study</button>
+    <button type="button" data-tab="power">Power</button>
+    <button type="button" data-tab="downloads">Downloads</button>
+    <button type="button" data-tab="rank">XP Rank</button>
+  </nav>
 
-  <!-- External MCQ file (if present in repo) -->
-  <script src="./history-ch1-mcqs.js" onerror="void(0)"></script>
+  <script src="questions.js"></script>
   <script>
-    const makeAvatar = (bg, shirt, hair, skin, extra = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${bg}"/><circle cx="60" cy="50" r="21" fill="${skin}"/><path d="M37 46c0-18 11-28 23-28s23 10 23 28c-5-7-12-10-23-10s-18 3-23 10z" fill="${hair}"/><circle cx="52" cy="50" r="2.5" fill="#111827"/><circle cx="68" cy="50" r="2.5" fill="#111827"/><path d="M53 60q7 5 14 0" stroke="#7c3f2a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M25 118c3-24 16-36 35-36s32 12 35 36z" fill="${shirt}"/>${extra}</svg>`;
-    const BOYS_DPS = [
-      { id: "b-hoodie", name: "स्कॉलर हुडी", svg: makeAvatar("#1f3a52", "#f59e0b", "#1f2937", "#d9a07b") },
-      { id: "b-headband", name: "हेडबैंड हीरो", svg: makeAvatar("#1f3a52", "#2563eb", "#7c4a2d", "#f3c5a2", `<rect x="38" y="34" width="44" height="8" rx="4" fill="#38bdf8"/>`) },
-      { id: "b-earbud", name: "ईयरबड स्टाइल", svg: makeAvatar("#1f3a52", "#4b79a1", "#6b442a", "#f4c9a8") },
-      { id: "b-blazer", name: "ब्लेज़र टॉपर", svg: makeAvatar("#1f3a52", "#1e3a5f", "#111827", "#f2c4a0") }
-    ];
-    const GIRLS_DPS = [
-      { id: "g-choti", name: "चोटी स्कॉलर", svg: makeAvatar("#2b3650", "#10b981", "#4b3022", "#f6ccb0") },
-      { id: "g-pony", name: "पोनीटेल", svg: makeAvatar("#2b3650", "#6366f1", "#4b3022", "#f6ccb0") },
-      { id: "g-flower", name: "फ़्लावर", svg: makeAvatar("#2b3650", "#64748b", "#3b2316", "#f6ccb0") }
-    ];
-    const ALL_DPS = [...BOYS_DPS, ...GIRLS_DPS];
-    const svgToUrl = (svg) => "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-
     const SUBJECT_CHAPTERS = {
-      "History": ["1. ईंटें, मनके तथा अस्थियाँ", "2. राजा, किसान और नगर", "3. बंधुत्व, जाति तथा वर्ग"],
-      "Geography": ["1. मानव भूगोल – प्रकृति एवं विषय क्षेत्र", "2. विश्व जनसंख्या"],
-      "Political Science": ["1. शीतयुद्ध का दौर"],
-      "Hindi": ["1. बातचीत"],
-      "English": ["1. Indian Civilization and Culture"],
-      "Home Science": ["1. कार्य, आजीविका तथा जीविका"]
+      History: Array.from({ length: 15 }, (_, i) => `Chapter ${i + 1}`),
+      Geography: Array.from({ length: 5 }, (_, i) => `Chapter ${i + 1}`),
+      "Political Science": Array.from({ length: 4 }, (_, i) => `Chapter ${i + 1}`),
+      Hindi: Array.from({ length: 4 }, (_, i) => `Chapter ${i + 1}`),
+      English: Array.from({ length: 3 }, (_, i) => `Chapter ${i + 1}`),
+      "Home Science": Array.from({ length: 2 }, (_, i) => `Chapter ${i + 1}`)
     };
 
-    const subjectsView = document.getElementById("subjectsView");
-    const chaptersView = document.getElementById("chaptersView");
-    const panelView = document.getElementById("panelView");
-    const chaptersContainer = document.getElementById("chaptersContainer");
-    const STORE_KEY = "mm_tools_v3";
-    const ADMIN_PIN = "2026";
-    const ADMIN_KEY = "mm_admin_v1";
-    const isAdmin = () => sessionStorage.getItem(ADMIN_KEY) === "1";
+    const SUBJECT_CARDS = [
+      { key: "History", icon: "🏛️", qs: 1500 },
+      { key: "Geography", icon: "🌍", qs: 2200 },
+      { key: "Political Science", icon: "⚖️", qs: 90 },
+      { key: "Hindi", icon: "📖", qs: 145 },
+      { key: "English", icon: "📝", qs: 270 },
+      { key: "Home Science", icon: "🏠", qs: 1600 }
+    ];
 
-    let dpTab = "boys";
-    let catalogPapers = [];
-    let testState = null;
-    let timerId = null;
-
-    const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-    const todayKey = () => new Date().toISOString().slice(0, 10);
-
-    const loadData = () => {
-      try {
-        const p = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-        return {
-          wrong: p.wrong || [], doubts: p.doubts || [], papers: p.papers || [],
-          xp: Number(p.xp) || 0, coins: Number(p.coins) || 0, streak: Number(p.streak) || 0,
-          dpId: ALL_DPS.some((c) => c.id === p.dpId) ? p.dpId : "b-earbud",
-          lastScore: p.lastScore || null
-        };
-      } catch {
-        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0, dpId: "b-earbud", lastScore: null };
-      }
-    };
-    const saveData = (d) => { localStorage.setItem(STORE_KEY, JSON.stringify(d)); syncHomeCounters(); };
-
-    function syncHomeCounters() {
-      const d = loadData();
-      document.getElementById("wrongPill").textContent = `${d.wrong.filter((x) => !x.solved).length} hal karein`;
-      document.getElementById("wrongSubText").textContent = `Aaj: ${d.wrong.filter((x) => x.date === todayKey()).length} galat • Is saptah: ${d.wrong.length} galat`;
-      document.getElementById("modelPill").textContent = `${catalogPapers.length + d.papers.length} PDF →`;
-      document.getElementById("xpVal").textContent = String(d.xp);
-      document.getElementById("coinVal").textContent = String(d.coins);
-      document.getElementById("streakVal").textContent = String(d.streak);
-      const dp = ALL_DPS.find((c) => c.id === d.dpId) || BOYS_DPS[2];
-      document.getElementById("headerDpImg").src = svgToUrl(dp.svg);
-    }
-
-    function openProfileDp(tab) {
-      if (tab === "boys" || tab === "girls") dpTab = tab;
-      subjectsView.classList.add("hidden"); chaptersView.classList.add("hidden"); panelView.classList.remove("hidden");
-      const d = loadData();
-      const list = dpTab === "girls" ? GIRLS_DPS : BOYS_DPS;
-      panelView.innerHTML = `
-        <div class="ch-head"><strong style="font-size:18px;">अपना कैरेक्टर चुनें</strong><button type="button" class="back-btn" onclick="showSubjects()">✕</button></div>
-        <div class="dp-tabs">
-          <button type="button" class="dp-tab ${dpTab === "boys" ? "active" : ""}" onclick="openProfileDp('boys')">👦 लड़के (Boys)</button>
-          <button type="button" class="dp-tab ${dpTab === "girls" ? "active" : ""}" onclick="openProfileDp('girls')">👧 लड़कियाँ (Girls)</button>
-        </div>
-        <div class="dp-grid">${list.map((c) => `<button type="button" class="dp-choice ${d.dpId === c.id ? "active" : ""}" onclick="selectDp('${c.id}')"><img src="${svgToUrl(c.svg)}" alt="${escHtml(c.name)}" /><span>${escHtml(c.name)}</span></button>`).join("")}</div>
-      `;
-    }
-    function selectDp(id) { const d = loadData(); d.dpId = id; saveData(d); openProfileDp(dpTab); }
-
-    function showSubjects() {
-      clearInterval(timerId);
-      panelView.classList.add("hidden"); chaptersView.classList.add("hidden"); subjectsView.classList.remove("hidden");
-      syncHomeCounters();
-    }
-
-    function openSubject(name) {
-      const list = SUBJECT_CHAPTERS[name] || [];
-      subjectsView.classList.add("hidden"); panelView.classList.add("hidden"); chaptersView.classList.remove("hidden");
-      document.getElementById("activeSubTitle").textContent = `${name} (${list.length})`;
-      chaptersContainer.innerHTML = list.map((ch) => `
-        <article class="ch-card">
-          <div class="ch-title">${escHtml(ch)}</div>
-          <div class="ch-actions">
-            <button type="button" class="act-btn act-quiz" onclick="startChapterQuiz('${encodeURIComponent(name)}','${encodeURIComponent(ch)}')">Quiz</button>
-            <button type="button" class="act-btn act-notes" onclick="openInfo('${encodeURIComponent(name)}','${encodeURIComponent(ch)}','Notes')">Notes</button>
-            <button type="button" class="act-btn act-dl" onclick="this.textContent='✓ Saved'">Save</button>
-            <button type="button" class="act-btn act-map" onclick="openInfo('${encodeURIComponent(name)}','${encodeURIComponent(ch)}','Mind Map')">Map</button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function openInfo(subEnc, chEnc, mode) {
-      panelView.classList.remove("hidden");
-      panelView.innerHTML = `<div class="ch-head"><strong>${escHtml(mode)} • ${escHtml(decodeURIComponent(subEnc))}</strong><button type="button" class="back-btn" onclick="panelView.classList.add('hidden')">Band</button></div><div>${escHtml(decodeURIComponent(chEnc))}</div>`;
-    }
-
-    function getMcqs(sub, ch) {
-      if (sub === "History" && ch.startsWith("1.") && Array.isArray(window.HISTORY_CH1_MCQS) && window.HISTORY_CH1_MCQS.length) {
-        return window.HISTORY_CH1_MCQS;
-      }
-      return [];
-    }
-
-    function startChapterQuiz(subEnc, chEnc) {
-      const sub = decodeURIComponent(subEnc);
-      const ch = decodeURIComponent(chEnc);
-      const qs = getMcqs(sub, ch);
-      subjectsView.classList.add("hidden"); chaptersView.classList.add("hidden"); panelView.classList.remove("hidden");
-
-      if (!qs.length) {
-        panelView.innerHTML = `<div class="ch-head"><strong>${escHtml(sub)} • ${escHtml(ch)}</strong><button type="button" class="back-btn" onclick="openSubject('${subEnc}')">← Chapters</button></div><div>Is chapter ka MCQ abhi add nahi hua hai. History Chapter 1 mein 100 objective ready hain.</div>`;
-        return;
-      }
-
-      testState = { sub, ch, qs, idx: 0, answers: {}, review: {}, secLeft: qs.length * 30 };
-      clearInterval(timerId);
-      timerId = setInterval(() => {
-        if (!testState) return;
-        testState.secLeft -= 1;
-        if (testState.secLeft <= 0) { submitTest(); return; }
-        const el = document.getElementById("testTimerEl");
-        if (el) el.textContent = formatSec(testState.secLeft);
-      }, 1000);
-      renderTest();
-    }
-
-    const formatSec = (s) => {
-      const h = String(Math.floor(s / 3600)).padStart(2, "0");
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-      const sec = String(s % 60).padStart(2, "0");
-      return `${h}:${m}:${sec}`;
-    };
-
-    function renderTest() {
-      const st = testState;
-      const item = st.qs[st.idx];
-      const totalMarks = st.qs.reduce((a, b) => a + (Number(b.marks) || 1), 0);
-      const strip = st.qs.map((q, i) => {
-        const cls = ["q-num"];
-        if (i === st.idx) cls.push("curr");
-        else if (st.review[i]) cls.push("rev");
-        else if (st.answers[i] !== undefined) cls.push("ans");
-        return `<button type="button" class="${cls.join(" ")}" onclick="jumpQ(${i})">${i + 1}</button>`;
-      }).join("");
-
-      const opts = item.options.map((opt, idx) => {
-        const optNum = idx + 1;
-        const picked = st.answers[st.idx] === optNum ? "picked" : "";
-        return `<button type="button" class="opt-btn ${picked}" onclick="pickOpt(${optNum})"><span>${optNum} | ${escHtml(opt)}</span><span>${picked ? "●" : "○"}</span></button>`;
-      }).join("");
-
-      panelView.innerHTML = `
-        <div class="test-top">
-          <div><div class="test-timer" id="testTimerEl">${formatSec(st.secLeft)}</div><div class="sub">${escHtml(st.sub)} • ${escHtml(st.ch)}</div></div>
-          <button type="button" class="act-btn act-quiz" onclick="submitTest()">Submit Test</button>
-        </div>
-        <div class="q-strip">${strip}</div>
-        <div class="q-meta">
-          <span class="q-chip">Q ${st.idx + 1} / ${st.qs.length}</span>
-          <span class="q-chip">Marks: +${item.marks || 1} / Total ${totalMarks}</span>
-          <span class="q-chip">${escHtml(item.tag || "VVI • 2027")}</span>
-        </div>
-        <div class="q-text">${escHtml(item.question)}</div>
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:#cbd5e1;">
-          <input type="checkbox" ${st.review[st.idx] ? "checked" : ""} onchange="toggleReview()" /> Mark for Review
-        </label>
-        ${opts}
-        <div class="test-nav">
-          <button type="button" class="back-btn" onclick="jumpQ(${Math.max(0, st.idx - 1)})">Previous</button>
-          <button type="button" class="act-btn act-quiz" onclick="jumpQ(${Math.min(st.qs.length - 1, st.idx + 1)})">Save & Next</button>
-        </div>
-      `;
-    }
-
-    function jumpQ(i) { testState.idx = i; renderTest(); }
-    function pickOpt(optNum) { testState.answers[testState.idx] = optNum; renderTest(); }
-    function toggleReview() { testState.review[testState.idx] = !testState.review[testState.idx]; }
-
-    function submitTest() {
-      clearInterval(timerId);
-      const st = testState;
-      let score = 0, correct = 0, wrongCount = 0;
-      const d = loadData();
-      st.qs.forEach((q, i) => {
-        const picked = st.answers[i];
-        if (picked === undefined) return;
-        if (picked === q.ans) { score += (Number(q.marks) || 1); correct += 1; }
-        else { wrongCount += 1; d.wrong.unshift({ text: q.question, solved: false, date: todayKey() }); }
-      });
-      d.xp += score;
-      d.lastScore = { score, total: st.qs.length, correct, wrongCount };
-      saveData(d);
-      panelView.innerHTML = `
-        <div class="ch-head"><strong style="color:#34d399;">Test Result</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div>
-        <div style="font-size:22px;font-weight:900;margin-bottom:8px;">Score: ${score} / ${st.qs.length}</div>
-        <div>Sahi: <strong>${correct}</strong> • Galat: <strong>${wrongCount}</strong> • XP Added: <strong>+${score}</strong></div>
-      `;
-    }
-
-    function openHomeTool(type) {
-      subjectsView.classList.add("hidden"); chaptersView.classList.add("hidden"); panelView.classList.remove("hidden");
-      const d = loadData();
-      if (type === "model") {
-        const rows = [...catalogPapers, ...d.papers];
-        panelView.innerHTML = `
-          <div class="ch-head"><strong style="color:#93c5fd;">Model Paper Catalog</strong><div style="display:flex;gap:6px;"><button type="button" class="back-btn" onclick="toggleAdmin()">${isAdmin() ? "Admin ON" : "Admin Lock"}</button><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div></div>
-          <div class="sub" style="margin-bottom:10px;">${isAdmin() ? "Admin Mode ON (PIN 2026)" : "Students sirf dekh sakte hain."}</div>
-          ${rows.length ? rows.map((p) => `<div class="pdf-row"><div><strong>${escHtml(p.title)}</strong><div class="sub">${escHtml(p.subject || "")}</div></div>${p.url ? `<a class="back-btn" style="text-decoration:none;" href="${escHtml(p.url)}" target="_blank">Open</a>` : ""}</div>`).join("") : '<div class="sub">Abhi 0 PDF hai.</div>'}
+    function renderSubjects() {
+      const grid = document.getElementById("subjectGrid");
+      grid.innerHTML = SUBJECT_CARDS.map((s) => {
+        const chCount = (SUBJECT_CHAPTERS[s.key] || []).length;
+        const extra = (s.key === "History" && Array.isArray(window.HISTORY_CH1_MCQS))
+          ? ` • Ch1 Ready (${window.HISTORY_CH1_MCQS.length} Qs)`
+          : "";
+        return `
+          <article class="sub-card" data-sub="${s.key}">
+            <div class="card-top">
+              <span class="icon">${s.icon}</span>
+              <span class="badge">${chCount} Ch</span>
+            </div>
+            <div class="sub-name">${s.key}</div>
+            <div class="sub-meta">${s.qs} Qs • Start Now${extra}</div>
+            <div class="bar"><i style="width:0%"></i></div>
+          </article>
         `;
-      } else if (type === "perf") {
-        const ls = d.lastScore;
-        panelView.innerHTML = `<div class="ch-head"><strong style="color:#34d399;">Performance</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div>Total XP: <strong>${d.xp}</strong></div><div>Last Test: <strong>${ls ? `${ls.score} / ${ls.total}` : "0 / 0"}</strong></div>`;
-      } else {
-        panelView.innerHTML = `<div class="ch-head"><strong>${type === "wrong" ? "Wrong Question Copy" : "Ask a Doubt"}</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div>Items: <strong>${type === "wrong" ? d.wrong.length : d.doubts.length}</strong></div>`;
-      }
+      }).join("");
     }
 
-    function toggleAdmin() {
-      if (isAdmin()) { sessionStorage.removeItem(ADMIN_KEY); return openHomeTool("model"); }
-      if (prompt("Admin PIN daalo:") === ADMIN_PIN) { sessionStorage.setItem(ADMIN_KEY, "1"); openHomeTool("model"); }
-    }
-
-    function openPanel(name) {
-      if (name === "Study") return openSubject("History");
-      subjectsView.classList.add("hidden"); chaptersView.classList.add("hidden"); panelView.classList.remove("hidden");
-      panelView.innerHTML = `<div class="ch-head"><strong>${escHtml(name)}</strong><button type="button" class="back-btn" onclick="showSubjects()">Band</button></div><div>${escHtml(name)} ready hai.</div>`;
-    }
-
-    function setActiveTab(el, name) {
-      document.querySelectorAll(".dock-btn").forEach((b) => b.classList.remove("active"));
-      if (el) el.classList.add("active");
-      if (name === "Home") return showSubjects();
-      return openPanel(name);
-    }
-
-    async function hardRefresh() {
-      if ("serviceWorker" in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); }
-      location.reload();
-    }
-
-    (async () => {
-      try {
-        const res = await fetch("./papers.json?v=" + Date.now(), { cache: "no-store" });
-        if (res.ok) catalogPapers = await res.json();
-      } catch {}
-      syncHomeCounters();
-    })();
+    document.getElementById("refreshBtn").addEventListener("click", () => location.reload());
+    document.getElementById("homeBtn").addEventListener("click", () => renderSubjects());
+    renderSubjects();
   </script>
 </body>
 </html>
