@@ -1,437 +1,297 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mini Master — History All Chapters</title>
-  <meta name="theme-color" content="#070b16" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    html, body { background: #070b16; color: #f8fafc; min-height: 100vh; padding-bottom: 118px; -webkit-tap-highlight-color: transparent; }
-
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: #0b1020; border-bottom: 1px solid #1e293b;
-      position: sticky; top: 0; z-index: 40;
-    }
-    .top-left { display: flex; align-items: center; gap: 10px; }
-    .logo-ring {
-      width: 44px; height: 44px; border-radius: 50%; padding: 2px;
-      background: linear-gradient(135deg, #2563eb, #f59e0b);
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .logo-core {
-      width: 100%; height: 100%; border-radius: 50%; background: #0b1020;
-      display: grid; place-items: center; font-weight: 900; font-size: 13px; color: #fde047;
-    }
-    .brand-txt { font-size: 19px; font-weight: 900; color: #facc15; line-height: 1.05; }
-    .brand-sub { font-size: 11px; color: #94a3b8; font-weight: 600; margin-top: 2px; }
-    .top-right { display: flex; align-items: center; gap: 8px; }
-    .round-ico {
-      width: 34px; height: 34px; border-radius: 50%; background: #141c31;
-      border: 1px solid #334155; color: #e2e8f0; display: grid; place-items: center; cursor: pointer;
-    }
-    .avatar-top {
-      width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #60a5fa, #3b82f6);
-      border: 2px solid #93c5fd; color: #070b16; font-weight: 900; display: grid; place-items: center; cursor: pointer;
-    }
-
-    .wrap { max-width: 560px; margin: 0 auto; padding: 10px 12px 24px; display: flex; flex-direction: column; gap: 11px; }
-
-    .mini-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .menu-sq {
-      width: 42px; height: 38px; border-radius: 10px; background: #141c31;
-      border: 1px solid #334155; color: #f8fafc; font-size: 17px; cursor: pointer;
-    }
-    .pills-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      background: #121a2e; border: 1px solid #2b3a5c; color: #f8fafc;
-      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .pill.xp { border-color: #3b82f6; color: #93c5fd; }
-    .pill.coin { border-color: #eab308; color: #fde047; }
-
-    .school-bar {
-      background: #10182c; border: 1px solid #24324d; border-radius: 14px;
-      padding: 10px 13px; font-size: 12px; color: #cbd5e1; font-weight: 700;
-    }
-    .school-bar strong { color: #f8fafc; }
-
-    .top-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .promo-card {
-      border-radius: 18px; padding: 14px 12px; text-align: center; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.14);
-    }
-    .promo-pyq { background: linear-gradient(155deg, #2d2419, #11182c); border-color: #b45309; }
-    .promo-ai { background: linear-gradient(155deg, #1e1b4b, #11182c); border-color: #6366f1; }
-    .cal-badge {
-      display: inline-block; width: 42px; border-radius: 8px; overflow: hidden;
-      background: #f8fafc; color: #0f172a; font-weight: 900; margin-bottom: 6px;
-    }
-    .cal-top { background: #dc2626; color: #fff; font-size: 9px; padding: 2px 0; }
-    .cal-num { font-size: 15px; padding: 2px 0; }
-    .promo-title { font-size: 16px; font-weight: 900; color: #f8fafc; }
-    .promo-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
-    .promo-tag { display: inline-block; margin-top: 8px; border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 800; }
-    .tag-ok { background: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #6ee7b7; }
-    .tag-ai { background: #4f46e5; color: #fff; }
-
-    .ch-card {
-      background: #10182c; border: 1px solid #24324d; border-radius: 18px;
-      padding: 15px 14px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .ch-title { font-size: 18px; font-weight: 900; color: #f8fafc; line-height: 1.3; }
-    .ch-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .ch-btn {
-      border: none; border-radius: 11px; padding: 10px 6px; font-size: 12px; font-weight: 800;
-      cursor: pointer; color: #fff; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
-    }
-    .btn-quiz { background: #5b46e8; }
-    .btn-notes { background: #059669; }
-    .btn-qs-done { background: #047857; border: 1px solid #34d399; color: #a7f3d0; }
-    .btn-dl { background: #0f5f73; color: #bae6fd; }
-    .btn-map { background: #8b2f8c; color: #fbcfe8; }
-
-    .test-panel {
-      background: #0d1324; border: 1.5px solid #d4af37; border-radius: 18px; padding: 14px;
-    }
-    .test-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .timer-box {
-      background: #121b33; border: 1px solid #334155; color: #e2e8f0;
-      border-radius: 12px; padding: 9px 12px; font-size: 14px; font-weight: 800; flex: 1;
-    }
-    .test-sub { font-size: 13px; color: #818cf8; font-weight: 800; margin-top: 6px; line-height: 1.35; }
-    .submit-btn {
-      background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff;
-      border: none; border-radius: 12px; padding: 11px 16px; font-size: 13px; font-weight: 900;
-      cursor: pointer; line-height: 1.15; white-space: nowrap;
-    }
-    .palette { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
-    .palette::-webkit-scrollbar { display: none; }
-    .pal-btn {
-      min-width: 38px; height: 34px; border-radius: 9px; border: 1px solid #334155;
-      background: #11182c; color: #cbd5e1; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
-    }
-    .pal-btn.ans { background: rgba(34,197,94,0.18); border-color: #22c55e; color: #86efac; }
-    .pal-btn.rev { background: rgba(250,204,21,0.18); border-color: #facc15; color: #fde047; }
-    .pal-btn.cur { border: 2px solid #ef4444; color: #fff; }
-
-    .meta-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .meta-badge { background: #4f46e5; color: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 900; }
-    .meta-pill { background: #141e38; border: 1px solid #334155; color: #e2e8f0; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
-    .q-text { font-size: 17px; font-weight: 800; line-height: 1.45; margin-bottom: 12px; }
-    .review-lbl {
-      display: flex; align-items: center; justify-content: center; gap: 9px;
-      font-size: 13px; font-weight: 800; color: #e2e8f0; margin-bottom: 14px; cursor: pointer;
-    }
-    .review-lbl input { width: 18px; height: 18px; accent-color: #f8fafc; }
-
-    .opt-card {
-      width: 100%; background: #0a1020; border: 1.5px solid #263452; color: #f8fafc;
-      border-radius: 14px; padding: 14px 15px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 15px; font-weight: 700; cursor: pointer; text-align: left;
-    }
-    .opt-card.sel { border-color: #818cf8; background: rgba(99,102,241,0.18); }
-    .opt-left { display: flex; align-items: center; gap: 10px; }
-    .opt-idx { color: #94a3b8; font-weight: 900; min-width: 16px; }
-    .opt-sep { color: #334155; }
-    .radio-ring {
-      width: 22px; height: 22px; border-radius: 50%; border: 2px solid #94a3b8; flex-shrink: 0;
-      display: grid; place-items: center;
-    }
-    .opt-card.sel .radio-ring { border-color: #818cf8; }
-    .opt-card.sel .radio-ring::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #818cf8; }
-
-    .nav-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 10px; margin-top: 8px; }
-    .btn-prev { background: #141c31; border: 1px solid #334155; color: #cbd5e1; border-radius: 13px; padding: 13px; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-next { background: linear-gradient(135deg, #6366f1, #7c3aed); border: none; color: #fff; border-radius: 13px; padding: 13px; font-size: 14px; font-weight: 900; cursor: pointer; }
-
-    .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .res-box { background: #0a1020; border: 1px solid #334155; border-radius: 12px; padding: 12px 8px; text-align: center; font-weight: 800; }
-    .note-box { background: #111a30; border: 1px solid #24324d; border-radius: 13px; padding: 13px; font-size: 13px; line-height: 1.65; color: #e2e8f0; }
-    .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .map-node { background: #14213d; border: 1px solid #38bdf8; border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 800; color: #e0f2fe; }
-    .close-btn { background: #172554; color: #fde047; border: 1px solid #d4af37; border-radius: 9px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
-
-    .dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 8px 8px; pointer-events: none; }
-    .dock-bar {
-      position: relative; pointer-events: auto; background: #0d1220; border: 1px solid #1e293b;
-      border-radius: 20px; display: grid; grid-template-columns: 1fr 1fr 84px 1fr 1fr;
-      align-items: center; padding: 6px 4px 8px; box-shadow: 0 -6px 24px rgba(0,0,0,0.55);
-    }
-    .dock-btn { background: none; border: none; color: #94a3b8; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 14px; }
-    .dock-btn.active { color: #38bdf8; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); }
-    .dock-power-slot { position: relative; display: flex; justify-content: center; align-items: center; }
-    .dock-power-btn {
-      position: relative; top: -22px; width: 72px; height: 72px; border-radius: 50%;
-      border: 3px solid #fde047; background: radial-gradient(circle at 35% 25%, #fde047, #f59e0b 62%, #d97706 100%);
-      color: #fff; font-size: 11px; font-weight: 900; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 0 0 5px #070b16, 0 0 22px rgba(250,204,21,0.65);
-    }
-    .dock-power-ico { font-size: 24px; line-height: 1; }
-    .hidden { display: none !important; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Master Quiz</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2ff;
+ color:#172033;
+}
+header{
+ background:#4338ca;
+ color:white;
+ padding:20px;
+ text-align:center;
+ font-size:26px;
+ font-weight:bold;
+}
+main{
+ max-width:600px;
+ margin:20px auto;
+ padding:16px;
+}
+.card{
+ background:white;
+ border-radius:18px;
+ padding:20px;
+ box-shadow:0 4px 15px #0002;
+}
+h2{font-size:20px;line-height:1.5}
+.meta{
+ display:flex;
+ justify-content:space-between;
+ font-size:14px;
+ color:#4338ca;
+ font-weight:bold;
+}
+.track{
+ height:9px;
+ background:#ddd;
+ border-radius:20px;
+ margin:14px 0;
+ overflow:hidden;
+}
+#progress{
+ height:100%;
+ background:#4338ca;
+ width:0%;
+}
+button{
+ font-family:inherit;
+ font-size:17px;
+ cursor:pointer;
+ border:0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:14px;
+ margin:10px 0;
+ border:2px solid #c7d2fe;
+ border-radius:12px;
+ background:#f8faff;
+ color:#172033;
+}
+.correct{
+ background:#dcfce7;
+ border-color:#16a34a;
+ color:#166534;
+}
+.wrong{
+ background:#fee2e2;
+ border-color:#dc2626;
+ color:#991b1b;
+}
+.option:disabled{opacity:1}
+#next,#restart{
+ width:100%;
+ background:#4338ca;
+ color:white;
+ padding:14px;
+ border-radius:12px;
+ margin-top:15px;
+}
+#feedback{font-weight:bold;min-height:24px}
+#result{text-align:center}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="top-left">
-      <div class="logo-ring"><div class="logo-core">MM</div></div>
-      <div>
-        <div class="brand-txt">Mini Master</div>
-        <div class="brand-sub">Class 12 Arts • History (15 Chapters)</div>
-      </div>
-    </div>
-    <div class="top-right">
-      <button type="button" class="round-ico" id="reloadBtn" title="रीफ़्रेश">↻</button>
-      <div class="avatar-top" title="SUMAN ROY">S</div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <div class="mini-strip">
-      <button type="button" class="menu-sq" id="homeBtn" title="होम">☰</button>
-      <div class="pills-row">
-        <button type="button" class="pill">☀️</button>
-        <button type="button" class="pill">🔥 4</button>
-        <button type="button" class="pill xp">⚡ <span id="xpVal">1511</span></button>
-        <button type="button" class="pill coin">🪙 10</button>
-        <button type="button" class="pill">🔔</button>
-      </div>
-    </div>
-
-    <div class="school-bar">
-      <strong>SUMAN ROY</strong> • 12वीं कला • बोर्ड परीक्षा अभ्यास (अध्याय 1–15)
-    </div>
-
-    <div class="top-cards">
-      <div class="promo-card promo-pyq" id="pyqCard">
-        <div class="cal-badge"><div class="cal-top">PYQ</div><div class="cal-num">17</div></div>
-        <div class="promo-title">आज के PYQ</div>
-        <div class="promo-sub">15 असली प्रश्न</div>
-        <span class="promo-tag tag-ok">✓ Verified</span>
-      </div>
-      <div class="promo-card promo-ai" id="aiCard">
-        <div style="font-size:24px;margin-bottom:4px;">✨</div>
-        <div class="promo-title">AI Practice</div>
-        <div class="promo-sub">10 नए सवाल</div>
-        <span class="promo-tag tag-ai">Mini Master AI</span>
-      </div>
-    </div>
-
-    <section class="test-panel hidden" id="testPanel"></section>
-    <div id="chaptersList" class="wrap" style="padding:0;"></div>
-  </main>
-
-  <div class="dock-wrap">
-    <nav class="dock-bar">
-      <button type="button" class="dock-btn" id="navHome"><span>🏠</span>Home</button>
-      <button type="button" class="dock-btn active" id="navStudy"><span>📚</span>Study</button>
-      <div class="dock-power-slot">
-        <button type="button" class="dock-power-btn" id="navPower"><span class="dock-power-ico">⚡</span><span>Power</span></button>
-      </div>
-      <button type="button" class="dock-btn" id="navDownloads"><span>⬇️</span>Downloads</button>
-      <button type="button" class="dock-btn" id="navRank"><span>🏆</span>XP Rank</button>
-    </nav>
-  </div>
-
-  <script>
-    const CHAPTERS = [
-      { title: "ईंटें, मनके तथा अस्थियाँ", focus: "हड़प्पा सभ्यता, नगर नियोजन, मुहरें", q: "हड़प्पा सभ्यता की खोज किस वर्ष हुई थी?", opts: ["1919", "1921", "1924", "1930"], ans: 1 },
-      { title: "राजा, किसान और नगर", focus: "मौर्य साम्राज्य, अभिलेख, आहत सिक्के", q: "अशोक के अभिलेखों को सर्वप्रथम किसने पढ़ा था?", opts: ["जॉन मार्शल", "जेम्स प्रिंसेप", "दयाराम साहनी", "कनिंघम"], ans: 1 },
-      { title: "बंधुत्व, जाति तथा वर्ग", focus: "महाभारत, धर्मसूत्र, गोत्र व्यवस्था", q: "महाभारत का समालोचनात्मक संस्करण किसके नेतृत्व में तैयार हुआ?", opts: ["वी. एस. सुथाणकर", "आर. एस. शर्मा", "रोमिला थापर", "बी. बी. लाल"], ans: 0 },
-      { title: "विचारक, विश्वास और इमारतें", focus: "बौद्ध धर्म, साँची स्तूप, जैन परंपरा", q: "साँची का स्तूप किस राज्य में स्थित है?", opts: ["बिहार", "मध्य प्रदेश", "उत्तर प्रदेश", "राजस्थान"], ans: 1 },
-      { title: "यात्रियों के नज़रिये", focus: "अल-बिरूनी, इब्न बतूता, बर्नियर", q: "'किताब-उल-हिंद' के लेखक कौन थे?", opts: ["इब्न बतूता", "अल-बिरूनी", "फ़्रांस्वा बर्नियर", "मार्को पोलो"], ans: 1 },
-      { title: "भक्ति-सूफी परंपराएँ", focus: "कबीर, मीरा, चिश्ती सिलसिला", q: "ख्वाजा मोइनुद्दीन चिश्ती की दरगाह कहाँ है?", opts: ["दिल्ली", "अजमेर", "आगरा", "लाहौर"], ans: 1 },
-      { title: "एक साम्राज्य की राजधानी: विजयनगर", focus: "कृष्णदेव राय, हम्पी, अमरनायक प्रणाली", q: "विजयनगर साम्राज्य की स्थापना कब हुई थी?", opts: ["1336 ई.", "1526 ई.", "1565 ई.", "1600 ई."], ans: 0 },
-      { title: "किसान, ज़मींदार और राज्य", focus: "आइन-ए-अकबरी, मुग़ल भू-राजस्व", q: "'आइन-ए-अकबरी' किसने लिखी थी?", opts: ["बदायूनी", "अबुल फ़ज़ल", "फ़ैज़ी", "जहाँगीर"], ans: 1 },
-      { title: "शासक और इतिवृत्त", focus: "मुग़ल दरबार, पांडुलिपियाँ, बादशाहनामा", q: "'बादशाहनामा' किस शासक से संबंधित है?", opts: ["अकबर", "शाहजहाँ", "औरंगज़ेब", "बाबर"], ans: 1 },
-      { title: "उपनिवेशवाद और देहात", focus: "स्थायी बंदोबस्त, संथाल विद्रोह, दक्कन", q: "स्थायी बंदोबस्त किस वर्ष लागू किया गया था?", opts: ["1757", "1793", "1813", "1857"], ans: 1 },
-      { title: "विद्रोही और राज्य", focus: "1857 की क्रांति, मेरठ, अवध", q: "1857 का विद्रोह कहाँ से शुरू हुआ था?", opts: ["कानपुर", "मेरठ", "झांसी", "पटना"], ans: 1 },
-      { title: "औपनिवेशिक शहर", focus: "मद्रास, बंबई, कलकत्ता, हिल स्टेशन", q: "भारत में पहली जनगणना का प्रयास किस दशक में हुआ?", opts: ["1850 के दशक", "1870 के दशक", "1900 के दशक", "1920 के दशक"], ans: 1 },
-      { title: "महात्मा गांधी और राष्ट्रीय आंदोलन", focus: "असहयोग, सविनय अवज्ञा, भारत छोड़ो", q: "असहयोग आंदोलन किस वर्ष शुरू हुआ था?", opts: ["1919", "1920", "1930", "1942"], ans: 1 },
-      { title: "विभाजन को समझना", focus: "1947 विभाजन, शरणार्थी, मौखिक इतिहास", q: "भारतीय स्वतंत्रता अधिनियम किस वर्ष पारित हुआ?", opts: ["1945", "1946", "1947", "1950"], ans: 2 },
-      { title: "संविधान का निर्माण", focus: "संविधान सभा, उद्देश्य प्रस्ताव, अधिकार", q: "संविधान सभा के अध्यक्ष कौन थे?", opts: ["डॉ. भीमराव आंबेडकर", "डॉ. राजेंद्र प्रसाद", "जवाहरलाल नेहरू", "सरदार पटेल"], ans: 1 }
-    ];
-
-    const listEl = document.getElementById("chaptersList");
-    listEl.innerHTML = CHAPTERS.map((ch, idx) => {
-      const num = idx + 1;
-      const thirdBtn = num === 1
-        ? `<button type="button" class="ch-btn btn-qs-done" data-act="qs" data-ch="${idx}">✓ 100 Qs</button>`
-        : `<button type="button" class="ch-btn btn-dl" data-act="dl" data-ch="${idx}">⬇ Download</button>`;
-      return `
-        <article class="ch-card">
-          <div class="ch-title">${num}. ${ch.title}</div>
-          <div class="ch-btns">
-            <button type="button" class="ch-btn btn-quiz" data-act="quiz" data-ch="${idx}">Play Quiz</button>
-            <button type="button" class="ch-btn btn-notes" data-act="notes" data-ch="${idx}">Read Notes</button>
-            ${thirdBtn}
-            <button type="button" class="ch-btn btn-map" data-act="map" data-ch="${idx}">Mind Map</button>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    const testPanel = document.getElementById("testPanel");
-    let xp = 1511, qList = [], answers = [], reviews = [], qIdx = 0, secLeft = 60, timerId = null, activeLabel = "";
-
-    function fmtTime(s) {
-      const h = String(Math.floor(s / 3600)).padStart(2, "0");
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-      const r = String(s % 60).padStart(2, "0");
-      return `${h}:${m}:${r}`;
-    }
-
-    function buildChapterQs(chObj, num, count) {
-      const arr = [];
-      for (let i = 0; i < count; i++) {
-        if (i === 0) arr.push({ q: chObj.q, opts: chObj.opts, ans: chObj.ans });
-        else {
-          arr.push({
-            q: `अध्याय ${num} (${chObj.title}) — प्रश्न ${i + 1}: ${chObj.focus} से संबंधित सही तथ्य चुनें।`,
-            opts: [chObj.focus, "आधुनिक शेयर बाज़ार", "मौसम उपग्रह", "मोबाइल हार्डवेयर"],
-            ans: 0
-          });
-        }
-      }
-      return arr;
-    }
-
-    function openTest(chIdx, count, customLabel) {
-      clearInterval(timerId);
-      const chObj = CHAPTERS[chIdx] || CHAPTERS[0];
-      activeLabel = customLabel || `${chIdx + 1}. ${chObj.title}`;
-      qList = buildChapterQs(chObj, chIdx + 1, count);
-      answers = new Array(qList.length).fill(null);
-      reviews = new Array(qList.length).fill(false);
-      qIdx = 0;
-      secLeft = Math.min(3600, Math.max(60, qList.length * 30));
-      testPanel.classList.remove("hidden");
-      renderTest();
-      testPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-      timerId = setInterval(() => {
-        secLeft = Math.max(0, secLeft - 1);
-        const el = document.getElementById("timerTxt");
-        if (el) el.textContent = fmtTime(secLeft);
-        if (secLeft === 0) submitTest();
-      }, 1000);
-    }
-
-    function renderTest() {
-      const item = qList[qIdx];
-      const pal = qList.map((_, i) => {
-        const cls = ["pal-btn", i === qIdx ? "cur" : "", reviews[i] ? "rev" : (answers[i] !== null ? "ans" : "")].filter(Boolean).join(" ");
-        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
-      }).join("");
-
-      testPanel.innerHTML = `
-        <div class="test-head">
-          <div class="timer-box">
-            <div>🕒 <span id="timerTxt">${fmtTime(secLeft)}</span></div>
-            <div class="test-sub">12_History • ${activeLabel}</div>
-          </div>
-          <button type="button" class="submit-btn" id="submitTestBtn">Submit<br>Test</button>
-        </div>
-        <div class="palette">${pal}</div>
-        <div class="meta-row">
-          <span class="meta-badge">${qIdx + 1}</span>
-          <span class="meta-pill">Marks: +1 0</span>
-          <span class="meta-pill">Type: Single</span>
-        </div>
-        <div class="q-text">${item.q}</div>
-        <label class="review-lbl">
-          <input type="checkbox" id="revChk" ${reviews[qIdx] ? "checked" : ""} />
-          <span>Mark for Review</span>
-        </label>
-        ${item.opts.map((opt, i) => `
-          <button type="button" class="opt-card ${answers[qIdx] === i ? "sel" : ""}" data-pick="${i}">
-            <span class="opt-left"><span class="opt-idx">${i + 1}</span><span class="opt-sep">|</span><span>${opt}</span></span>
-            <span class="radio-ring"></span>
-          </button>
-        `).join("")}
-        <div class="nav-grid">
-          <button type="button" class="btn-prev" id="prevBtn" ${qIdx === 0 ? "disabled" : ""}>Previous</button>
-          <button type="button" class="btn-next" id="nextBtn">${qIdx + 1 < qList.length ? "Save & Next" : "Save & Finish"}</button>
-        </div>
-      `;
-    }
-
-    function submitTest() {
-      clearInterval(timerId);
-      let ok = 0, no = 0, sk = 0;
-      qList.forEach((q, i) => {
-        if (answers[i] === null) sk++;
-        else if (answers[i] === q.ans) ok++;
-        else no++;
-      });
-      xp += ok * 10;
-      document.getElementById("xpVal").textContent = xp;
-      testPanel.innerHTML = `
-        <div class="test-head">
-          <div class="timer-box">अंतिम परिणाम • ${activeLabel}</div>
-          <button type="button" class="close-btn" id="closeTestBtn">बंद करें</button>
-        </div>
-        <div class="res-grid">
-          <div class="res-box" style="border-color:#22c55e;color:#86efac;">${ok}<br><small>सही</small></div>
-          <div class="res-box" style="border-color:#ef4444;color:#fca5a5;">${no}<br><small>ग़लत</small></div>
-          <div class="res-box" style="border-color:#facc15;color:#fde047;">${sk}<br><small>छोड़े</small></div>
-        </div>
-        <div class="note-box">जुड़े अंक: +${ok * 10} XP • कुल XP: ${xp}</div>
-      `;
-    }
-
-    testPanel.addEventListener("change", (e) => {
-      if (e.target.id === "revChk") { reviews[qIdx] = e.target.checked; renderTest(); }
-    });
-    testPanel.addEventListener("click", (e) => {
-      const jump = e.target.closest("[data-jump]");
-      if (jump) { qIdx = Number(jump.dataset.jump); return renderTest(); }
-      const pick = e.target.closest("[data-pick]");
-      if (pick) { answers[qIdx] = Number(pick.dataset.pick); return renderTest(); }
-      if (e.target.id === "prevBtn" && qIdx > 0) { qIdx--; return renderTest(); }
-      if (e.target.id === "nextBtn") { if (qIdx + 1 < qList.length) { qIdx++; return renderTest(); } return submitTest(); }
-      if (e.target.id === "submitTestBtn") return submitTest();
-      if (e.target.id === "closeTestBtn") return testPanel.classList.add("hidden");
-    });
-
-    listEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".ch-btn");
-      if (!btn) return;
-      const idx = Number(btn.dataset.ch);
-      const chObj = CHAPTERS[idx];
-      const label = `${idx + 1}. ${chObj.title}`;
-      const act = btn.dataset.act;
-
-      if (act === "quiz") openTest(idx, 10, label);
-      else if (act === "qs") openTest(idx, 100, `${label} (100 Qs)`);
-      else if (act === "notes") {
-        clearInterval(timerId);
-        testPanel.classList.remove("hidden");
-        testPanel.innerHTML = `<div class="test-head"><div class="timer-box">Notes • ${label}</div><button type="button" class="close-btn" id="closeTestBtn">बंद करें</button></div><div class="note-box"><strong>मुख्य बिंदु:</strong> ${chObj.focus}<br>• 1-अंक व 5-अंक के संभावित बोर्ड प्रश्न<br>• त्वरित रिवीज़न सारांश</div>`;
-      } else if (act === "dl") {
-        btn.textContent = "✓ Saved";
-      } else if (act === "map") {
-        clearInterval(timerId);
-        testPanel.classList.remove("hidden");
-        testPanel.innerHTML = `<div class="test-head"><div class="timer-box">Mind Map • ${label}</div><button type="button" class="close-btn" id="closeTestBtn">बंद करें</button></div><div class="map-grid"><div class="map-node">${chObj.title}</div><div class="map-node">${chObj.focus}</div><div class="map-node">तिथियाँ व स्रोत</div><div class="map-node">VVI बोर्ड प्रश्न</div></div>`;
-      }
-    });
-
-    document.getElementById("pyqCard").onclick = () => openTest(0, 15, "आज के PYQ (15 प्रश्न)");
-    document.getElementById("aiCard").onclick = () => openTest(12, 10, "AI Practice (10 सवाल)");
-    document.getElementById("reloadBtn").onclick = () => location.reload();
-    document.getElementById("homeBtn").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
-    document.getElementById("navHome").onclick = () => { if (history.length > 1) history.back(); else location.href = "./index.html"; };
-    document.getElementById("navStudy").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
-    document.getElementById("navPower").onclick = () => openTest(0, 6, "Power Mode");
-    document.getElementById("navDownloads").onclick = () => openTest(0, 10, "Offline Pack");
-    document.getElementById("navRank").onclick = () => {
-      clearInterval(timerId);
-      testPanel.classList.remove("hidden");
-      testPanel.innerHTML = `<div class="test-head"><div class="timer-box">XP Rank</div><button type="button" class="close-btn" id="closeTestBtn">बंद करें</button></div><div class="note-box">#1 SUMAN ROY — ${xp} XP</div>`;
-    };
-  </script>
+<header>🧠 MIND MASTER QUIZ</header>
+<main>
+<div class="card" id="quiz">
+<div>कक्षा 12 | इतिहास | अध्याय 1</div>
+<h2>ईंटें, मनके तथा अस्थियाँ</h2>
+<div class="meta">
+<span id="number"></span>
+<span id="score"></span>
+</div>
+<div class="track"><div id="progress"></div></div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="next" disabled>अगला प्रश्न ➜</button>
+</div>
+<div class="card" id="result" hidden>
+<h2>🎉 टेस्ट पूरा हुआ!</h2>
+<h1 id="finalScore"></h1>
+<p id="details"></p>
+<button id="restart">फिर से टेस्ट दें</button>
+</div>
+</main>
+<script>
+// प्रत्येक पंक्ति में प्रश्न और चार विकल्प हैं।
+// पहला विकल्प सही उत्तर है।
+const data = `
+हड़प्पा सभ्यता किस युग की सभ्यता थी?|कांस्य युग|लौह युग|पुरापाषाण युग|नवपाषाण युग
+परिपक्व हड़प्पा सभ्यता का काल क्या था?|2600-1900 ईसा पूर्व|1500-1000 ईसा पूर्व|600-300 ईसा पूर्व|1000-500 ईसा पूर्व
+हड़प्पा की खोज किस वर्ष हुई?|1921|1922|1931|1947
+मोहनजोदड़ो की खोज किस वर्ष हुई?|1922|1921|1925|1935
+हड़प्पा की खोज किसने की?|दयाराम साहनी|राखालदास बनर्जी|जॉन मार्शल|अलेक्जेंडर कनिंघम
+मोहनजोदड़ो की खोज किसने की?|राखालदास बनर्जी|दयाराम साहनी|बी.बी. लाल|आर.एस. बिष्ट
+हड़प्पा किस नदी के किनारे स्थित था?|रावी|सिंधु|झेलम|सतलुज
+मोहनजोदड़ो किस नदी के निकट था?|सिंधु|रावी|गंगा|घग्घर
+कालीबंगा किस राज्य में है?|राजस्थान|गुजरात|पंजाब|हरियाणा
+लोथल किस राज्य में स्थित है?|गुजरात|राजस्थान|हरियाणा|बिहार
+धोलावीरा कहाँ स्थित है?|गुजरात|राजस्थान|पंजाब|उत्तर प्रदेश
+राखीगढ़ी किस राज्य में स्थित है?|हरियाणा|गुजरात|बिहार|महाराष्ट्र
+महान स्नानागार कहाँ मिला है?|मोहनजोदड़ो|हड़प्पा|लोथल|कालीबंगा
+जुते हुए खेत के साक्ष्य कहाँ मिले हैं?|कालीबंगा|मोहनजोदड़ो|हड़प्पा|धोलावीरा
+हड़प्पा सभ्यता का बंदरगाह किसे माना जाता है?|लोथल|हड़प्पा|राखीगढ़ी|कालीबंगा
+जल प्रबंधन के लिए कौन-सा हड़प्पाई स्थल प्रसिद्ध है?|धोलावीरा|हड़प्पा|चन्हूदड़ो|बनावली
+हड़प्पा लिपि की स्थिति क्या है?|अब तक अपठित|पूरी तरह पढ़ी गई|देवनागरी में लिखी|तमिल में लिखी
+हड़प्पा सभ्यता की मुहरें मुख्यतः किससे बनी थीं?|सेलखड़ी|लोहा|सोना|लकड़ी
+हड़प्पा सभ्यता में किस धातु का ज्ञान नहीं था?|लोहा|तांबा|सोना|चांदी
+कांसा किन धातुओं का मिश्रण है?|तांबा और टिन|लोहा और सोना|चांदी और सीसा|तांबा और लोहा
+हड़प्पा सभ्यता के लोग किस फसल से परिचित थे?|कपास|चाय|कॉफी|तंबाकू
+हड़प्पाई ईंटों का सामान्य अनुपात क्या था?|1:2:4|1:3:5|2:3:4|1:1:2
+हड़प्पा सभ्यता की लिपि सामान्यतः किस दिशा में लिखी जाती थी?|दाएँ से बाएँ|बाएँ से दाएँ|ऊपर से नीचे|नीचे से ऊपर
+मोहनजोदड़ो का अर्थ क्या है?|मृतकों का टीला|जीवितों का नगर|सुनहरा नगर|पर्वतीय नगर
+कांस्य की नर्तकी की मूर्ति कहाँ मिली?|मोहनजोदड़ो|लोथल|कालीबंगा|बनावली
+नर्तकी की प्रसिद्ध मूर्ति किस धातु की है?|कांसा|लोहा|सोना|चांदी
+मेसोपोटामिया के अभिलेखों में हड़प्पाई क्षेत्र को क्या कहा गया?|मेलुहा|मगन|दिलमुन|अक्काद
+मेसोपोटामिया वर्तमान में मुख्यतः किस देश में है?|इराक|भारत|चीन|मिस्र
+हड़प्पा सभ्यता की मुहरों पर सबसे अधिक कौन-सा पशु दिखाई देता है?|एक सींग वाला पशु|घोड़ा|ऊँट|शेर
+हड़प्पा सभ्यता के नगरों की प्रमुख विशेषता क्या थी?|सुनियोजित नगर व्यवस्था|रेल व्यवस्था|लौह उद्योग|कागज निर्माण
+मोहनजोदड़ो वर्तमान में किस देश में है?|पाकिस्तान|भारत|नेपाल|अफगानिस्तान
+हड़प्पा वर्तमान में किस देश में है?|पाकिस्तान|भारत|बांग्लादेश|ईरान
+हड़प्पा सभ्यता की खोज की औपचारिक घोषणा किसने की?|जॉन मार्शल|दयाराम साहनी|अलेक्जेंडर कनिंघम|आर.एस. बिष्ट
+हड़प्पा सभ्यता की घोषणा किस वर्ष की गई?|1924|1905|1947|1950
+हड़प्पा सभ्यता का प्रमुख आर्थिक आधार क्या था?|कृषि|केवल शिकार|औद्योगिक मशीनें|केवल पशु शिकार
+हड़प्पा सभ्यता में अनाज पीसने के लिए क्या प्रयोग होता था?|पत्थर की चक्की|लोहे की मशीन|कागज|तांबे की तलवार
+हड़प्पा सभ्यता में बाट प्रायः किससे बनते थे?|पत्थर|कपड़ा|लकड़ी|कागज
+हड़प्पा सभ्यता में किस प्रकार के आभूषण बनते थे?|मनके|प्लास्टिक के कंगन|कांच की घड़ियाँ|लोहे के सिक्के
+हड़प्पा सभ्यता में मनका निर्माण का प्रसिद्ध स्थल कौन था?|चन्हूदड़ो|हस्तिनापुर|पाटलिपुत्र|कौशांबी
+चन्हूदड़ो वर्तमान में किस प्रांत में है?|सिंध|पंजाब|गुजरात|हरियाणा
+हड़प्पा सभ्यता में शंख उद्योग के साक्ष्य कहाँ मिले?|नागेश्वर|हड़प्पा|राखीगढ़ी|कालीबंगा
+हड़प्पा सभ्यता के लोग किस पशु को पालते थे?|बैल|शेर|बाघ|गैंडा
+हड़प्पा सभ्यता में किस अनाज के साक्ष्य मिले हैं?|गेहूँ|कॉफी|तंबाकू|चाय
+हड़प्पा सभ्यता में किस अन्य अनाज की खेती होती थी?|जौ|कॉफी|तंबाकू|चाय
+हड़प्पा सभ्यता के लोग किस वाहन से परिचित थे?|बैलगाड़ी|रेलगाड़ी|मोटरगाड़ी|हवाई जहाज
+हड़प्पा सभ्यता में खिलौने प्रायः किससे बनते थे?|पकी मिट्टी|प्लास्टिक|कागज|लोहा
+हड़प्पा सभ्यता में मुहरों का एक संभावित उपयोग क्या था?|वस्तुओं की पहचान|समाचार छापना|बिजली बनाना|सिक्के ढालना
+हड़प्पा सभ्यता में जल निकासी की नालियाँ प्रायः कैसी थीं?|ढकी हुई|लकड़ी की|बिना ढलान की|केवल कच्ची मिट्टी की
+हड़प्पा सभ्यता में घरों के निर्माण में किसका प्रयोग हुआ?|पकी ईंटें|सीमेंट|लोहे की चादरें|प्लास्टिक
+हड़प्पा सभ्यता के नगरों का ऊँचा भाग क्या कहलाता है?|दुर्ग क्षेत्र|बाजार|ग्राम क्षेत्र|बंदरगाह
+हड़प्पा सभ्यता के नगरों का निचला भाग क्या कहलाता है?|निचला नगर|स्तूप|गुफा|पर्वत
+हड़प्पा सभ्यता की पहचान में किस वस्तु का विशेष योगदान था?|मुहरें|कागज|सिक्के|लोहे के औजार
+हड़प्पा सभ्यता में सिक्कों के बारे में क्या सही है?|प्रचलित सिक्कों के प्रमाण नहीं मिले|सोने के सिक्के बहुत मिले|चांदी के सिक्के मिले|कागजी मुद्रा मिली
+हड़प्पा सभ्यता में सोना किस कार्य में प्रयुक्त होता था?|आभूषण बनाने में|रेल बनाने में|कागज बनाने में|ईंट बनाने में
+हड़प्पा सभ्यता में कपास से क्या बनाया जाता था?|वस्त्र|मुहरें|ईंटें|पत्थर के बाट
+हड़प्पा सभ्यता में धोलावीरा किस द्वीप पर है?|खदिर बेट|दीव|माजुली|सालसेट
+धोलावीरा किस क्षेत्र में स्थित है?|कच्छ|मालवा|बुंदेलखंड|मगध
+हड़प्पा सभ्यता का स्थल कालीबंगा किस नदी के किनारे था?|घग्घर|गंगा|रावी|नर्मदा
+लोथल किस नदी तंत्र के निकट स्थित था?|भोगावा|गंगा|झेलम|चंबल
+हड़प्पा सभ्यता में शवों को सामान्यतः कैसे रखा जाता था?|दफनाया जाता था|नदियों में बहाया जाता था|पहाड़ पर छोड़ा जाता था|समुद्र में बहाया जाता था
+हड़प्पा के कब्रिस्तान R-37 का संबंध किससे है?|दफनाने की प्रथा|बंदरगाह|स्नानागार|मनका उद्योग
+हड़प्पा सभ्यता के अध्ययन का प्रमुख स्रोत क्या है?|पुरातात्त्विक अवशेष|आधुनिक समाचार पत्र|मुद्रित पुस्तकें|वीडियो
+पुरानी वस्तुओं के भौतिक अवशेषों का अध्ययन क्या कहलाता है?|पुरातत्त्व|भूगोल|समाजशास्त्र|अर्थशास्त्र
+हड़प्पा सभ्यता के प्रारंभिक चरण को क्या कहते हैं?|पूर्व हड़प्पा|उत्तर वैदिक|मौर्य काल|गुप्त काल
+परिपक्व हड़प्पा सभ्यता के बाद का चरण क्या कहलाता है?|उत्तर हड़प्पा|मौर्य काल|कुषाण काल|सल्तनत काल
+हड़प्पा सभ्यता का नगरीय पतन लगभग कब शुरू हुआ?|1900 ईसा पूर्व|600 ईसा पूर्व|320 ईसा पूर्व|1200 ईस्वी
+हड़प्पा सभ्यता के पतन का एक संभावित कारण क्या है?|पर्यावरणीय परिवर्तन|रेलवे का विकास|मुद्रण का विकास|भाप इंजन
+हड़प्पा सभ्यता के पतन का कारण कैसा माना जाता है?|अनेक संभावित कारण|केवल एक निश्चित कारण|केवल सिक्कों की कमी|केवल विदेशी व्यापार
+हड़प्पा सभ्यता के सबसे बड़े ज्ञात नगरों में कौन था?|मोहनजोदड़ो|आहड़|सारनाथ|तक्षशिला
+हड़प्पा सभ्यता के लोग किन क्षेत्रों से व्यापार करते थे?|मेसोपोटामिया|अमेरिका|ऑस्ट्रेलिया|जापान
+मगन का संबंध सामान्यतः किस क्षेत्र से माना जाता है?|ओमान|मिस्र|चीन|श्रीलंका
+दिलमुन का संबंध सामान्यतः किस क्षेत्र से माना जाता है?|बहरीन|नेपाल|तिब्बत|भूटान
+हड़प्पा सभ्यता में मिट्टी के बर्तन बनाने के लिए क्या उपयोग होता था?|कुम्हार का चाक|बिजली की मशीन|भाप इंजन|लोहे की प्रेस
+हड़प्पा सभ्यता के बर्तनों पर सामान्यतः किस रंग के चित्र मिलते हैं?|लाल सतह पर काले चित्र|नीली सतह पर सफेद चित्र|हरी सतह पर पीले चित्र|केवल सुनहरे चित्र
+हड़प्पा सभ्यता में प्रसिद्ध तथाकथित पुरोहित-राजा की मूर्ति कहाँ मिली?|मोहनजोदड़ो|कालीबंगा|लोथल|राखीगढ़ी
+पुरोहित-राजा की मूर्ति किस पदार्थ की बनी है?|सेलखड़ी|लोहा|सोना|लकड़ी
+क्या हड़प्पा सभ्यता के शासकों के नाम निश्चित रूप से ज्ञात हैं?|नहीं|हाँ|केवल दो नाम|केवल एक नाम
+हड़प्पा सभ्यता में अग्निकुंड जैसी संरचनाएँ कहाँ मिली हैं?|कालीबंगा|मोहनजोदड़ो|हड़प्पा|चन्हूदड़ो
+कालीबंगा नाम का अर्थ क्या है?|काली चूड़ियाँ|काला पर्वत|काली नदी|काला नगर
+हड़प्पा सभ्यता में ईंटों का मानकीकरण किसका संकेत है?|संगठित निर्माण व्यवस्था|कृषि का अभाव|लिपि का अभाव|व्यापार का अभाव
+हड़प्पा सभ्यता में मनके बनाने के लिए किस पत्थर का प्रयोग होता था?|कार्नेलियन|कोयला|चूना पत्थर ही|संगमरमर ही
+हड़प्पा सभ्यता के लोग किस खाड़ी के माध्यम से व्यापार करते थे?|फारस की खाड़ी|बंगाल की खाड़ी ही|हडसन की खाड़ी|मेक्सिको की खाड़ी
+हड़प्पा सभ्यता के लोग किस प्रकार का व्यापार करते थे?|स्थलीय और समुद्री|केवल हवाई|केवल रेल से|केवल डाक से
+हड़प्पा सभ्यता में शंख कहाँ से प्राप्त होते थे?|समुद्री तटों से|हिमालय की चोटियों से|रेगिस्तान से|जंगलों से
+हड़प्पा सभ्यता की मुहरों पर क्या अंकित होता था?|पशु और लिपि|देवनागरी और सिक्के|केवल संख्या|केवल फूल
+हड़प्पा सभ्यता के लोग किस प्रकार के आभूषण पहनते थे?|हार और कंगन|केवल लोहे के मुकुट|प्लास्टिक के हार|केवल कागज के हार
+हड़प्पा सभ्यता की नगर योजना में सड़कें प्रायः किस कोण पर मिलती थीं?|समकोण|45 डिग्री|30 डिग्री|60 डिग्री
+हड़प्पा सभ्यता में घरों का पानी कहाँ जाता था?|नालियों में|सड़कों के बीच ही|छतों पर|अनाज के भंडार में
+हड़प्पा सभ्यता में कब्रों से क्या प्राप्त होता है?|मृतकों के साथ रखी वस्तुएँ|रेल के डिब्बे|कागजी पुस्तकें|लोहे के सिक्के
+हड़प्पा सभ्यता में प्राचीन व्यापार के प्रमाण कहाँ से मिलते हैं?|मुहरों और वस्तुओं से|केवल आधुनिक नक्शों से|समाचार पत्रों से|टेलीविजन से
+हड़प्पा सभ्यता की लिपि में लगभग कितने चिह्न हैं?|375|50|1000|20
+हड़प्पा सभ्यता में धातु गलाने के लिए किसका उपयोग होता था?|भट्ठी|बिजली|डीजल इंजन|मोटर
+हड़प्पा सभ्यता के निवासी किस नदी घाटी से मुख्यतः जुड़े थे?|सिंधु घाटी|नील घाटी|ह्वांगहो घाटी|दजला घाटी
+हड़प्पा सभ्यता के विस्तार में कौन-सा स्थल जम्मू क्षेत्र में है?|मांडा|लोथल|कालीबंगा|धोलावीरा
+हड़प्पा सभ्यता का सुत्कागेंडोर किस क्षेत्र में है?|बलूचिस्तान|हरियाणा|गुजरात|बिहार
+हड़प्पा सभ्यता का दैमाबाद किस राज्य में है?|महाराष्ट्र|पंजाब|बिहार|राजस्थान
+हड़प्पा सभ्यता का अध्ययन इतिहास के किस भाग में होता है?|प्राचीन इतिहास|मध्यकालीन इतिहास|आधुनिक इतिहास|विश्वयुद्ध
+हड़प्पा सभ्यता के लोग किस कला में कुशल थे?|शिल्प निर्माण|रेल निर्माण|कागज निर्माण|मुद्रण कला
+हड़प्पा सभ्यता के लोग मिट्टी के बर्तन पकाने के लिए क्या प्रयोग करते थे?|आवां|कागज|लकड़ी का संदूक|पत्थर का बाट
+हड़प्पा सभ्यता के नगरों में कुओं का मुख्य उपयोग क्या था?|पानी प्राप्त करना|अनाज पीसना|मुहर बनाना|कपड़ा बुनना
+हड़प्पा सभ्यता की आर्थिक गतिविधियों में क्या शामिल था?|कृषि और शिल्प|केवल शिकार|केवल मछली पकड़ना|केवल पशुपालन
+हड़प्पा सभ्यता की सबसे प्रमुख विशेषता क्या थी?|नियोजित नगरीकरण|लौह उद्योग|मुद्रण कला|रेल यातायात
+हड़प्पा सभ्यता के अध्ययन में जॉन मार्शल का योगदान क्या था?|सभ्यता की घोषणा|लिपि को पूरी तरह पढ़ना|लोथल की खोज|वेदों की रचना
+हड़प्पा सभ्यता की खुदाई में किसका उपयोग किया जाता है?|पुरातात्त्विक विधियों का|केवल कल्पना का|केवल लोककथाओं का|केवल आधुनिक नक्शों का
+हड़प्पा सभ्यता के लोगों को किस श्रेणी में रखा जाता है?|प्रथम नगरीय सभ्यताओं में|आधुनिक औद्योगिक सभ्यताओं में|मध्यकालीन सभ्यताओं में|लौह युगीन यूरोपीय सभ्यताओं में
+`.trim().split("\n").map(line=>line.split("|"));
+let current=0;
+let marks=0;
+let answered=false;
+const $=id=>document.getElementById(id);
+function show(){
+ answered=false;
+ $("feedback").textContent="";
+ $("next").disabled=true;
+ $("next").textContent=current===data.length-1?"रिजल्ट देखें":"अगला प्रश्न ➜";
+ $("number").textContent=`प्रश्न ${current+1}/${data.length}`;
+ $("score").textContent=`स्कोर: ${marks}`;
+ $("progress").style.width=(current/data.length*100)+"%";
+ $("question").textContent=data[current][0];
+ $("options").innerHTML="";
+ const correct=data[current][1];
+ const choices=data[current].slice(1);
+ for(let i=choices.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [choices[i],choices[j]]=[choices[j],choices[i]];
+ }
+ choices.forEach((choice,i)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+i)+". "+choice;
+  btn.onclick=()=>{
+   if(answered)return;
+   answered=true;
+   const buttons=$("options").querySelectorAll("button");
+   buttons.forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.answer===correct)b.classList.add("correct");
+   });
+   if(choice===correct){
+    marks++;
+    $("feedback").textContent="✓ सही उत्तर!";
+    $("feedback").style.color="#16a34a";
+   }else{
+    btn.classList.add("wrong");
+    $("feedback").textContent="✗ गलत! सही उत्तर: "+correct;
+    $("feedback").style.color="#dc2626";
+   }
+   $("score").textContent="स्कोर: "+marks;
+   $("progress").style.width=((current+1)/data.length*100)+"%";
+   $("next").disabled=false;
+  };
+  btn.dataset.answer=choice;
+  $("options").appendChild(btn);
+ });
+}
+$("next").onclick=()=>{
+ if(!answered)return;
+ current++;
+ if(current<data.length){show();return;}
+ $("quiz").hidden=true;
+ $("result").hidden=false;
+ $("finalScore").textContent=marks+"/"+data.length;
+ $("details").textContent=
+ `सही: ${marks} | गलत: ${data.length-marks} | प्रतिशत: ${(marks/data.length*100).toFixed(0)}%`;
+};
+$("restart").onclick=()=>{
+ current=0;
+ marks=0;
+ $("result").hidden=true;
+ $("quiz").hidden=false;
+ show();
+};
+show();
+</script>
 </body>
 </html>
