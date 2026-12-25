@@ -1,31 +1,87 @@
-.study-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-
-.study-card {
-  background: #10182c;
-  border: 1px solid #263452;
-  border-radius: 18px;
+.subject-picker {
   padding: 14px;
+  background: #070d1c;
+}
+
+.subject-heading {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.subject-btn {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 22px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
   cursor: pointer;
   text-align: left;
-  color: #f8fafc;
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
-.study-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.study-ico { font-size: 22px; }
-.study-badge {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(250, 204, 21, 0.14);
-  color: #facc15;
-  border: 1px solid rgba(250, 204, 21, 0.35);
+.subject-btn:active {
+  transform: scale(0.98);
+  filter: brightness(1.08);
 }
 
-.study-title { font-size: 16px; font-weight: 900; }
-.study-sub { font-size: 12px; color: #94a3b8; }
-.study-bar { width: 100%; height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 4px; }
-.study-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #22c55e); }
+.sub-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.sub-history {
+  background: linear-gradient(135deg, #6d5dfc, #4338ca);
+  border: 1.5px solid #818cf8;
+}
+
+.sub-geography {
+  background: linear-gradient(135deg, #10b981, #047857);
+  border: 1.5px solid #34d399;
+}
+
+.sub-polsci {
+  background: linear-gradient(135deg, #f97316, #b45309);
+  border: 1.5px solid #fb923c;
+}
+
+.sub-hindi {
+  background: linear-gradient(135deg, #ec4899, #be185d);
+  border: 1.5px solid #f472b6;
+}
+
+.sub-english {
+  background: linear-gradient(135deg, #0ea5e9, #0369a1);
+  border: 1.5px solid #38bdf8;
+}
+
+.sub-homescience {
+  background: linear-gradient(135deg, #a855f7, #6b21a8);
+  border: 1.5px solid #c084fc;
+}
