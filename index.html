@@ -1,204 +1,413 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mind Master • Class 12 Arts • Bihar Board</title>
+  <title>Class 12 Quiz App Profile</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    html, body { background: #060b17; color: #f8fafc; min-height: 100vh; padding-bottom: 112px; }
-
-    .app-wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
-
-    .mm-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; background: #091022; border-bottom: 1px solid #162238;
-      position: sticky; top: 0; z-index: 20;
-    }
-    .mm-title { font-size: 20px; font-weight: 800; }
-    .mm-title span { color: #f59e0b; }
-    .mm-sub { font-size: 12px; color: #94a3b8; }
-    .mm-refresh {
-      background: #101b33; border: 1px solid #263554; color: #f8fafc;
-      border-radius: 12px; padding: 8px 14px; font-weight: 700; cursor: pointer;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .sec-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; font-size: 14px; font-weight: 700;
-    }
-    .sec-sub { color: #38bdf8; font-size: 12.5px; }
-
-    .subject-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .sub-card {
-      border-radius: 20px; padding: 16px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      border: 1.5px solid rgba(255,255,255,0.16);
-    }
-    .sub-top { display: flex; justify-content: space-between; align-items: center; }
-    .sub-ico { font-size: 26px; }
-    .ch-pill {
-      background: rgba(15,23,42,0.75); color: #38bdf8; font-size: 12px;
-      font-weight: 800; padding: 4px 10px; border-radius: 999px;
-    }
-    .sub-name { font-size: 19px; font-weight: 800; }
-    .sub-meta { font-size: 12.5px; color: #e2e8f0; opacity: 0.9; }
-    .sub-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
-    .bar { height: 5px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .bar > i { display: block; height: 100%; background: #f59e0b; }
-
-    .c-history { background: linear-gradient(145deg, #2b2118, #0f172a); border-color: #d97706; }
-    .c-geo { background: linear-gradient(145deg, #0c2f29, #0f172a); border-color: #10b981; }
-    .c-pol { background: linear-gradient(145deg, #1b1e4b, #0f172a); border-color: #6366f1; }
-    .c-hindi { background: linear-gradient(145deg, #3b1126, #0f172a); border-color: #ec4899; }
-    .c-eng { background: linear-gradient(145deg, #0c2a44, #0f172a); border-color: #0ea5e9; }
-    .c-hs { background: linear-gradient(145deg, #2d1447, #0f172a); border-color: #a855f7; }
-
-    .panel {
-      background: #0d1629; border: 1px solid #1e2d4a; border-radius: 18px; padding: 16px;
-    }
-    .chap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-    .chap-btn {
-      background: #111d36; border: 1px solid #26385c; color: #f8fafc;
-      padding: 12px; border-radius: 14px; font-weight: 700; text-align: left; cursor: pointer;
+    body {
+      background-color: #0b1120;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
     }
 
-    .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #0d1629;
-      border-top: 1px solid #1e2d4a; border-top-left-radius: 24px; border-top-right-radius: 24px;
-      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
-      padding: 8px 6px 12px; z-index: 30;
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: #0b1120;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 110px;
+      position: relative;
     }
-    .nav button {
-      background: none; border: none; color: #cbd5e1; font-size: 12px;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+
+    /* Top Header with Logo on Left */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 12px;
+      background: linear-gradient(180deg, #111827 0%, #0b1120 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .nav button.active { background: #102a43; color: #38bdf8; font-weight: 700; border-radius: 16px; }
-    .nav .power-btn {
-      position: relative; top: -22px; margin: 0 auto; width: 72px; height: 72px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fde047, #f59e0b 65%, #ea580c);
-      color: #fff; font-weight: 800; border: 3px solid #fff; justify-content: center;
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .user-info h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .user-info p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .xp-badge {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Subject Section */
+    .subjects-section {
+      padding: 20px 16px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .subject-card {
+      border-radius: 20px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: left;
+      color: #ffffff;
+    }
+
+    .subject-card:active {
+      transform: scale(0.96);
+    }
+
+    .subject-card:hover {
+      filter: brightness(1.06);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .subject-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Exact Card Gradients matching Screenshot 1 */
+    .card-history {
+      background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+    }
+
+    .card-geography {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    }
+
+    .card-political {
+      background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+    }
+
+    .card-hindi {
+      background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+    }
+
+    .card-english {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+    }
+
+    .card-homescience {
+      background: linear-gradient(135deg, #a855f7 0%, #6d28d9 100%);
+    }
+
+    /* Toast feedback when clicked */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Bottom Navigation Bar matching Screenshot 2 */
+    .bottom-nav-wrapper {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background-color: #0e1726;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+    }
+
+    /* Glowing orange top indicator bar above Home */
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 16px;
+      cursor: pointer;
+      color: #94a3b8;
+      text-decoration: none;
+      position: relative;
+      transition: all 0.2s ease;
+      background: transparent;
+      border: none;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .nav-item .nav-label {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-item.active {
+      background: rgba(14, 165, 233, 0.14);
+      color: #38bdf8;
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 14%;
+      right: 14%;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+    }
+
+    /* Center Floating Power Button */
+    .power-spacer {
+      width: 78px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .power-btn {
+      position: absolute;
+      bottom: 6px;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%);
+      border: 4px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.55), 0 8px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .power-btn:active {
+      transform: scale(0.93);
+    }
+
+    .power-btn .bolt {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .power-btn span {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
-  <header class="mm-header">
-    <div>
-      <div class="mm-title">Mind <span>Master</span></div>
-      <div class="mm-sub">Class 12 Arts • Bihar Board</div>
-    </div>
-    <button type="button" class="mm-refresh" id="refreshBtn">↻ Refresh</button>
-  </header>
 
-  <main class="app-wrap">
-    <!-- HOME VIEW: 6 Subject Cards yahan rahenge -->
-    <section class="view active" id="view-home">
-      <div class="sec-head">
-        <span>📚 सभी विषय चुनें</span>
-        <span class="sec-sub">Notes • Quiz • VVI</span>
-      </div>
-      <div class="subject-grid" id="homeSubjectGrid"></div>
-    </section>
-
-    <!-- STUDY VIEW: Subject cards nahi, sirf selected subject ke chapters -->
-    <section class="view" id="view-study">
-      <div class="panel">
-        <div class="sec-head">
-          <span id="studySubjectTitle">History</span>
-          <span class="sec-sub" id="studyChapterCount">15 Chapters</span>
+  <div class="app-container">
+    <!-- Header with Left Logo -->
+    <header class="header">
+      <div class="brand-left">
+        <div class="logo-circle">SR</div>
+        <div class="user-info">
+          <h2>Suman Roy</h2>
+          <p>Class 12 • Arts Quiz App</p>
         </div>
-        <div class="chap-list" id="chapterList"></div>
       </div>
-    </section>
+      <div class="xp-badge">⚡ 1,250 XP</div>
+    </header>
 
-    <section class="view" id="view-power">
-      <div class="panel">⚡ Power Mode • Quick Revision &amp; Marathon</div>
-    </section>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
 
-    <section class="view" id="view-downloads">
-      <div class="panel">⬇️ Downloads • Saved PDFs &amp; Offline Sets</div>
-    </section>
+    <!-- Subject Selection Grid -->
+    <main class="subjects-section">
+      <div class="section-title">APNA SUBJECT CHUNEIN</div>
 
-    <section class="view" id="view-rank">
-      <div class="panel">🏆 XP Rank • Bihar Board Arts Leaderboard</div>
-    </section>
-  </main>
+      <div class="subjects-grid">
+        <button class="subject-card card-history" onclick="openSubject('History')">
+          <div class="icon-box">🏛️</div>
+          <div class="subject-name">History</div>
+        </button>
 
-  <nav class="nav">
-    <button type="button" class="active" data-tab="home"><span>🏠</span><span>Home</span></button>
-    <button type="button" data-tab="study"><span>📚</span><span>Study</span></button>
-    <button type="button" class="power-btn" data-tab="power"><span>⚡</span><span>Power</span></button>
-    <button type="button" data-tab="downloads"><span>⬇️</span><span>Downloads</span></button>
-    <button type="button" data-tab="rank"><span>🏆</span><span>XP Rank</span></button>
-  </nav>
+        <button class="subject-card card-geography" onclick="openSubject('Geography')">
+          <div class="icon-box">🌍</div>
+          <div class="subject-name">Geography</div>
+        </button>
+
+        <button class="subject-card card-political" onclick="openSubject('Political Science')">
+          <div class="icon-box">⚖️</div>
+          <div class="subject-name">Political Science</div>
+        </button>
+
+        <button class="subject-card card-hindi" onclick="openSubject('Hindi')">
+          <div class="icon-box">📖</div>
+          <div class="subject-name">Hindi</div>
+        </button>
+
+        <button class="subject-card card-english" onclick="openSubject('English')">
+          <div class="icon-box">📝</div>
+          <div class="subject-name">English</div>
+        </button>
+
+        <button class="subject-card card-homescience" onclick="openSubject('Home Science')">
+          <div class="icon-box">🏠</div>
+          <div class="subject-name">Home Science</div>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav-wrapper">
+      <button class="nav-item active" onclick="setActiveTab(this, 'Home')">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+
+      <button class="nav-item" onclick="setActiveTab(this, 'Study')">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Study</span>
+      </button>
+
+      <div class="power-spacer">
+        <button class="power-btn" onclick="openSubject('Power Quiz Mode')">
+          <span class="bolt">⚡</span>
+          <span>Power</span>
+        </button>
+      </div>
+
+      <button class="nav-item" onclick="setActiveTab(this, 'Downloads')">
+        <span class="nav-icon">⬇️</span>
+        <span class="nav-label">Downloads</span>
+      </button>
+
+      <button class="nav-item" onclick="setActiveTab(this, 'XP Rank')">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">XP Rank</span>
+      </button>
+    </nav>
+  </div>
 
   <script>
-    const SUBJECTS = [
-      { key: "History", hi: "इतिहास", ico: "🏛️", ch: 15, qs: "1500 Qs", pct: "32% Active", w: "32%", cls: "c-history" },
-      { key: "Geography", hi: "भूगोल", ico: "🌍", ch: 22, qs: "2200 Qs", pct: "28% Active", w: "28%", cls: "c-geo" },
-      { key: "Political Sci.", hi: "राजनीति विज्ञान", ico: "⚖️", ch: 18, qs: "1800 Qs", pct: "40% Active", w: "40%", cls: "c-pol" },
-      { key: "Hindi", hi: "हिंदी", ico: "📖", ch: 29, qs: "145 Qs", pct: "60% Active", w: "60%", cls: "c-hindi" },
-      { key: "English", hi: "Rainbow + Story", ico: "📝", ch: 27, qs: "270 Qs", pct: "16% Active", w: "16%", cls: "c-eng" },
-      { key: "Home Science", hi: "गृह विज्ञान", ico: "🏠", ch: 16, qs: "1600 Qs", pct: "Start Now", w: "8%", cls: "c-hs" }
-    ];
-
-    let activeSubject = SUBJECTS[0];
-
-    function setTab(tab) {
-      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      document.getElementById("view-" + tab)?.classList.add("active");
-      document.querySelectorAll(".nav button").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tab && tab !== "power");
-      });
-      if (tab === "study") renderChapters(activeSubject);
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1800);
     }
 
-    function renderHomeSubjects() {
-      const grid = document.getElementById("homeSubjectGrid");
-      grid.innerHTML = SUBJECTS.map((s) => `
-        <article class="sub-card ${s.cls}" data-key="${s.key}">
-          <div class="sub-top">
-            <span class="sub-ico">${s.ico}</span>
-            <span class="ch-pill">${s.ch} Ch</span>
-          </div>
-          <div>
-            <div class="sub-name">${s.key}</div>
-            <div class="sub-meta">${s.hi} • ${s.qs}</div>
-          </div>
-          <div>
-            <div class="sub-foot"><span>${s.pct}</span><span>→</span></div>
-            <div class="bar"><i style="width:${s.w}"></i></div>
-          </div>
-        </article>
-      `).join("");
-
-      grid.querySelectorAll(".sub-card").forEach((card) => {
-        card.addEventListener("click", () => {
-          const picked = SUBJECTS.find((item) => item.key === card.dataset.key) || SUBJECTS[0];
-          activeSubject = picked;
-          setTab("study");
-        });
-      });
+    function openSubject(name) {
+      showToast(name + ' open ho raha hai...');
     }
 
-    function renderChapters(subj) {
-      document.getElementById("studySubjectTitle").textContent = `${subj.ico} ${subj.key}`;
-      document.getElementById("studyChapterCount").textContent = `${subj.ch} Chapters`;
-      document.getElementById("chapterList").innerHTML = Array.from({ length: subj.ch }, (_, i) => `
-        <button type="button" class="chap-btn">Chapter ${i + 1}</button>
-      `).join("");
+    function setActiveTab(el, label) {
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+      showToast(label + ' tab selected');
     }
-
-    document.querySelectorAll(".nav button").forEach((btn) => {
-      btn.addEventListener("click", () => setTab(btn.dataset.tab));
-    });
-    document.getElementById("refreshBtn").addEventListener("click", () => location.reload());
-
-    renderHomeSubjects();
-    renderChapters(activeSubject);
   </script>
+
 </body>
 </html>
