@@ -112,14 +112,21 @@
     .study-bar { width: 100%; height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 4px; }
     .study-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #22c55e); }
 
-    .dp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-    .dp-choice {
-      background: #0b1020; border: 2px solid #263452; border-radius: 16px;
-      padding: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
-      color: #e2e8f0; font-size: 12px; font-weight: 800;
+    /* Character DP Picker (Boys & Girls tabs) */
+    .dp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .dp-tab {
+      border: 1px solid #2c3e66; background: #0d1526; color: #cbd5e1;
+      border-radius: 999px; padding: 10px 12px; font-size: 14px; font-weight: 800; cursor: pointer;
     }
-    .dp-choice.active { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.4); }
-    .dp-choice img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; }
+    .dp-tab.active { background: #6366f1; border-color: #818cf8; color: #fff; }
+    .dp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .dp-choice {
+      background: #0d1526; border: 2px solid #263452; border-radius: 16px;
+      padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px;
+      color: #e2e8f0; font-size: 12px; font-weight: 800; text-align: center;
+    }
+    .dp-choice.active { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.45); background: #11223d; }
+    .dp-choice img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; display: block; border: 2px solid rgba(255,255,255,0.12); }
 
     .mini-input, .mini-area { width: 100%; background: #0b1020; color: #f8fafc; border: 1px solid #263452; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
     .pdf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #0b1020; border: 1px solid #1e2d4a; margin-bottom: 8px; }
@@ -248,34 +255,45 @@
   </div>
 
   <script>
-    const CHARACTER_DPS = [
-      {
-        id: "hoodie-boy",
-        name: "Hoodie Boy",
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#1b2a57"/><circle cx="60" cy="48" r="22" fill="#f3c5a2"/><path d="M36 45c0-18 11-28 24-28s24 10 24 28c-5-7-12-10-24-10s-19 3-24 10z" fill="#6b442a"/><circle cx="52" cy="49" r="2.6" fill="#1f2937"/><circle cx="68" cy="49" r="2.6" fill="#1f2937"/><path d="M53 59q7 6 14 0" stroke="#7c3f2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M26 116c2-24 16-36 34-36s32 12 34 36z" fill="#3b638c"/><path d="M46 82l14 14 14-14" fill="none" stroke="#1e3a5f" stroke-width="4"/></svg>`
-      },
-      {
-        id: "scholar-girl",
-        name: "Scholar Girl",
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#2b184a"/><path d="M28 66c0-26 14-44 32-44s32 18 32 44v28H28z" fill="#1f2937"/><circle cx="60" cy="52" r="20" fill="#f6ccb0"/><circle cx="53" cy="51" r="2.5" fill="#111827"/><circle cx="67" cy="51" r="2.5" fill="#111827"/><path d="M54 61q6 5 12 0" stroke="#9f4a3c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M28 116c3-22 15-34 32-34s29 12 32 34z" fill="#ec4899"/></svg>`
-      },
-      {
-        id: "glasses-geek",
-        name: "Topper Nerd",
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#0d3b3e"/><circle cx="60" cy="50" r="21" fill="#f2c4a0"/><path d="M38 44c4-16 38-18 44 0-7-4-36-4-44 0z" fill="#111827"/><rect x="44" y="45" width="13" height="10" rx="3" fill="none" stroke="#38bdf8" stroke-width="2.4"/><rect x="63" y="45" width="13" height="10" rx="3" fill="none" stroke="#38bdf8" stroke-width="2.4"/><line x1="57" y1="50" x2="63" y2="50" stroke="#38bdf8" stroke-width="2.4"/><path d="M28 116c2-22 15-34 32-34s30 12 32 34z" fill="#10b981"/></svg>`
-      },
-      {
-        id: "cap-coder",
-        name: "Cap Gamer",
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#3a1c18"/><circle cx="60" cy="53" r="20" fill="#e8b892"/><path d="M36 45c2-18 46-18 48 0H94v7H34z" fill="#f59e0b"/><circle cx="53" cy="54" r="2.5" fill="#111827"/><circle cx="67" cy="54" r="2.5" fill="#111827"/><path d="M54 64q6 4 12 0" stroke="#7c2d12" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M28 116c2-22 15-34 32-34s30 12 32 34z" fill="#ef4444"/></svg>`
-      },
-      {
-        id: "robo-mentor",
-        name: "AI Mentor",
-        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#111d3a"/><line x1="60" y1="16" x2="60" y2="30" stroke="#38bdf8" stroke-width="4"/><circle cx="60" cy="14" r="5" fill="#facc15"/><rect x="33" y="30" width="54" height="44" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><circle cx="48" cy="52" r="6" fill="#22d3ee"/><circle cx="72" cy="52" r="6" fill="#22d3ee"/><path d="M28 116c3-22 15-32 32-32s29 10 32 32z" fill="#6366f1"/></svg>`
-      }
+    const makeAvatar = (bg, shirt, hair, skin, extra = "") => `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" fill="${bg}"/>
+        <circle cx="60" cy="50" r="21" fill="${skin}"/>
+        <path d="M37 46c0-18 11-28 23-28s23 10 23 28c-5-7-12-10-23-10s-18 3-23 10z" fill="${hair}"/>
+        <circle cx="52" cy="50" r="2.5" fill="#111827"/>
+        <circle cx="68" cy="50" r="2.5" fill="#111827"/>
+        <path d="M53 60q7 5 14 0" stroke="#7c3f2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M25 118c3-24 16-36 35-36s32 12 35 36z" fill="${shirt}"/>
+        ${extra}
+      </svg>`;
+
+    const BOYS_DPS = [
+      { id: "b-hoodie", name: "स्कॉलर हुडी", svg: makeAvatar("#1f3a52", "#f59e0b", "#1f2937", "#d9a07b", `<rect x="44" y="45" width="13" height="9" rx="3" fill="none" stroke="#111827" stroke-width="2"/><rect x="63" y="45" width="13" height="9" rx="3" fill="none" stroke="#111827" stroke-width="2"/><line x1="57" y1="49" x2="63" y2="49" stroke="#111827" stroke-width="2"/>`) },
+      { id: "b-headband", name: "हेडबैंड हीरो", svg: makeAvatar("#1f3a52", "#2563eb", "#7c4a2d", "#f3c5a2", `<rect x="38" y="34" width="44" height="8" rx="4" fill="#38bdf8"/>`) },
+      { id: "b-cap", name: "कैप म्यूज़िक", svg: makeAvatar("#1f3a52", "#ea580c", "#5c3a21", "#efc09a", `<path d="M37 40c3-16 43-16 46 0H37z" fill="#64748b"/><path d="M34 49v14M86 49v14" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>`) },
+      { id: "b-notes", name: "टॉपर नोट्स", svg: makeAvatar("#1f3a52", "#16a34a", "#5c3a21", "#f4c9a8", `<rect x="26" y="72" width="16" height="22" rx="2" fill="#f97316" stroke="#fff" stroke-width="1.5"/>`) },
+      { id: "b-beanie", name: "बीनी कूल", svg: makeAvatar("#1f3a52", "#60a5fa", "#5c3a21", "#f3c5a2", `<path d="M37 40c2-18 44-18 46 0z" fill="#8b7355"/><rect x="36" y="36" width="48" height="8" rx="4" fill="#6b563f"/>`) },
+      { id: "b-sport", name: "स्पोर्टी विंक", svg: makeAvatar("#1f3a52", "#334155", "#5c3a21", "#efc09a", `<path d="M46 82l14 14 14-14" fill="none" stroke="#fff" stroke-width="3"/>`) },
+      { id: "b-earbud", name: "ईयरबड स्टाइल", svg: makeAvatar("#1f3a52", "#4b79a1", "#6b442a", "#f4c9a8", `<line x1="40" y1="53" x2="40" y2="66" stroke="#fff" stroke-width="2.5"/><line x1="80" y1="53" x2="80" y2="66" stroke="#fff" stroke-width="2.5"/>`) },
+      { id: "b-blazer", name: "ब्लेज़र टॉपर", svg: makeAvatar("#1f3a52", "#1e3a5f", "#111827", "#f2c4a0", `<polygon points="56,82 64,82 60,104" fill="#dc2626"/>`) },
+      { id: "b-kurta", name: "क्लासिक कुर्ता", svg: makeAvatar("#1f3a52", "#0f766e", "#1f2937", "#e8b892", `<rect x="57" y="82" width="6" height="28" fill="#cbd5e1"/>`) },
+      { id: "b-tech", name: "टेक स्कॉलर", svg: makeAvatar("#1f3a52", "#0f766e", "#111827", "#f2c4a0", `<rect x="44" y="45" width="13" height="9" rx="3" fill="none" stroke="#38bdf8" stroke-width="2"/><rect x="63" y="45" width="13" height="9" rx="3" fill="none" stroke="#38bdf8" stroke-width="2"/><line x1="57" y1="49" x2="63" y2="49" stroke="#38bdf8" stroke-width="2"/>`) }
     ];
 
+    const GIRLS_DPS = [
+      { id: "g-choti", name: "चोटी स्कॉलर", svg: makeAvatar("#2b3650", "#10b981", "#4b3022", "#f6ccb0", `<rect x="44" y="45" width="13" height="9" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><rect x="63" y="45" width="13" height="9" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><line x1="57" y1="49" x2="63" y2="49" stroke="#1f2937" stroke-width="2"/><rect x="30" y="54" width="10" height="34" rx="5" fill="#4b3022"/><rect x="80" y="54" width="10" height="34" rx="5" fill="#4b3022"/>`) },
+      { id: "g-pony", name: "पोनीटेल", svg: makeAvatar("#2b3650", "#6366f1", "#4b3022", "#f6ccb0", `<circle cx="84" cy="36" r="10" fill="#4b3022"/>`) },
+      { id: "g-hijab", name: "हिजाब स्टाइल", svg: makeAvatar("#2b3650", "#f472b6", "#fb7185", "#f6ccb0", `<path d="M32 52c0-24 12-34 28-34s28 10 28 34c0 24-10 38-28 38S32 76 32 52z" fill="#fb7185" opacity="0.35"/><rect x="44" y="45" width="13" height="9" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/><rect x="63" y="45" width="13" height="9" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/>`) },
+      { id: "g-artist", name: "आर्टिस्ट गर्ल", svg: makeAvatar("#2b3650", "#facc15", "#3b2316", "#f6ccb0", `<line x1="78" y1="74" x2="92" y2="96" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>`) },
+      { id: "g-buns", name: "बन्स स्टाइल", svg: makeAvatar("#2b3650", "#ef4444", "#2e1a12", "#c98b63", `<circle cx="38" cy="28" r="11" fill="#2e1a12"/><circle cx="82" cy="28" r="11" fill="#2e1a12"/>`) },
+      { id: "g-blazer", name: "ब्लेज़र स्कॉलर", svg: makeAvatar("#2b3650", "#991b1b", "#111827", "#f2c4a0", `<rect x="44" y="45" width="13" height="9" rx="3" fill="none" stroke="#111827" stroke-width="2"/><rect x="63" y="45" width="13" height="9" rx="3" fill="none" stroke="#111827" stroke-width="2"/>`) },
+      { id: "g-bun", name: "बन स्टाइल", svg: makeAvatar("#2b3650", "#d97706", "#3b2316", "#f3c5a2", `<circle cx="60" cy="22" r="10" fill="#3b2316"/>`) },
+      { id: "g-dupatta", name: "दुपट्टा", svg: makeAvatar("#2b3650", "#16a34a", "#1f2937", "#e8b892", `<path d="M36 86l48 24" stroke="#facc15" stroke-width="6" opacity="0.8"/>`) },
+      { id: "g-trad", name: "ट्रेडिशनल", svg: makeAvatar("#2b3650", "#9333ea", "#2e1a12", "#d9a07b", `<circle cx="60" cy="40" r="2" fill="#dc2626"/>`) },
+      { id: "g-flower", name: "फ़्लावर", svg: makeAvatar("#2b3650", "#64748b", "#3b2316", "#f6ccb0", `<circle cx="77" cy="34" r="5" fill="#f472b6"/><circle cx="77" cy="34" r="2" fill="#facc15"/>`) }
+    ];
+
+    const ALL_DPS = [...BOYS_DPS, ...GIRLS_DPS];
     const svgToUrl = (svg) => "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 
     const SUBJECT_CHAPTERS = {
@@ -301,6 +319,7 @@
     const chaptersContainer = document.getElementById("chaptersContainer");
     const STORE_KEY = "mm_tools_v3";
     let activePdfUrl = null;
+    let dpTab = "boys";
 
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -314,18 +333,18 @@
           xp: Number(p.xp) || 0,
           coins: Number(p.coins) || 0,
           streak: Number(p.streak) || 0,
-          dpId: p.dpId || CHARACTER_DPS[0].id,
+          dpId: p.dpId || "b-earbud",
           customDp: p.customDp || ""
         };
       } catch {
-        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0, dpId: CHARACTER_DPS[0].id, customDp: "" };
+        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0, dpId: "b-earbud", customDp: "" };
       }
     };
     const saveData = (d) => { localStorage.setItem(STORE_KEY, JSON.stringify(d)); syncHomeCounters(); };
 
     function getActiveDpSrc(d) {
       if (d.dpId === "custom" && d.customDp) return d.customDp;
-      const found = CHARACTER_DPS.find((c) => c.id === d.dpId) || CHARACTER_DPS[0];
+      const found = ALL_DPS.find((c) => c.id === d.dpId) || BOYS_DPS[6];
       return svgToUrl(found.svg);
     }
 
@@ -364,13 +383,15 @@
       if (dpImg) dpImg.src = getActiveDpSrc(d);
     }
 
-    function openProfileDp() {
+    function openProfileDp(tab) {
+      if (tab === "boys" || tab === "girls") dpTab = tab;
       subjectsView.classList.add("hidden");
       chaptersView.classList.add("hidden");
       panelView.classList.remove("hidden");
       const d = loadData();
+      const list = dpTab === "girls" ? GIRLS_DPS : BOYS_DPS;
 
-      const choicesHtml = CHARACTER_DPS.map((c) => `
+      const choicesHtml = list.map((c) => `
         <button type="button" class="dp-choice ${d.dpId === c.id ? "active" : ""}" onclick="selectCharacterDp('${c.id}')">
           <img src="${svgToUrl(c.svg)}" alt="${escHtml(c.name)}" />
           <span>${escHtml(c.name)}</span>
@@ -379,15 +400,12 @@
 
       panelView.innerHTML = `
         <div class="ch-head">
-          <strong style="color:#38bdf8;">Character DP Chunein</strong>
-          <button type="button" class="back-btn" onclick="showSubjects()">← Home</button>
+          <strong style="font-size:18px;color:#f8fafc;">अपना कैरेक्टर चुनें</strong>
+          <button type="button" class="back-btn" onclick="showSubjects()">✕</button>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-          <img src="${getActiveDpSrc(d)}" alt="Current DP" style="width:68px;height:68px;border-radius:50%;border:2.5px solid #38bdf8;object-fit:cover;" />
-          <div>
-            <div style="font-weight:900;font-size:16px;">SUMAN ROY</div>
-            <div class="sub">12th Arts • Apna character ya photo lagayein</div>
-          </div>
+        <div class="dp-tabs">
+          <button type="button" class="dp-tab ${dpTab === "boys" ? "active" : ""}" onclick="openProfileDp('boys')">👦 लड़के (Boys)</button>
+          <button type="button" class="dp-tab ${dpTab === "girls" ? "active" : ""}" onclick="openProfileDp('girls')">👧 लड़कियाँ (Girls)</button>
         </div>
         <div class="dp-grid">${choicesHtml}</div>
         <div style="margin-top:14px;">
@@ -402,7 +420,7 @@
       const d = loadData();
       d.dpId = dpId;
       saveData(d);
-      openProfileDp();
+      openProfileDp(dpTab);
     }
 
     function uploadCustomDp(input) {
@@ -414,7 +432,7 @@
         d.customDp = String(reader.result || "");
         d.dpId = "custom";
         saveData(d);
-        openProfileDp();
+        openProfileDp(dpTab);
       };
       reader.readAsDataURL(file);
     }
