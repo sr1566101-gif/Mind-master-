@@ -9,20 +9,13 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
     html, body { background: #070b16 !important; color: #f8fafc !important; min-height: 100vh; padding-bottom: 120px; -webkit-tap-highlight-color: transparent; }
 
-    /* Focus Board style top header */
-    .fb-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: #091021;
-      border-bottom: 1px solid #1b2844;
-      padding: 10px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .mm-header {
+      position: sticky; top: 0; z-index: 30;
+      background: #091021; border-bottom: 1px solid #1b2844;
+      padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px;
     }
-    .fb-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .fb-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mm-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mm-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .mm-badge {
       width: 48px; height: 48px; border-radius: 50%;
       background: #0d1528; border: 2.5px solid #f59e0b;
@@ -31,42 +24,42 @@
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
     }
     .mm-badge img { width: 48px; height: 48px; max-width: 48px; object-fit: cover; border-radius: 50%; display: block; }
-    .fb-title { font-size: 21px; font-weight: 900; color: #f8fafc; line-height: 1.05; letter-spacing: 0.2px; }
-    .fb-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mm-title { font-size: 21px; font-weight: 900; color: #f8fafc; line-height: 1.05; }
+    .mm-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .fb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .fb-icon-btn {
+    .mm-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .mm-icon-btn {
       width: 40px; height: 40px; border-radius: 50%;
       background: #101b33; border: 1px solid #293b63;
       color: #e2e8f0; font-size: 18px; font-weight: 800;
       display: grid; place-items: center; cursor: pointer;
     }
-    .fb-avatar {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #38bdf8);
-      border: 2px solid #818cf8; color: #fff; font-weight: 900; font-size: 14px;
-      display: grid; place-items: center; flex-shrink: 0;
+    .mm-avatar-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #101b33; border: 2px solid #38bdf8;
+      padding: 0; overflow: hidden; cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
+    .mm-avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .fb-stats-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .fb-pill {
+    .mm-stats-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .mm-pill {
       height: 36px; padding: 0 11px; border-radius: 999px;
       background: #0d162b; border: 1px solid #24365c;
       color: #e2e8f0; font-size: 13px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
     }
-    .fb-pill-xp { border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; }
-    .fb-pill-coin { border-color: rgba(250, 204, 21, 0.55); color: #facc15; }
-    .fb-pill-bell { width: 38px; padding: 0; justify-content: center; color: #facc15; }
+    .mm-pill-xp { border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; }
+    .mm-pill-coin { border-color: rgba(250, 204, 21, 0.55); color: #facc15; }
+    .mm-pill-bell { width: 38px; padding: 0; justify-content: center; color: #facc15; }
 
-    .fb-student-strip {
+    .mm-student-strip {
       background: #0e172c; border: 1px solid #25365a;
       border-radius: 16px; padding: 11px 14px;
       font-size: 14px; color: #cbd5e1; font-weight: 700;
       display: flex; align-items: center; gap: 8px;
     }
-    .fb-student-strip strong { color: #f8fafc; letter-spacing: 0.4px; }
+    .mm-student-strip strong { color: #f8fafc; letter-spacing: 0.4px; }
 
     .wrap { max-width: 560px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
     .card { background: #10182c; border: 1px solid #24324d; border-radius: 16px; padding: 14px; line-height: 1.5; }
@@ -119,6 +112,15 @@
     .study-bar { width: 100%; height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 4px; }
     .study-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #22c55e); }
 
+    .dp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .dp-choice {
+      background: #0b1020; border: 2px solid #263452; border-radius: 16px;
+      padding: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: #e2e8f0; font-size: 12px; font-weight: 800;
+    }
+    .dp-choice.active { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.4); }
+    .dp-choice img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; }
+
     .mini-input, .mini-area { width: 100%; background: #0b1020; color: #f8fafc; border: 1px solid #263452; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
     .pdf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #0b1020; border: 1px solid #1e2d4a; margin-bottom: 8px; }
 
@@ -133,33 +135,35 @@
   </style>
 </head>
 <body>
-  <header class="fb-header">
-    <div class="fb-top-row">
-      <div class="fb-brand">
+  <header class="mm-header">
+    <div class="mm-top-row">
+      <div class="mm-brand">
         <div class="mm-badge">
-          <img src="./logo.png" alt="Mind Master Logo" onerror="this.style.display='none'; this.parentElement.textContent='FB';" />
+          <img src="./logo.png" alt="Mind Master Logo" onerror="this.style.display='none'; this.parentElement.textContent='MM';" />
         </div>
         <div style="min-width:0;">
-          <div class="fb-title">Focus Board</div>
-          <div class="fb-sub">Class 12 Arts • Mind Master</div>
+          <div class="mm-title">Mind Master</div>
+          <div class="mm-sub">Class 12 Arts • Focus Engine</div>
         </div>
       </div>
-      <div class="fb-right">
-        <button type="button" class="fb-icon-btn" onclick="hardRefresh()" title="Refresh">↻</button>
-        <div class="fb-avatar">SR</div>
+      <div class="mm-right">
+        <button type="button" class="mm-icon-btn" onclick="hardRefresh()" title="Refresh">↻</button>
+        <button type="button" class="mm-avatar-btn" onclick="openProfileDp()" title="DP Badlein">
+          <img id="headerDpImg" alt="Student DP" />
+        </button>
       </div>
     </div>
 
-    <div class="fb-stats-row">
-      <button type="button" class="fb-pill" onclick="openPanel('Study')">☰</button>
-      <button type="button" class="fb-pill" onclick="openPanel('Focus Mode')">☀️</button>
-      <button type="button" class="fb-pill" onclick="openPanel('Streak')">🔥 <span id="streakVal">0</span></button>
-      <button type="button" class="fb-pill fb-pill-xp" onclick="openPanel('XP Rank')">⚡ <span id="xpVal">0</span></button>
-      <button type="button" class="fb-pill fb-pill-coin" onclick="openPanel('Coins')">₹ <span id="coinVal">0</span></button>
-      <button type="button" class="fb-pill fb-pill-bell" onclick="openPanel('Alerts')">🔔</button>
+    <div class="mm-stats-row">
+      <button type="button" class="mm-pill" onclick="openPanel('Study')">☰</button>
+      <button type="button" class="mm-pill" onclick="openPanel('Focus Mode')">☀️</button>
+      <button type="button" class="mm-pill" onclick="openPanel('Streak')">🔥 <span id="streakVal">0</span></button>
+      <button type="button" class="mm-pill mm-pill-xp" onclick="openPanel('XP Rank')">⚡ <span id="xpVal">0</span></button>
+      <button type="button" class="mm-pill mm-pill-coin" onclick="openPanel('Coins')">₹ <span id="coinVal">0</span></button>
+      <button type="button" class="mm-pill mm-pill-bell" onclick="openPanel('Alerts')">🔔</button>
     </div>
 
-    <div class="fb-student-strip">
+    <div class="mm-student-strip">
       <span>Student:</span>
       <strong>SUMAN ROY (12th Arts)</strong>
     </div>
@@ -244,6 +248,36 @@
   </div>
 
   <script>
+    const CHARACTER_DPS = [
+      {
+        id: "hoodie-boy",
+        name: "Hoodie Boy",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#1b2a57"/><circle cx="60" cy="48" r="22" fill="#f3c5a2"/><path d="M36 45c0-18 11-28 24-28s24 10 24 28c-5-7-12-10-24-10s-19 3-24 10z" fill="#6b442a"/><circle cx="52" cy="49" r="2.6" fill="#1f2937"/><circle cx="68" cy="49" r="2.6" fill="#1f2937"/><path d="M53 59q7 6 14 0" stroke="#7c3f2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M26 116c2-24 16-36 34-36s32 12 34 36z" fill="#3b638c"/><path d="M46 82l14 14 14-14" fill="none" stroke="#1e3a5f" stroke-width="4"/></svg>`
+      },
+      {
+        id: "scholar-girl",
+        name: "Scholar Girl",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#2b184a"/><path d="M28 66c0-26 14-44 32-44s32 18 32 44v28H28z" fill="#1f2937"/><circle cx="60" cy="52" r="20" fill="#f6ccb0"/><circle cx="53" cy="51" r="2.5" fill="#111827"/><circle cx="67" cy="51" r="2.5" fill="#111827"/><path d="M54 61q6 5 12 0" stroke="#9f4a3c" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M28 116c3-22 15-34 32-34s29 12 32 34z" fill="#ec4899"/></svg>`
+      },
+      {
+        id: "glasses-geek",
+        name: "Topper Nerd",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#0d3b3e"/><circle cx="60" cy="50" r="21" fill="#f2c4a0"/><path d="M38 44c4-16 38-18 44 0-7-4-36-4-44 0z" fill="#111827"/><rect x="44" y="45" width="13" height="10" rx="3" fill="none" stroke="#38bdf8" stroke-width="2.4"/><rect x="63" y="45" width="13" height="10" rx="3" fill="none" stroke="#38bdf8" stroke-width="2.4"/><line x1="57" y1="50" x2="63" y2="50" stroke="#38bdf8" stroke-width="2.4"/><path d="M28 116c2-22 15-34 32-34s30 12 32 34z" fill="#10b981"/></svg>`
+      },
+      {
+        id: "cap-coder",
+        name: "Cap Gamer",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#3a1c18"/><circle cx="60" cy="53" r="20" fill="#e8b892"/><path d="M36 45c2-18 46-18 48 0H94v7H34z" fill="#f59e0b"/><circle cx="53" cy="54" r="2.5" fill="#111827"/><circle cx="67" cy="54" r="2.5" fill="#111827"/><path d="M54 64q6 4 12 0" stroke="#7c2d12" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M28 116c2-22 15-34 32-34s30 12 32 34z" fill="#ef4444"/></svg>`
+      },
+      {
+        id: "robo-mentor",
+        name: "AI Mentor",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#111d3a"/><line x1="60" y1="16" x2="60" y2="30" stroke="#38bdf8" stroke-width="4"/><circle cx="60" cy="14" r="5" fill="#facc15"/><rect x="33" y="30" width="54" height="44" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><circle cx="48" cy="52" r="6" fill="#22d3ee"/><circle cx="72" cy="52" r="6" fill="#22d3ee"/><path d="M28 116c3-22 15-32 32-32s29 10 32 32z" fill="#6366f1"/></svg>`
+      }
+    ];
+
+    const svgToUrl = (svg) => "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+
     const SUBJECT_CHAPTERS = {
       "History": ["1. ईंटें, मनके तथा अस्थियाँ", "2. राजा, किसान और नगर", "3. बंधुत्व, जाति तथा वर्ग", "4. विचारक, विश्वास और इमारतें", "5. यात्रियों के नज़रिये", "6. भक्ति-सूफी परंपराएँ", "7. एक साम्राज्य की राजधानी: विजयनगर", "8. किसान, ज़मींदार और राज्य", "9. शासक और इतिवृत्त", "10. उपनिवेशवाद और देहात", "11. विद्रोही और राज्य", "12. औपनिवेशिक शहर", "13. महात्मा गांधी और राष्ट्रीय आंदोलन", "14. विभाजन को समझना", "15. संविधान का निर्माण"],
       "Geography": ["1. मानव भूगोल – प्रकृति एवं विषय क्षेत्र", "2. विश्व जनसंख्या – वितरण, घनत्व और वृद्धि", "3. जनसंख्या संघटन", "4. मानव विकास", "5. प्राथमिक क्रियाएँ"],
@@ -279,13 +313,21 @@
           papers: p.papers || [],
           xp: Number(p.xp) || 0,
           coins: Number(p.coins) || 0,
-          streak: Number(p.streak) || 0
+          streak: Number(p.streak) || 0,
+          dpId: p.dpId || CHARACTER_DPS[0].id,
+          customDp: p.customDp || ""
         };
       } catch {
-        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0 };
+        return { wrong: [], doubts: [], papers: [], xp: 0, coins: 0, streak: 0, dpId: CHARACTER_DPS[0].id, customDp: "" };
       }
     };
     const saveData = (d) => { localStorage.setItem(STORE_KEY, JSON.stringify(d)); syncHomeCounters(); };
+
+    function getActiveDpSrc(d) {
+      if (d.dpId === "custom" && d.customDp) return d.customDp;
+      const found = CHARACTER_DPS.find((c) => c.id === d.dpId) || CHARACTER_DPS[0];
+      return svgToUrl(found.svg);
+    }
 
     function openPdfDb() {
       return new Promise((res, rej) => {
@@ -311,6 +353,7 @@
       const xp = document.getElementById("xpVal");
       const coin = document.getElementById("coinVal");
       const streak = document.getElementById("streakVal");
+      const dpImg = document.getElementById("headerDpImg");
 
       if (wp) wp.textContent = `${pending} hal karein`;
       if (ws) ws.textContent = `Aaj: ${todayWrong} galat • Is saptah: ${d.wrong.length} galat`;
@@ -318,6 +361,62 @@
       if (xp) xp.textContent = String(d.xp);
       if (coin) coin.textContent = String(d.coins);
       if (streak) streak.textContent = String(d.streak);
+      if (dpImg) dpImg.src = getActiveDpSrc(d);
+    }
+
+    function openProfileDp() {
+      subjectsView.classList.add("hidden");
+      chaptersView.classList.add("hidden");
+      panelView.classList.remove("hidden");
+      const d = loadData();
+
+      const choicesHtml = CHARACTER_DPS.map((c) => `
+        <button type="button" class="dp-choice ${d.dpId === c.id ? "active" : ""}" onclick="selectCharacterDp('${c.id}')">
+          <img src="${svgToUrl(c.svg)}" alt="${escHtml(c.name)}" />
+          <span>${escHtml(c.name)}</span>
+        </button>
+      `).join("");
+
+      panelView.innerHTML = `
+        <div class="ch-head">
+          <strong style="color:#38bdf8;">Character DP Chunein</strong>
+          <button type="button" class="back-btn" onclick="showSubjects()">← Home</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <img src="${getActiveDpSrc(d)}" alt="Current DP" style="width:68px;height:68px;border-radius:50%;border:2.5px solid #38bdf8;object-fit:cover;" />
+          <div>
+            <div style="font-weight:900;font-size:16px;">SUMAN ROY</div>
+            <div class="sub">12th Arts • Apna character ya photo lagayein</div>
+          </div>
+        </div>
+        <div class="dp-grid">${choicesHtml}</div>
+        <div style="margin-top:14px;">
+          <div class="sub" style="margin-bottom:6px;">Ya apni photo upload karein:</div>
+          <input type="file" accept="image/*" class="mini-input" onchange="uploadCustomDp(this)" />
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectCharacterDp(dpId) {
+      const d = loadData();
+      d.dpId = dpId;
+      saveData(d);
+      openProfileDp();
+    }
+
+    function uploadCustomDp(input) {
+      const file = input && input.files ? input.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const d = loadData();
+        d.customDp = String(reader.result || "");
+        d.dpId = "custom";
+        saveData(d);
+        openProfileDp();
+      };
+      reader.readAsDataURL(file);
     }
 
     async function hardRefresh() {
