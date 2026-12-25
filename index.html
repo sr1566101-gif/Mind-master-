@@ -1,1 +1,67 @@
-<script src="./app.js"></script>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mini Master — 12th Arts</title>
+  <meta name="theme-color" content="#070b16" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mm-badge">
+        <img src="./logo.png" alt="Mini Master Logo" onerror="this.style.display='none'; this.parentElement.textContent='MM';" />
+      </div>
+      <div>
+        <div class="title">Mini Master</div>
+        <div class="sub">Kaksha 12 Kala • Suman Roy</div>
+      </div>
+    </div>
+    <button type="button" class="refresh-btn" onclick="location.reload()">Refresh</button>
+  </header>
+
+  <main class="wrap">
+    <div id="errBox" class="err-box"></div>
+
+    <section id="subjectsView">
+      <div class="card" style="margin-bottom:12px;">
+        <strong>Status:</strong> XP: <span id="xpVal">1511</span> • Streak: 4 din
+      </div>
+      <div class="sec-title">APNA SUBJECT CHUNEIN</div>
+      <div class="sub-grid">
+        <button type="button" class="sub-card bg-his" onclick="openSubject('History')"><span class="sub-ico">🏛️</span><span>History</span></button>
+        <button type="button" class="sub-card bg-geo" onclick="openSubject('Geography')"><span class="sub-ico">🌍</span><span>Geography</span></button>
+        <button type="button" class="sub-card bg-pol" onclick="openSubject('Political Science')"><span class="sub-ico">⚖️</span><span>Political Science</span></button>
+        <button type="button" class="sub-card bg-hin" onclick="openSubject('Hindi')"><span class="sub-ico">📖</span><span>Hindi</span></button>
+        <button type="button" class="sub-card bg-eng" onclick="openSubject('English')"><span class="sub-ico">📝</span><span>English</span></button>
+        <button type="button" class="sub-card bg-hom" onclick="openSubject('Home Science')"><span class="sub-ico">🏠</span><span>Home Science</span></button>
+      </div>
+    </section>
+
+    <section id="chaptersView" class="hidden">
+      <div class="ch-head">
+        <div id="activeSubTitle" style="font-size:18px;font-weight:900;color:#facc15;"></div>
+        <button type="button" class="back-btn" onclick="showSubjects()">← Subjects</button>
+      </div>
+      <div id="chaptersContainer"></div>
+    </section>
+
+    <section id="panelView" class="card hidden"></section>
+  </main>
+
+  <div class="dock-wrap">
+    <nav class="dock-bar">
+      <button type="button" class="dock-btn active" onclick="setActiveTab(this, 'Home')"><span class="ico">🏠</span><span>Home</span></button>
+      <button type="button" class="dock-btn" onclick="setActiveTab(this, 'Study')"><span class="ico">📚</span><span>Study</span></button>
+      <div class="dock-power-slot">
+        <button type="button" class="dock-power-btn" onclick="openPanel('Power Mode')"><span class="dock-power-ico">⚡</span><span>Power</span></button>
+      </div>
+      <button type="button" class="dock-btn" onclick="setActiveTab(this, 'Downloads')"><span class="ico">⬇️</span><span>Downloads</span></button>
+      <button type="button" class="dock-btn" onclick="setActiveTab(this, 'XP Rank')"><span class="ico">🏆</span><span>XP Rank</span></button>
+    </nav>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
