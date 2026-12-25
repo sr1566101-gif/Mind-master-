@@ -94,7 +94,7 @@
     .focus-quote .big { font-size: 20px; font-weight: 800; line-height: 1.35; }
     .focus-quote .by { margin-top: 8px; font-size: 13px; color: #94a3b8; }
 
-    .ch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .ch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .back-btn { background: #172554; color: #fde047; border: 1px solid #38bdf8; border-radius: 11px; padding: 8px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .ch-card { background: #121a2e; border: 1px solid #263452; border-radius: 18px; padding: 16px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 14px; }
     .ch-title { font-size: 18px; font-weight: 900; color: #f8fafc; line-height: 1.35; }
@@ -204,7 +204,7 @@
             <span class="tool-ico">📄</span>
             <div>
               <div class="tool-title">Model Paper</div>
-              <div class="tool-sub">Khud se PDF Upload • Offline Save</div>
+              <div class="tool-sub">Admin PDF Catalog • Offline Save</div>
             </div>
           </div>
           <span class="tool-pill" id="modelPill">0 PDF →</span>
@@ -317,8 +317,13 @@
     const panelView = document.getElementById("panelView");
     const chaptersContainer = document.getElementById("chaptersContainer");
     const STORE_KEY = "mm_tools_v3";
+    const ADMIN_PIN = "2026";
+    const ADMIN_KEY = "mm_admin_v1";
+    const isAdmin = () => sessionStorage.getItem(ADMIN_KEY) === "1";
+
     let activePdfUrl = null;
     let dpTab = "boys";
+    let catalogPapers = [];
 
     const escHtml = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -358,11 +363,36 @@
     const getPdfBlob = async (id) => { const db = await openPdfDb(); return new Promise((res) => { const r = db.transaction("files", "readonly").objectStore("files").get(id); r.onsuccess = () => res(r.result ? r.result.blob : null); r.onerror = () => res(null); }); };
     const deletePdfBlob = async (id) => { const db = await openPdfDb(); const tx = db.transaction("files", "readwrite"); tx.objectStore("files").delete(id); };
 
+    async function loadCatalogPapers() {
+      try {
+        const res = await fetch("./papers.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return [];
+        const list = await res.json();
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getMergedPapers(localPapers) {
+      const cat = catalogPapers.map((p, idx) => ({
+        id: p.id || ("cat_" + idx),
+        subject: p.subject || "General",
+        title: p.title || "Model Paper",
+        year: p.year || "",
+        url: p.url || "",
+        hasFile: !!p.url,
+        isCatalog: true
+      }));
+      return [...cat, ...localPapers];
+    }
+
     function syncHomeCounters() {
       const d = loadData();
+      const merged = getMergedPapers(d.papers);
       const pending = d.wrong.filter((x) => !x.solved).length;
       const todayWrong = d.wrong.filter((x) => x.date === todayKey()).length;
-      const pdfCount = d.papers.filter((p) => p.hasFile).length;
+      const pdfCount = merged.filter((p) => p.hasFile).length;
 
       const wp = document.getElementById("wrongPill");
       const ws = document.getElementById("wrongSubText");
@@ -415,6 +445,20 @@
       d.dpId = dpId;
       saveData(d);
       openProfileDp(dpTab);
+    }
+
+    function toggleAdmin() {
+      if (isAdmin()) {
+        sessionStorage.removeItem(ADMIN_KEY);
+        return openHomeTool("model");
+      }
+      const pin = prompt("Admin PIN daalo:");
+      if (pin === ADMIN_PIN) {
+        sessionStorage.setItem(ADMIN_KEY, "1");
+        openHomeTool("model");
+      } else if (pin !== null) {
+        alert("Galat PIN");
+      }
     }
 
     async function hardRefresh() {
@@ -472,15 +516,36 @@
         `;
       } else if (type === "model") {
         const opts = Object.keys(SUBJECT_CHAPTERS).map((s) => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join("");
-        panelView.innerHTML = `
-          <div class="ch-head"><strong style="color:#93c5fd;">Model Paper & PDF Upload</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div>
+        const adminBox = isAdmin() ? `
           <select id="paperSub" class="mini-input">${opts}</select>
           <input id="paperTitle" class="mini-input" placeholder="Model paper ka naam" />
           <input id="paperYear" class="mini-input" placeholder="Year (optional)" />
           <input id="paperFile" type="file" accept="application/pdf,.pdf" class="mini-input" />
           <button type="button" class="act-btn act-notes" onclick="addModelPaper()">+ Add Model Paper / PDF</button>
+        ` : `<div class="sub" style="margin-bottom:10px;">Sirf Admin model paper upload kar sakta hai. Students sirf dekh aur download kar sakte hain.</div>`;
+
+        const merged = getMergedPapers(d.papers);
+        const listHtml = merged.length ? merged.map((p) => {
+          const openBtn = p.url
+            ? `<button type="button" class="back-btn" onclick="viewCatalogPdf('${escHtml(p.url)}')">Open</button>`
+            : (p.hasFile ? `<button type="button" class="back-btn" onclick="viewPaperPdf('${escHtml(p.id)}')">Open</button>` : "");
+          const delBtn = (isAdmin() && !p.isCatalog)
+            ? `<button type="button" class="back-btn" onclick="deletePaper('${escHtml(p.id)}')">Delete</button>`
+            : "";
+          return `<div class="pdf-row"><div style="min-width:0;"><div style="font-weight:800;">${p.hasFile ? "📄" : "📝"} ${escHtml(p.title)}</div><div class="sub">${escHtml(p.subject)}${p.year ? " • " + escHtml(p.year) : ""}${p.isCatalog ? " • Shared" : ""}</div></div><div style="display:flex;gap:6px;">${openBtn}${delBtn}</div></div>`;
+        }).join("") : '<div class="sub">Abhi 0 PDF upload hai.</div>';
+
+        panelView.innerHTML = `
+          <div class="ch-head">
+            <strong style="color:#93c5fd;">Model Paper & PDF Catalog</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="back-btn" onclick="toggleAdmin()">${isAdmin() ? "Admin ON" : "Admin Lock"}</button>
+              <button type="button" class="back-btn" onclick="showSubjects()">← Home</button>
+            </div>
+          </div>
+          ${adminBox}
           <div id="paperMsg" class="sub" style="margin-top:8px;"></div>
-          <div style="margin-top:12px;">${d.papers.length ? d.papers.map((p) => `<div class="pdf-row"><div style="min-width:0;"><div style="font-weight:800;">${p.hasFile ? "📄" : "📝"} ${escHtml(p.title)}</div><div class="sub">${escHtml(p.subject)}${p.year ? " • " + escHtml(p.year) : ""}</div></div><div style="display:flex;gap:6px;">${p.hasFile ? `<button type="button" class="back-btn" onclick="viewPaperPdf('${escHtml(p.id)}')">Open</button>` : ""}<button type="button" class="back-btn" onclick="deletePaper('${escHtml(p.id)}')">Delete</button></div></div>`).join("") : '<div class="sub">Abhi 0 PDF upload hai.</div>'}</div>
+          <div style="margin-top:12px;">${listHtml}</div>
           <div id="pdfViewerBox" style="margin-top:12px;"></div>
         `;
       } else if (type === "doubt") {
@@ -491,8 +556,9 @@
           <div style="margin-top:12px;">${d.doubts.length ? d.doubts.map((t) => `<div class="pdf-row">${escHtml(t)}</div>`).join("") : '<div class="sub">Koi doubt nahi hai.</div>'}</div>
         `;
       } else {
+        const merged = getMergedPapers(d.papers);
         const solved = d.wrong.filter((x) => x.solved).length;
-        panelView.innerHTML = `<div class="ch-head"><strong style="color:#34d399;">Performance</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div>XP: <strong>${escHtml(String(d.xp))}</strong></div><div>Coins: <strong>₹${escHtml(String(d.coins))}</strong></div><div>PDFs: <strong>${d.papers.filter((p) => p.hasFile).length}</strong></div><div>Wrong Solved: <strong>${solved} / ${d.wrong.length}</strong></div>`;
+        panelView.innerHTML = `<div class="ch-head"><strong style="color:#34d399;">Performance</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div>XP: <strong>${escHtml(String(d.xp))}</strong></div><div>Coins: <strong>₹${escHtml(String(d.coins))}</strong></div><div>PDFs: <strong>${merged.filter((p) => p.hasFile).length}</strong></div><div>Wrong Solved: <strong>${solved} / ${d.wrong.length}</strong></div>`;
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -500,6 +566,7 @@
     function addWrongQ() { const el = document.getElementById("wqInput"); if (!el || !el.value.trim()) return; const d = loadData(); d.wrong.unshift({ text: el.value.trim(), solved: false, date: todayKey() }); saveData(d); openHomeTool("wrong"); }
     function toggleWrong(i) { const d = loadData(); if (!d.wrong[i]) return; d.wrong[i].solved = !d.wrong[i].solved; saveData(d); openHomeTool("wrong"); }
     async function addModelPaper() {
+      if (!isAdmin()) return;
       const file = document.getElementById("paperFile")?.files?.[0];
       const title = (document.getElementById("paperTitle")?.value || "").trim() || (file ? file.name.replace(/\.pdf$/i, "") : "");
       if (!title && !file) { document.getElementById("paperMsg").textContent = "Naam ya PDF file chunein."; return; }
@@ -509,6 +576,11 @@
       d.papers.unshift({ id, subject: document.getElementById("paperSub").value, title: title || file.name, year: (document.getElementById("paperYear")?.value || "").trim(), hasFile: !!file });
       saveData(d); openHomeTool("model");
     }
+    function viewCatalogPdf(url) {
+      const box = document.getElementById("pdfViewerBox");
+      if (!box) return;
+      box.innerHTML = `<iframe src="${escHtml(url)}" style="width:100%;height:420px;border:1px solid #263452;border-radius:12px;"></iframe>`;
+    }
     async function viewPaperPdf(id) {
       const blob = await getPdfBlob(id);
       if (!blob) return;
@@ -516,7 +588,7 @@
       activePdfUrl = URL.createObjectURL(blob);
       document.getElementById("pdfViewerBox").innerHTML = `<iframe src="${activePdfUrl}" style="width:100%;height:420px;border:1px solid #263452;border-radius:12px;"></iframe>`;
     }
-    async function deletePaper(id) { await deletePdfBlob(id); const d = loadData(); d.papers = d.papers.filter((p) => p.id !== id); saveData(d); openHomeTool("model"); }
+    async function deletePaper(id) { if (!isAdmin()) return; await deletePdfBlob(id); const d = loadData(); d.papers = d.papers.filter((p) => p.id !== id); saveData(d); openHomeTool("model"); }
     function addDoubt() { const el = document.getElementById("doubtInput"); if (!el || !el.value.trim()) return; const d = loadData(); d.doubts.unshift(el.value.trim()); saveData(d); openHomeTool("doubt"); }
 
     function openPanel(name) {
@@ -531,6 +603,12 @@
         panelView.innerHTML = `<div class="ch-head"><div style="font-size:17px;font-weight:900;color:#facc15;">Study Tracker</div><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div><div class="study-grid">${cards}</div>`;
         return;
       }
+      if (name === "Downloads") {
+        const d = loadData();
+        const merged = getMergedPapers(d.papers).filter((p) => p.hasFile);
+        panelView.innerHTML = `<div class="ch-head"><strong style="color:#38bdf8;">Downloads</strong><button type="button" class="back-btn" onclick="showSubjects()">← Home</button></div>${merged.length ? merged.map((p) => `<div class="pdf-row"><div><strong>${escHtml(p.title)}</strong><div class="sub">${escHtml(p.subject)}</div></div>${p.url ? `<a class="back-btn" style="text-decoration:none;" href="${escHtml(p.url)}" download>Save</a>` : ""}</div>`).join("") : '<div class="sub">Abhi koi PDF available nahi hai.</div>'}`;
+        return;
+      }
       const d = loadData();
       panelView.innerHTML = `<div class="ch-head"><strong>${escHtml(name)}</strong><button type="button" class="back-btn" onclick="showSubjects()">Band</button></div><div>${name === "XP Rank" ? "#1 SUMAN ROY — " + escHtml(String(d.xp)) + " XP" : escHtml(name) + " active hai."}</div>`;
     }
@@ -542,7 +620,10 @@
       return openPanel(name);
     }
 
-    syncHomeCounters();
+    (async () => {
+      catalogPapers = await loadCatalogPapers();
+      syncHomeCounters();
+    })();
   </script>
 </body>
 </html>
