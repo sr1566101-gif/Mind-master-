@@ -62,6 +62,15 @@
       color: #ffffff;
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
       flex-shrink: 0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-text h1 {
@@ -633,13 +642,18 @@
     <!-- Top Header -->
     <header class="header">
       <div class="brand-left">
-        <div class="logo-circle">MM</div>
+        <div class="logo-circle" id="logoCircle" title="Logo change karne ke liye click karein" onclick="triggerLogoUpload()">
+          <img id="logoImg" alt="Mind Master Logo" style="display:none;" />
+          <span id="logoFallback">MM</span>
+        </div>
+        <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
         <div class="brand-text">
           <h1>Mind Master</h1>
           <p>Class 12 Arts • Bihar Board</p>
         </div>
       </div>
       <div class="header-right">
+        <button class="avatar-btn" title="Logo Upload Karein" onclick="triggerLogoUpload()">🖼️</button>
         <button class="avatar-btn" title="Reset 0% Progress" onclick="resetAll()">↻</button>
         <button class="avatar-btn" title="Profile">🧑</button>
       </div>
@@ -781,6 +795,41 @@
   </div>
 
   <script>
+    const LOGO_KEY = 'mind_master_logo_v1';
+
+    function applyLogo(dataUrl) {
+      const img = document.getElementById('logoImg');
+      const fallback = document.getElementById('logoFallback');
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.style.display = 'block';
+        fallback.style.display = 'none';
+      } else {
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        fallback.style.display = 'inline';
+      }
+    }
+
+    function triggerLogoUpload() {
+      document.getElementById('logoFileInput').click();
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(LOGO_KEY, reader.result);
+        } catch (e) {
+          // Agar image bahut badi ho toh bhi session mein dikhegi
+        }
+        applyLogo(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
     const SUBJECTS = [
       {
         id: 'history', name: 'History', hi: 'इतिहास', icon: '🏛️', ch: 15, qs: 1500, theme: 'dark-history',
@@ -984,6 +1033,7 @@
       }
     }
 
+    applyLogo(localStorage.getItem(LOGO_KEY));
     renderStudy();
   </script>
 </body>
