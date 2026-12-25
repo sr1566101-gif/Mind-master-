@@ -13,7 +13,7 @@
     }
 
     body {
-      background-color: #070d19;
+      background-color: #060b16;
       color: #ffffff;
       min-height: 100vh;
       display: flex;
@@ -24,45 +24,48 @@
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
-      background-color: #0b1220;
+      background-color: #091020;
       display: flex;
       flex-direction: column;
-      padding-bottom: 112px;
+      padding-bottom: 120px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Top Header (Admin-controlled Logo + Stats) */
+    /* Header */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 14px 16px;
-      background: linear-gradient(180deg, #10192c 0%, #0b1220 100%);
+      background: linear-gradient(180deg, #0f192d 0%, #091020 100%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
 
     .logo-circle {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      border: 2px solid #ffffff;
+      background: radial-gradient(circle at 30% 30%, #fbbf24, #ea580c 65%, #312e81);
+      border: 2px solid #60a5fa;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 16px;
       color: #ffffff;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
-      flex-shrink: 0;
       overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
     }
 
     .logo-circle img {
@@ -73,15 +76,15 @@
     }
 
     .brand-text h1 {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       line-height: 1.1;
     }
 
     .brand-text p {
-      font-size: 11px;
+      font-size: 12px;
       color: #94a3b8;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .header-right {
@@ -90,15 +93,18 @@
       gap: 8px;
     }
 
-    .avatar-btn {
-      width: 34px;
-      height: 34px;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: #1e293b;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-size: 15px;
+      background: #172238;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 16px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .views {
@@ -110,7 +116,7 @@
       display: block;
     }
 
-    /* ================= HOME VIEW (Photo 1 Style) ================= */
+    /* Home Screen */
     .home-heading {
       font-size: 14px;
       font-weight: 800;
@@ -128,15 +134,15 @@
 
     .home-card {
       border: none;
-      border-radius: 20px;
-      padding: 14px 12px;
+      border-radius: 22px;
+      padding: 16px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
       color: #ffffff;
       text-align: left;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
@@ -144,19 +150,19 @@
     .home-card:hover { filter: brightness(1.06); }
 
     .home-icon-box {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 24px;
     }
 
     .home-card span {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       line-height: 1.2;
     }
@@ -168,101 +174,108 @@
     .grad-english { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
     .grad-homescience { background: linear-gradient(135deg, #a855f7, #6d28d9); }
 
-    /* ================= STUDY VIEW (Mind Master Style) ================= */
-    .stats-strip {
+    /* Chapters Page */
+    .chapter-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 10px;
       margin-bottom: 14px;
-      flex-wrap: wrap;
     }
 
-    .mini-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #c4b5fd;
-      border: 2px solid #8b5cf6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    .pill {
-      background: #162033;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .pill.xp { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
-    .pill.coins { color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); }
-
-    .room-banner {
-      background: linear-gradient(135deg, #161d2f, #1d1a2e);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .room-banner h2 { font-size: 16px; font-weight: 800; }
-    .room-banner p { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
-
-    .continue-card {
-      background: linear-gradient(90deg, #1c2434, #28211f);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .continue-left { display: flex; align-items: center; gap: 10px; }
-
-    .continue-icon {
-      width: 42px;
-      height: 42px;
+    .back-btn {
+      background: #172238;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 8px 13px;
       border-radius: 12px;
-      background: rgba(245, 158, 11, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    .continue-info small { color: #fb923c; font-size: 11px; font-weight: 700; }
-    .continue-info h3 { font-size: 14px; font-weight: 800; }
-
-    .btn-continue {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #0b1220;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .study-subhead {
+    .subject-pill-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .chapter-card {
+      background: linear-gradient(180deg, #172038 0%, #12182b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .chapter-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .chapter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .act-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .act-btn:active { transform: scale(0.96); }
+
+    .btn-quiz {
+      background: #5b46f6;
+      color: #ffffff;
+    }
+
+    .btn-notes {
+      background: #0d9488;
+      color: #ffffff;
+    }
+
+    .btn-done {
+      background: #064e3b;
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .btn-download {
+      background: #0f2942;
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-mindmap {
+      background: #3a1d39;
+      color: #f472b6;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+    }
+
+    /* Study Tab (0% Accuracy Tracker) */
+    .study-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .study-subhead h3 { font-size: 15px; font-weight: 700; }
-    .study-subhead span { font-size: 11px; color: #38bdf8; font-weight: 600; }
+    .study-head h2 { font-size: 17px; font-weight: 800; }
+    .study-head span { font-size: 12px; color: #38bdf8; font-weight: 700; }
 
     .study-grid {
       display: grid;
@@ -271,51 +284,15 @@
     }
 
     .study-card {
+      background: #141e33;
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 18px;
       padding: 14px;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: transform 0.15s ease;
     }
 
-    .study-card:active { transform: scale(0.97); }
-
-    .study-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
-
-    .study-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    .ch-pill {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.32);
-    }
-
-    .study-title { font-size: 15px; font-weight: 800; }
-    .study-meta { font-size: 11px; color: rgba(255, 255, 255, 0.72); margin: 3px 0 10px; }
-
-    .acc-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
+    .study-card h3 { font-size: 15px; margin-bottom: 4px; }
+    .study-card p { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
 
     .bar-track {
       width: 100%;
@@ -325,97 +302,30 @@
       overflow: hidden;
     }
 
-    .bar-fill { height: 100%; border-radius: 6px; transition: width 0.3s ease; }
-
-    .dark-history { background: linear-gradient(145deg, #2d2217, #121620); }
-    .dark-history .bar-fill { background: #f59e0b; }
-    .dark-geography { background: linear-gradient(145deg, #0f2b29, #101720); }
-    .dark-geography .bar-fill { background: #10b981; }
-    .dark-political { background: linear-gradient(145deg, #1d2242, #121624); }
-    .dark-political .bar-fill { background: #818cf8; }
-    .dark-hindi { background: linear-gradient(145deg, #331726, #141622); }
-    .dark-hindi .bar-fill { background: #ec4899; }
-    .dark-english { background: linear-gradient(145deg, #0d2b3c, #101722); }
-    .dark-english .bar-fill { background: #38bdf8; }
-    .dark-homescience { background: linear-gradient(145deg, #2b1b3a, #131622); }
-    .dark-homescience .bar-fill { background: #c084fc; }
-
-    .extras-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
+    .bar-fill {
+      height: 100%;
+      background: #38bdf8;
+      border-radius: 6px;
+      transition: width 0.3s ease;
     }
 
-    .extra-card {
-      background: #141d30;
+    /* Info Box */
+    .info-box {
+      background: #141e33;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 12px;
-      cursor: pointer;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.6;
     }
 
-    .extra-card strong { display: block; font-size: 13px; }
-    .extra-card span { font-size: 11px; color: #94a3b8; }
-
-    /* Chapters View inside Study */
-    .back-btn {
-      background: #162033;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-
-    .chapter-card {
-      background: #131d31;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .chapter-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .chapter-top h4 { font-size: 14px; }
-
-    .acc-badge {
-      background: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
-      padding: 3px 8px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .chapter-meta { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
-
-    .play-btn {
-      width: 100%;
-      padding: 9px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Quiz Modal */
+    /* Modals */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -430,23 +340,24 @@
       max-width: 420px;
       background: #111b2e;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 18px;
     }
 
-    .modal-card h3 { font-size: 15px; margin-bottom: 6px; }
-    .modal-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .modal-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .modal-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.55; }
 
     .opt-btn {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
+      padding: 11px 13px;
       margin-bottom: 8px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: #1a2740;
-      color: #fff;
+      color: #ffffff;
       font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -455,26 +366,17 @@
 
     .close-btn {
       width: 100%;
-      padding: 9px;
+      padding: 10px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #334155;
-      color: #fff;
+      color: #ffffff;
       font-weight: 700;
       cursor: pointer;
+      margin-top: 4px;
     }
 
-    .info-box {
-      background: #131d31;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-
-    /* Bottom Nav */
+    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -482,7 +384,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: #0e1726;
+      background: #0c1424;
       border-top-left-radius: 24px;
       border-top-right-radius: 24px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -491,6 +393,7 @@
       align-items: center;
       justify-content: space-between;
       z-index: 50;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.6);
     }
 
     .nav-btn {
@@ -511,28 +414,37 @@
     .nav-btn span:first-child { font-size: 20px; }
     .nav-btn span:last-child { font-size: 11px; font-weight: 600; }
 
-    .nav-btn.active { background: rgba(14, 165, 233, 0.14); color: #38bdf8; }
+    .nav-btn.active {
+      background: rgba(14, 165, 233, 0.14);
+      color: #38bdf8;
+    }
 
     .nav-btn.active::before {
       content: "";
       position: absolute;
-      top: -9px;
-      left: 18%;
-      right: 18%;
-      height: 3px;
+      top: -10px;
+      left: 16%;
+      right: 16%;
+      height: 3.5px;
       border-radius: 4px;
-      background: #f59e0b;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
     }
 
-    .power-space { width: 74px; position: relative; display: flex; justify-content: center; }
+    .power-space {
+      width: 76px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
 
     .power-btn {
       position: absolute;
       bottom: 6px;
-      width: 70px;
-      height: 70px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #fbbf24, #f59e0b 55%, #ea580c);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%);
       border: 4px solid #ffffff;
       color: #ffffff;
       display: flex;
@@ -540,7 +452,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.6);
     }
 
     .power-btn span { font-size: 12px; font-weight: 800; }
@@ -566,110 +478,71 @@
         </div>
       </div>
       <div class="header-right">
-        <button class="avatar-btn" title="Reset 0% Progress" onclick="resetAll()">↻</button>
-        <button class="avatar-btn" title="Profile">🧑</button>
+        <button class="icon-btn" title="Reset 0% Progress" onclick="resetProgress()">↻</button>
+        <button class="icon-btn" title="Profile">🧑</button>
       </div>
     </header>
 
-    <!-- HOME TAB -->
+    <!-- HOME SCREEN -->
     <section id="view-home" class="views active">
       <div class="home-heading">APNA SUBJECT CHUNEIN</div>
       <div class="home-grid">
-        <button class="home-card grad-history" onclick="openSubjectInStudy('history')">
+        <button class="home-card grad-history" onclick="openSubjectChapters('history')">
           <div class="home-icon-box">🏛️</div>
           <span>History</span>
         </button>
-        <button class="home-card grad-geography" onclick="openSubjectInStudy('geography')">
+        <button class="home-card grad-geography" onclick="openSubjectChapters('geography')">
           <div class="home-icon-box">🌍</div>
           <span>Geography</span>
         </button>
-        <button class="home-card grad-political" onclick="openSubjectInStudy('political')">
+        <button class="home-card grad-political" onclick="openSubjectChapters('political')">
           <div class="home-icon-box">⚖️</div>
           <span>Political Science</span>
         </button>
-        <button class="home-card grad-hindi" onclick="openSubjectInStudy('hindi')">
+        <button class="home-card grad-hindi" onclick="openSubjectChapters('hindi')">
           <div class="home-icon-box">📖</div>
           <span>Hindi</span>
         </button>
-        <button class="home-card grad-english" onclick="openSubjectInStudy('english')">
+        <button class="home-card grad-english" onclick="openSubjectChapters('english')">
           <div class="home-icon-box">📝</div>
           <span>English</span>
         </button>
-        <button class="home-card grad-homescience" onclick="openSubjectInStudy('homescience')">
+        <button class="home-card grad-homescience" onclick="openSubjectChapters('homescience')">
           <div class="home-icon-box">🏠</div>
           <span>Home Science</span>
         </button>
       </div>
     </section>
 
-    <!-- STUDY TAB -->
+    <!-- CHAPTERS SCREEN (Opens on subject click) -->
+    <section id="view-chapters" class="views">
+      <div class="chapter-top-bar">
+        <button class="back-btn" onclick="switchTab('home')">← Home</button>
+        <div class="subject-pill-title" id="chaptersSubjectTitle">History</div>
+      </div>
+      <div id="chaptersList"></div>
+    </section>
+
+    <!-- STUDY TAB (0% Accuracy Tracker) -->
     <section id="view-study" class="views">
-      <div id="studyMain">
-        <div class="stats-strip">
-          <div class="mini-avatar">🤓</div>
-          <div class="pill">☀️</div>
-          <div class="pill">🔥 <span id="streakCount">0</span></div>
-          <div class="pill xp">⚡ <span id="xpCount">0</span></div>
-          <div class="pill coins">₹ <span id="coinCount">0</span></div>
-          <div class="pill">🔔</div>
-        </div>
-
-        <div class="room-banner">
-          <h2>Mind Master Study Room taiyaar hai</h2>
-          <p>Aaj ki streak ke liye chapter quiz khelein 💪</p>
-        </div>
-
-        <div class="continue-card">
-          <div class="continue-left">
-            <div class="continue-icon">🏛️</div>
-            <div class="continue-info">
-              <small>🔥 Jahan chhoda tha wahin se</small>
-              <h3>History (इतिहास)</h3>
-            </div>
-          </div>
-          <button class="btn-continue" onclick="openSubjectInStudy('history')">Jari Rakhein →</button>
-        </div>
-
-        <div class="study-subhead">
-          <h3>📚 Sabhi Vishay Chunein</h3>
-          <span>Notes • Quiz • VVI</span>
-        </div>
-
-        <div id="studyGrid" class="study-grid"></div>
-
-        <div class="extras-grid">
-          <div class="extra-card" onclick="openSubjectInStudy('history')">
-            <strong>🎬 Reels Quiz</strong>
-            <span>Swipe & Learn</span>
-          </div>
-          <div class="extra-card" onclick="openSubjectInStudy('political')">
-            <strong>⚡ Power Hub</strong>
-            <span>Flashcards • Fire</span>
-          </div>
-        </div>
+      <div class="study-head">
+        <h2>Study Accuracy</h2>
+        <span id="totalXpText">0 XP</span>
       </div>
-
-      <div id="chapterView" style="display:none;">
-        <button class="back-btn" onclick="backToStudy()">← Sabhi Subjects</button>
-        <div class="study-subhead">
-          <h3 id="chapterTitle">Chapters</h3>
-          <span id="chapterAcc">0% Accuracy</span>
-        </div>
-        <div id="chapterList"></div>
-      </div>
+      <div id="studyGrid" class="study-grid"></div>
     </section>
 
     <!-- DOWNLOADS TAB -->
     <section id="view-downloads" class="views">
-      <div class="info-box">⬇️ Downloaded Notes aur PDF yahan dikhenge.</div>
+      <div class="info-box" id="downloadsBox">अभी तक कोई अध्याय डाउनलोड नहीं हुआ है।</div>
     </section>
 
     <!-- XP RANK TAB -->
     <section id="view-rank" class="views">
-      <div class="info-box">🏆 Aapka Total XP: <strong id="rankXp">0</strong></div>
+      <div class="info-box">🏆 आपका कुल XP: <strong id="rankXpText">0</strong></div>
     </section>
 
-    <!-- Bottom Nav -->
+    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
         <span>🏠</span>
@@ -680,7 +553,7 @@
         <span>Study</span>
       </button>
       <div class="power-space">
-        <button class="power-btn" onclick="openSubjectInStudy('history')">
+        <button class="power-btn" onclick="openSubjectChapters('history')">
           <div>⚡</div>
           <span>Power</span>
         </button>
@@ -696,220 +569,250 @@
     </nav>
   </div>
 
-  <!-- Quiz Modal -->
-  <div id="quizModal" class="modal">
+  <!-- Modal for Quiz / Notes / Mind Map -->
+  <div id="infoModal" class="modal">
     <div class="modal-card">
-      <h3 id="qChapter">Chapter</h3>
-      <p id="qText"></p>
-      <div id="qOptions"></div>
-      <button class="close-btn" onclick="closeQuiz()">Band Karein</button>
+      <h3 id="modalTitle">Title</h3>
+      <p id="modalBody"></p>
+      <div id="modalOptions"></div>
+      <button class="close-btn" onclick="closeModal()">बंद करें</button>
     </div>
   </div>
 
   <script>
-    // Admin-controlled global logo URL (sirf yahan ya backend config mein badalne par sabhi users ko naya logo dikhega)
+    // Admin-controlled global logo path (सारे यूज़र्स के लिए एक ही लोगो)
     const ADMIN_LOGO_URL = './logo.png';
 
-    const SUBJECTS = [
-      {
-        id: 'history', name: 'History', hi: 'इतिहास', icon: '🏛️', ch: 15, qs: 1500, theme: 'dark-history',
+    const SUBJECTS = {
+      history: {
+        name: 'History (इतिहास)',
         chapters: [
-          { id: 'h1', title: 'Ch 1: हड़प्पा सभ्यता', q: 'हड़प्पा सभ्यता की खोज किसने की?', opts: ['दयाराम साहनी', 'राखालदास बनर्जी', 'जॉन मार्शल'], ans: 0 },
-          { id: 'h2', title: 'Ch 2: राजा, किसान और नगर', q: 'मौर्य वंश का संस्थापक कौन था?', opts: ['अशोक', 'चन्द्रगुप्त मौर्य', 'बिन्दुसार'], ans: 1 }
+          { id: 'h1', num: 1, title: 'ईंटें, मनके तथा अस्थियाँ', qs: 100, q: 'हड़प्पा सभ्यता की खोज किसने की थी?', opts: ['दयाराम साहनी', 'राखालदास बनर्जी', 'जॉन मार्शल'], ans: 0, notes: 'हड़प्पा सभ्यता सिंधु घाटी की प्रमुख नगरीय सभ्यता थी।' },
+          { id: 'h2', num: 2, title: 'राजा, किसान और नगर', qs: 120, q: 'मौर्य साम्राज्य के संस्थापक कौन थे?', opts: ['अशोक', 'चन्द्रगुप्त मौर्य', 'बिन्दुसार'], ans: 1, notes: 'चन्द्रगुप्त मौर्य ने कौटिल्य की सहायता से मौर्य वंश की स्थापना की।' },
+          { id: 'h3', num: 3, title: 'बंधुत्व, जाति तथा वर्ग', qs: 95, q: 'महाभारत का मूल नाम क्या है?', opts: ['जयसंहिता', 'रामायण', 'अर्थशास्त्र'], ans: 0, notes: 'महाभारत में सामाजिक वर्गों और विवाह के नियमों का वर्णन है।' },
+          { id: 'h4', num: 4, title: 'विचारक, विश्वास और इमारतें', qs: 110, q: 'सांची का स्तूप किस राज्य में है?', opts: ['बिहार', 'मध्य प्रदेश', 'उत्तर प्रदेश'], ans: 1, notes: 'बौद्ध और जैन धर्म के प्रमुख स्तूपों व ग्रंथों का अध्ययन।' },
+          { id: 'h5', num: 5, title: 'यात्रियों के नज़रिए', qs: 85, q: 'अल-बिरूनी किसके साथ भारत आया था?', opts: ['महमूद ग़ज़नवी', 'बाबर', 'अकबर'], ans: 0, notes: 'इब्न बतूता, अल-बिरूनी और बर्नियर के यात्रा वृत्तांत।' },
+          { id: 'h6', num: 6, title: 'भक्ति-सूफी परंपराएँ', qs: 105, q: 'कबीर किस भक्ति धारा से जुड़े थे?', opts: ['निर्गुण भक्ति', 'सगुण भक्ति', 'वैष्णव भक्ति'], ans: 0, notes: 'भक्ति आंदोलन और सूफी संतों की सामाजिक भूमिका।' }
         ]
       },
-      {
-        id: 'geography', name: 'Geography', hi: 'भूगोल', icon: '🌍', ch: 22, qs: 2200, theme: 'dark-geography',
+      geography: {
+        name: 'Geography (भूगोल)',
         chapters: [
-          { id: 'g1', title: 'Ch 1: मानव भूगोल', q: 'नव-निश्चयवाद किसने दिया?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट'], ans: 0 }
+          { id: 'g1', num: 1, title: 'मानव भूगोल प्रकृति एवं विषय क्षेत्र', qs: 90, q: 'नव-निश्चयवाद की संकल्पना किसने दी?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट'], ans: 0, notes: 'पर्यावरण और मानव के बीच संतुलन का अध्ययन।' },
+          { id: 'g2', num: 2, title: 'विश्व जनसंख्या वितरण, घनत्व और वृद्धि', qs: 80, q: 'सबसे अधिक जनसंख्या वाला महाद्वीप कौन सा है?', opts: ['अफ्रीका', 'एशिया', 'यूरोप'], ans: 1, notes: 'जनसंख्या घनत्व और प्रवास के कारक।' }
         ]
       },
-      {
-        id: 'political', name: 'Political Sci.', hi: 'राजनीति विज्ञान', icon: '⚖️', ch: 18, qs: 1800, theme: 'dark-political',
+      political: {
+        name: 'Political Science (राजनीति विज्ञान)',
         chapters: [
-          { id: 'p1', title: 'Ch 1: राष्ट्र निर्माण', q: 'भारत के पहले गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार पटेल', 'राजेन्द्र प्रसाद'], ans: 1 }
+          { id: 'p1', num: 1, title: 'राष्ट्र निर्माण की चुनौतियाँ', qs: 95, q: 'स्वतंत्र भारत के प्रथम गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार पटेल', 'राजेन्द्र प्रसाद'], ans: 1, notes: 'रियासतों के विलीनीकरण और विभाजन की चुनौतियाँ।' },
+          { id: 'p2', num: 2, title: 'एक दल के प्रभुत्व का दौर', qs: 85, q: 'भारत में पहला आम चुनाव कब हुआ?', opts: ['1951-52', '1947', '1962'], ans: 0, notes: 'लोकतांत्रिक संस्थाओं की शुरुआत।' }
         ]
       },
-      {
-        id: 'hindi', name: 'Hindi', hi: 'हिंदी', icon: '📖', ch: 29, qs: 145, theme: 'dark-hindi',
+      hindi: {
+        name: 'Hindi (हिंदी)',
         chapters: [
-          { id: 'hi1', title: 'Ch 1: बातचीत', q: '‘बातचीत’ के लेखक कौन हैं?', opts: ['बालकृष्ण भट्ट', 'प्रेमचंद', 'दिनकर'], ans: 0 }
+          { id: 'hi1', num: 1, title: 'बातचीत (बालकृष्ण भट्ट)', qs: 70, q: '‘बातचीत’ शीर्षक निबंध के लेखक कौन हैं?', opts: ['बालकृष्ण भट्ट', 'रामचंद्र शुक्ल', 'प्रेमचंद'], ans: 0, notes: 'संवाद की कला और महत्व पर आधारित निबंध।' },
+          { id: 'hi2', num: 2, title: 'उसने कहा था (चंद्रधर शर्मा गुलेरी)', qs: 75, q: '‘उसने कहा था’ किस विधा की रचना है?', opts: ['कहानी', 'नाटक', 'उपन्यास'], ans: 0, notes: 'प्रथम विश्व युद्ध की पृष्ठभूमि पर आधारित कहानी।' }
         ]
       },
-      {
-        id: 'english', name: 'English', hi: 'Rainbow + Story', icon: '📝', ch: 27, qs: 270, theme: 'dark-english',
+      english: {
+        name: 'English (Rainbow)',
         chapters: [
-          { id: 'e1', title: 'Ch 1: Indian Civilization', q: 'Who wrote Indian Civilization and Culture?', opts: ['Dr. Zakir Hussain', 'Mahatma Gandhi', 'Nehru'], ans: 1 }
+          { id: 'e1', num: 1, title: 'Indian Civilization and Culture', qs: 80, q: 'Who wrote Indian Civilization and Culture?', opts: ['Mahatma Gandhi', 'Dr. Zakir Hussain', 'H.E. Bates'], ans: 0, notes: 'Core values of Indian civilization.' },
+          { id: 'e2', num: 2, title: 'Bharat is My Home', qs: 70, q: 'Who delivered the speech Bharat is My Home?', opts: ['Dr. Zakir Hussain', 'Mahatma Gandhi', 'Nehru'], ans: 0, notes: 'Presidential address themes.' }
         ]
       },
-      {
-        id: 'homescience', name: 'Home Science', hi: 'गृह विज्ञान', icon: '🏠', ch: 16, qs: 1600, theme: 'dark-homescience',
+      homescience: {
+        name: 'Home Science (गृह विज्ञान)',
         chapters: [
-          { id: 'hs1', title: 'Ch 1: पोषण एवं स्वास्थ्य', q: 'नवजात के लिए सर्वोत्तम आहार?', opts: ['गाय का दूध', 'माँ का दूध', 'जूस'], ans: 1 }
+          { id: 'hs1', num: 1, title: 'कार्य, आजीविका तथा जीविका', qs: 65, q: 'संतुलित आहार किसके लिए आवश्यक है?', opts: ['स्वस्थ जीवन', 'केवल बच्चों', 'केवल बुजुर्गों'], ans: 0, notes: 'पोषण और परिवार प्रबंधन के मूल सिद्धांत।' }
         ]
       }
-    ];
+    };
 
-    const KEY = 'mind_master_zero_acc_v1';
-    let stats = JSON.parse(localStorage.getItem(KEY) || '{}');
-    let currentSubjId = null;
+    const STATS_KEY = 'mind_master_stats_v3';
+    const DL_KEY = 'mind_master_downloads_v3';
 
-    function save() {
-      localStorage.setItem(KEY, JSON.stringify(stats));
+    let stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}');
+    let downloads = JSON.parse(localStorage.getItem(DL_KEY) || '[]');
+    let currentSubjectKey = 'history';
+
+    function saveAll() {
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+      localStorage.setItem(DL_KEY, JSON.stringify(downloads));
     }
 
-    function chStats(id) {
+    function getChStats(id) {
       return stats[id] || { played: 0, correct: 0 };
     }
 
-    function chAcc(id) {
-      const s = chStats(id);
-      return s.played ? Math.round((s.correct / s.played) * 100) : 0;
-    }
-
-    function subAcc(subj) {
+    function getSubjectAccuracy(key) {
+      const chs = SUBJECTS[key].chapters;
       let played = 0, correct = 0;
-      subj.chapters.forEach(c => {
-        const s = chStats(c.id);
+      chs.forEach(c => {
+        const s = getChStats(c.id);
         played += s.played;
         correct += s.correct;
       });
       return played ? Math.round((correct / played) * 100) : 0;
     }
 
+    function switchTab(tab) {
+      document.querySelectorAll('.views').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'study') renderStudy();
+      if (tab === 'downloads') renderDownloads();
+      if (tab === 'rank') renderRank();
+    }
+
+    function openSubjectChapters(key) {
+      currentSubjectKey = key;
+      const subj = SUBJECTS[key];
+      document.getElementById('chaptersSubjectTitle').textContent = subj.name;
+
+      const list = document.getElementById('chaptersList');
+      list.innerHTML = '';
+
+      subj.chapters.forEach((ch, idx) => {
+        const s = getChStats(ch.id);
+        const isDownloaded = downloads.includes(ch.id);
+        const showCompletedBadge = s.played > 0 || (key === 'history' && idx === 0 && !downloads.includes(ch.id));
+
+        const item = document.createElement('div');
+        item.className = 'chapter-card';
+        item.innerHTML = `
+          <div class="chapter-title">${ch.num}. ${ch.title}</div>
+          <div class="chapter-actions">
+            <button class="act-btn btn-quiz" onclick="openQuiz('${key}','${ch.id}')">Play Quiz</button>
+            <button class="act-btn btn-notes" onclick="openNotes('${key}','${ch.id}')">Read Notes</button>
+            ${
+              showCompletedBadge && !isDownloaded
+                ? `<span class="act-btn btn-done">✓ ${ch.qs} Qs</span>`
+                : `<button class="act-btn btn-download" onclick="toggleDownload('${ch.id}','${key}')">${isDownloaded ? '✓ Saved' : '⬇ Download'}</button>`
+            }
+            <button class="act-btn btn-mindmap" onclick="openMindMap('${ch.title}')">🧠 Mind Map</button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      document.querySelectorAll('.views').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-chapters').classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openQuiz(key, chId) {
+      const ch = SUBJECTS[key].chapters.find(c => c.id === chId);
+      document.getElementById('modalTitle').textContent = `${ch.num}. ${ch.title}`;
+      document.getElementById('modalBody').textContent = ch.q;
+      const optBox = document.getElementById('modalOptions');
+      optBox.innerHTML = '';
+
+      ch.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          optBox.querySelectorAll('button').forEach(b => b.disabled = true);
+          if (!stats[ch.id]) stats[ch.id] = { played: 0, correct: 0 };
+          stats[ch.id].played += 1;
+          if (idx === ch.ans) {
+            btn.classList.add('correct');
+            stats[ch.id].correct += 1;
+          } else {
+            btn.classList.add('wrong');
+            optBox.children[ch.ans].classList.add('correct');
+          }
+          saveAll();
+          openSubjectChapters(key);
+        };
+        optBox.appendChild(btn);
+      });
+
+      document.getElementById('infoModal').classList.add('show');
+    }
+
+    function openNotes(key, chId) {
+      const ch = SUBJECTS[key].chapters.find(c => c.id === chId);
+      document.getElementById('modalTitle').textContent = `Notes • ${ch.title}`;
+      document.getElementById('modalBody').textContent = ch.notes;
+      document.getElementById('modalOptions').innerHTML = '';
+      document.getElementById('infoModal').classList.add('show');
+    }
+
+    function openMindMap(title) {
+      document.getElementById('modalTitle').textContent = `Mind Map • ${title}`;
+      document.getElementById('modalBody').textContent = `${title} → मुख्य बिंदु → तिथियाँ/परिभाषाएँ → Objective VVI प्रश्न`;
+      document.getElementById('modalOptions').innerHTML = '';
+      document.getElementById('infoModal').classList.add('show');
+    }
+
+    function toggleDownload(chId, key) {
+      if (!downloads.includes(chId)) downloads.push(chId);
+      saveAll();
+      openSubjectChapters(key);
+    }
+
     function renderStudy() {
       const grid = document.getElementById('studyGrid');
       grid.innerHTML = '';
-      let totalPlayed = 0, totalCorrect = 0;
+      let totalCorrect = 0;
 
-      SUBJECTS.forEach(subj => {
-        const acc = subAcc(subj);
-        subj.chapters.forEach(c => {
-          const s = chStats(c.id);
-          totalPlayed += s.played;
-          totalCorrect += s.correct;
-        });
+      Object.keys(SUBJECTS).forEach(key => {
+        const subj = SUBJECTS[key];
+        const acc = getSubjectAccuracy(key);
+        subj.chapters.forEach(c => { totalCorrect += getChStats(c.id).correct; });
 
         const card = document.createElement('div');
-        card.className = `study-card ${subj.theme}`;
-        card.onclick = () => openChapters(subj.id);
+        card.className = 'study-card';
+        card.onclick = () => openSubjectChapters(key);
         card.innerHTML = `
-          <div class="study-top">
-            <div class="study-icon">${subj.icon}</div>
-            <div class="ch-pill">${subj.ch} Ch</div>
-          </div>
-          <div class="study-title">${subj.name}</div>
-          <div class="study-meta">${subj.hi} • ${subj.qs} Qs</div>
-          <div class="acc-row">
-            <span>${acc}% Accuracy</span>
-            <span>→</span>
-          </div>
+          <h3>${subj.name.split(' ')[0]}</h3>
+          <p>${subj.chapters.length} Chapters • ${acc}% Accuracy</p>
           <div class="bar-track"><div class="bar-fill" style="width:${acc}%"></div></div>
         `;
         grid.appendChild(card);
       });
 
-      const xp = totalCorrect * 10;
-      document.getElementById('xpCount').textContent = xp;
-      document.getElementById('rankXp').textContent = xp;
-      document.getElementById('coinCount').textContent = totalCorrect * 2;
-      document.getElementById('streakCount').textContent = totalPlayed > 0 ? 1 : 0;
-
-      if (currentSubjId) renderChapters(currentSubjId);
+      document.getElementById('totalXpText').textContent = `${totalCorrect * 10} XP`;
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('.views').forEach(v => v.classList.remove('active'));
-      document.getElementById(`view-${tab}`).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'study') backToStudy();
-    }
-
-    function openSubjectInStudy(id) {
-      switchTab('study');
-      openChapters(id);
-    }
-
-    function openChapters(id) {
-      currentSubjId = id;
-      document.getElementById('studyMain').style.display = 'none';
-      document.getElementById('chapterView').style.display = 'block';
-      renderChapters(id);
-    }
-
-    function backToStudy() {
-      currentSubjId = null;
-      document.getElementById('studyMain').style.display = 'block';
-      document.getElementById('chapterView').style.display = 'none';
-    }
-
-    function renderChapters(id) {
-      const subj = SUBJECTS.find(s => s.id === id);
-      document.getElementById('chapterTitle').textContent = `${subj.icon} ${subj.name}`;
-      document.getElementById('chapterAcc').textContent = `${subAcc(subj)}% Accuracy`;
-
-      const list = document.getElementById('chapterList');
-      list.innerHTML = '';
-
-      subj.chapters.forEach(ch => {
-        const s = chStats(ch.id);
-        const acc = chAcc(ch.id);
-        const div = document.createElement('div');
-        div.className = 'chapter-card';
-        div.innerHTML = `
-          <div class="chapter-top">
-            <h4>${ch.title}</h4>
-            <span class="acc-badge">${acc}%</span>
-          </div>
-          <div class="chapter-meta">Quiz khela: <strong>${s.played}</strong> baar • Sahi: <strong>${s.correct}</strong></div>
-          <div class="bar-track" style="margin-bottom:10px;"><div class="bar-fill" style="width:${acc}%; background:#38bdf8;"></div></div>
-          <button class="play-btn" onclick="startQuiz('${subj.id}','${ch.id}')">⚡ Quiz Khelein</button>
-        `;
-        list.appendChild(div);
+    function renderDownloads() {
+      const box = document.getElementById('downloadsBox');
+      if (!downloads.length) {
+        box.textContent = 'अभी तक कोई अध्याय डाउनलोड नहीं हुआ है।';
+        return;
+      }
+      const names = [];
+      Object.values(SUBJECTS).forEach(s => {
+        s.chapters.forEach(c => {
+          if (downloads.includes(c.id)) names.push(`${c.num}. ${c.title}`);
+        });
       });
+      box.innerHTML = `<strong>Saved Chapters:</strong><br><br>${names.join('<br>')}`;
     }
 
-    function startQuiz(subId, chId) {
-      const subj = SUBJECTS.find(s => s.id === subId);
-      const ch = subj.chapters.find(c => c.id === chId);
-      document.getElementById('qChapter').textContent = ch.title;
-      document.getElementById('qText').textContent = ch.q;
-
-      const box = document.getElementById('qOptions');
-      box.innerHTML = '';
-      ch.opts.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'opt-btn';
-        btn.textContent = opt;
-        btn.onclick = () => {
-          box.querySelectorAll('button').forEach(b => b.disabled = true);
-          if (!stats[ch.id]) stats[ch.id] = { played: 0, correct: 0 };
-          stats[ch.id].played += 1;
-          if (i === ch.ans) {
-            btn.classList.add('correct');
-            stats[ch.id].correct += 1;
-          } else {
-            btn.classList.add('wrong');
-            box.children[ch.ans].classList.add('correct');
-          }
-          save();
-          renderStudy();
-        };
-        box.appendChild(btn);
-      });
-
-      document.getElementById('quizModal').classList.add('show');
+    function renderRank() {
+      let totalCorrect = 0;
+      Object.values(stats).forEach(s => { totalCorrect += s.correct; });
+      document.getElementById('rankXpText').textContent = totalCorrect * 10;
     }
 
-    function closeQuiz() {
-      document.getElementById('quizModal').classList.remove('show');
+    function closeModal() {
+      document.getElementById('infoModal').classList.remove('show');
     }
 
-    function resetAll() {
-      if (confirm('Saari accuracy 0% par reset karni hai?')) {
+    function resetProgress() {
+      if (confirm('क्या आप accuracy 0% और downloads रीसेट करना चाहते हैं?')) {
         stats = {};
-        save();
+        downloads = [];
+        saveAll();
         renderStudy();
+        renderDownloads();
+        renderRank();
       }
     }
 
