@@ -6,100 +6,364 @@
   <title>Mini Master — 12th Arts</title>
   <meta name="theme-color" content="#070b16" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    html, body { background: #070b16; color: #f8fafc; min-height: 100vh; padding-bottom: 120px; -webkit-tap-highlight-color: transparent; }
-
-    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #0b1020; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 30; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .mm-badge { width: 44px; height: 44px; border-radius: 50%; background: #11182c; border: 2.5px solid #facc15; color: #fde047; font-weight: 900; display: grid; place-items: center; }
-    .title { font-size: 20px; font-weight: 900; color: #facc15; line-height: 1.1; }
-    .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
-
-    .wrap { max-width: 560px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .card { background: #10182c; border: 1px solid #24324d; border-radius: 16px; padding: 14px; line-height: 1.5; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .btn { border: none; border-radius: 13px; padding: 14px; font-size: 15px; font-weight: 800; color: #fff; background: #5b46e8; cursor: pointer; text-align: left; }
-    .err-box { background: #2a0d14; border: 1px solid #f43f5e; color: #fecdd3; border-radius: 12px; padding: 12px; font-size: 12px; white-space: pre-wrap; display: none; }
-
-    /* Same-to-same Floating Dock */
-    .dock-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 0 10px 10px; pointer-events: none; }
-    .dock-bar {
-      position: relative; pointer-events: auto; max-width: 560px; margin: 0 auto;
-      background: #0d1526; border: 1px solid #1e2d4a; border-radius: 22px;
-      display: grid; grid-template-columns: 1fr 1fr 92px 1fr 1fr; align-items: center;
-      padding: 8px 6px; box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.55);
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     }
+
+    html, body {
+      background: #070b16;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding-bottom: 120px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: #0b1020;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mm-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #11182c;
+      border: 2.5px solid #facc15;
+      color: #fde047;
+      font-weight: 900;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mm-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #facc15;
+      line-height: 1.1;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .refresh-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: #5b46e8;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: #10182c;
+      border: 1px solid #24324d;
+      border-radius: 16px;
+      padding: 14px;
+      line-height: 1.5;
+    }
+
+    .err-box {
+      background: #2a0d14;
+      border: 1px solid #f43f5e;
+      color: #fecdd3;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    /* Subject Cards Grid */
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #cbd5e1;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .sub-card {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .sub-card:active {
+      transform: scale(0.96);
+    }
+
+    .sub-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .bg-his { background: linear-gradient(135deg, #6b5be6, #4338ca); }
+    .bg-geo { background: linear-gradient(135deg, #10b981, #047857); }
+    .bg-pol { background: linear-gradient(135deg, #f97316, #b45309); }
+    .bg-hin { background: linear-gradient(135deg, #f43f5e, #be123c); }
+    .bg-eng { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+    .bg-hom { background: linear-gradient(135deg, #a855f7, #6b21a8); }
+
+    /* Chapters Output List */
+    .ch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ch-item {
+      background: #0d1526;
+      border: 1px solid #24324d;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    /* Floating Bottom Navigation Dock */
+    .dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      padding: 0 10px 10px;
+      pointer-events: none;
+    }
+
+    .dock-bar {
+      position: relative;
+      pointer-events: auto;
+      max-width: 560px;
+      margin: 0 auto;
+      background: #0d1526;
+      border: 1px solid #1e2d4a;
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 90px 1fr 1fr;
+      align-items: center;
+      padding: 8px 6px;
+      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.55);
+    }
+
     .dock-btn {
-      background: transparent; border: 1px solid transparent; color: #cbd5e1;
-      font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; border-radius: 16px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 16px;
       transition: all 0.2s ease;
     }
-    .dock-btn .ico { font-size: 20px; line-height: 1; }
-    .dock-btn.active { background: #132c45; border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; }
 
-    .dock-power-slot { position: relative; display: flex; justify-content: center; align-items: center; }
+    .dock-btn .ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .dock-btn.active {
+      background: #132c45;
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+    }
+
+    .dock-power-slot {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     .dock-power-btn {
-      position: relative; top: -26px; width: 72px; height: 72px; border-radius: 50%;
+      position: relative;
+      top: -26px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
       border: 3px solid #ffffff;
       background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b 65%, #d97706 100%);
-      color: #fff; font-size: 11px; font-weight: 900; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-      box-shadow: 0 0 0 5px #070b16, 0 0 20px rgba(250, 204, 21, 0.75);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      box-shadow:
+        0 0 0 5px #070b16,
+        0 0 20px rgba(250, 204, 21, 0.75);
     }
-    .dock-power-btn:active { transform: scale(0.95); }
-    .dock-power-ico { font-size: 22px; line-height: 1; }
+
+    .dock-power-btn:active {
+      transform: scale(0.94);
+    }
+
+    .dock-power-ico {
+      font-size: 22px;
+      line-height: 1;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Header with logo.png -->
   <header class="topbar">
     <div class="brand">
-      <div class="mm-badge">MM</div>
+      <div class="mm-badge">
+        <img src="./logo.png" alt="Mini Master Logo" onerror="this.style.display='none'; this.parentElement.textContent='MM';" />
+      </div>
       <div>
         <div class="title">Mini Master</div>
         <div class="sub">कक्षा 12 कला • सुमन रॉय</div>
       </div>
     </div>
-    <button type="button" class="btn" style="padding:8px 14px;font-size:13px;" onclick="location.reload()">रीफ़्रेश</button>
+    <button type="button" class="refresh-btn" onclick="location.reload()">रीफ़्रेश</button>
   </header>
 
+  <!-- Main Content -->
   <main class="wrap">
     <div id="errBox" class="err-box"></div>
+
     <div class="card">
-      <strong>स्टेटस:</strong> ऐप सेफ़ मोड में चालू है।
-      <div style="margin-top:4px;color:#cbd5e1;font-size:14px;">XP: <span id="xp">1511</span> • स्ट्रीक: 4 दिन</div>
+      <strong>स्टेटस:</strong> ऐप चालू है।
+      <div style="margin-top:4px; color:#cbd5e1; font-size:14px;">
+        XP: <span id="xpVal">1511</span> • स्ट्रीक: 4 दिन
+      </div>
     </div>
 
-    <div class="grid">
-      <button type="button" class="btn" data-sub="History">🏛️ History</button>
-      <button type="button" class="btn" style="background:#059669;" data-sub="Geography">🌍 Geography</button>
-      <button type="button" class="btn" style="background:#ea580c;" data-sub="Pol Science">⚖️ Pol Science</button>
-      <button type="button" class="btn" style="background:#db2777;" data-sub="Hindi">📖 Hindi</button>
-    </div>
+    <!-- 6 Subject Cards -->
+    <section>
+      <div class="sec-title">APNA SUBJECT CHUNEIN</div>
+      <div class="sub-grid">
+        <button type="button" class="sub-card bg-his" onclick="openSub('History')">
+          <span class="sub-ico">🏛️</span><span>History</span>
+        </button>
+        <button type="button" class="sub-card bg-geo" onclick="openSub('Geography')">
+          <span class="sub-ico">🌍</span><span>Geography</span>
+        </button>
+        <button type="button" class="sub-card bg-pol" onclick="openSub('Political Science')">
+          <span class="sub-ico">⚖️</span><span>Political Science</span>
+        </button>
+        <button type="button" class="sub-card bg-hin" onclick="openSub('Hindi')">
+          <span class="sub-ico">📖</span><span>Hindi</span>
+        </button>
+        <button type="button" class="sub-card bg-eng" onclick="openSub('English')">
+          <span class="sub-ico">📝</span><span>English</span>
+        </button>
+        <button type="button" class="sub-card bg-hom" onclick="openSub('Home Science')">
+          <span class="sub-ico">🏠</span><span>Home Science</span>
+        </button>
+      </div>
+    </section>
 
-    <div class="card" id="outputBox">किसी विषय पर टैप करें।</div>
+    <!-- Chapters / Tab Output Box -->
+    <div class="card" id="outputBox">
+      किसी विषय पर टैप करके उसके सभी अध्याय देखें।
+    </div>
   </main>
 
+  <!-- Floating Bottom Dock -->
   <div class="dock-wrap">
     <nav class="dock-bar">
       <button type="button" class="dock-btn active" data-tab="Home" onclick="setActiveTab(this, 'Home')">
         <span class="ico">🏠</span>
         <span>Home</span>
       </button>
+
       <button type="button" class="dock-btn" data-tab="Study" onclick="setActiveTab(this, 'Study')">
         <span class="ico">📚</span>
         <span>Study</span>
       </button>
+
       <div class="dock-power-slot">
         <button type="button" class="dock-power-btn" onclick="openSub('Power Mode')">
           <span class="dock-power-ico">⚡</span>
           <span>Power</span>
         </button>
       </div>
+
       <button type="button" class="dock-btn" data-tab="Downloads" onclick="setActiveTab(this, 'Downloads')">
         <span class="ico">⬇️</span>
         <span>Downloads</span>
       </button>
+
       <button type="button" class="dock-btn" data-tab="XP Rank" onclick="setActiveTab(this, 'XP Rank')">
         <span class="ico">🏆</span>
         <span>XP Rank</span>
@@ -108,14 +372,96 @@
   </div>
 
   <script>
+    // White Screen Error Guard
     const errBox = document.getElementById("errBox");
     window.addEventListener("error", (e) => {
       errBox.style.display = "block";
       errBox.textContent = "JS Error: " + (e.message || "अज्ञात त्रुटि");
     });
 
+    // All Subjects Chapter Lists
+    const SUBJECT_CHAPTERS = {
+      "History": [
+        "1. ईंटें, मनके तथा अस्थियाँ",
+        "2. राजा, किसान और नगर",
+        "3. बंधुत्व, जाति तथा वर्ग",
+        "4. विचारक, विश्वास और इमारतें",
+        "5. यात्रियों के नज़रिये",
+        "6. भक्ति-सूफी परंपराएँ",
+        "7. एक साम्राज्य की राजधानी: विजयनगर",
+        "8. किसान, ज़मींदार और राज्य",
+        "9. शासक और इतिवृत्त",
+        "10. उपनिवेशवाद और देहात",
+        "11. विद्रोही और राज्य",
+        "12. औपनिवेशिक शहर",
+        "13. महात्मा गांधी और राष्ट्रीय आंदोलन",
+        "14. विभाजन को समझना",
+        "15. संविधान का निर्माण"
+      ],
+      "Geography": [
+        "1. मानव भूगोल: प्रकृति एवं विषय क्षेत्र",
+        "2. विश्व जनसंख्या: वितरण, घनत्व और वृद्धि",
+        "3. मानव विकास",
+        "4. प्राथमिक क्रियाएँ",
+        "5. द्वितीयक क्रियाएँ",
+        "6. तृतीयक और चतुर्थ क्रियाकलाप"
+      ],
+      "Political Science": [
+        "1. शीतयुद्ध का दौर",
+        "2. दो ध्रुवीयता का अंत",
+        "3. समकालीन दक्षिण एशिया",
+        "4. अंतर्राष्ट्रीय संगठन",
+        "5. समकालीन विश्व में सुरक्षा",
+        "6. पर्यावरण और प्राकृतिक संसाधन"
+      ],
+      "Hindi": [
+        "1. बातचीत",
+        "2. उसने कहा था",
+        "3. संपूर्ण क्रांति",
+        "4. अर्धनारीश्वर",
+        "5. रोज़",
+        "6. एक लेख और एक पत्र"
+      ],
+      "English": [
+        "1. Indian Civilization and Culture",
+        "2. Bharat is My Home",
+        "3. A Pinch of Snuff",
+        "4. I Have a Dream",
+        "5. Ideas That Have Helped Mankind"
+      ],
+      "Home Science": [
+        "1. कार्य, आजीविका तथा जीविका",
+        "2. नैदानिक पोषण और आहारिकी",
+        "3. जन पोषण तथा स्वास्थ्य",
+        "4. खाद्य प्रसंस्करण और प्रौद्योगिकी"
+      ]
+    };
+
     function openSub(name) {
-      document.getElementById("outputBox").innerHTML = "<strong>" + name + "</strong><br>यहाँ आपका डेटा लोड होगा।";
+      const box = document.getElementById("outputBox");
+      const chapters = SUBJECT_CHAPTERS[name];
+
+      if (chapters) {
+        const listHtml = chapters.map((ch) => `<div class="ch-item">${ch}</div>`).join("");
+        box.innerHTML = `<strong>${name} — सभी अध्याय (${chapters.length})</strong><div class="ch-list">${listHtml}</div>`;
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      if (name === "Home") {
+        box.innerHTML = "<strong>Home</strong><br>अपना विषय चुनकर पढ़ाई शुरू करें।";
+      } else if (name === "Study") {
+        openSub("History");
+      } else if (name === "Power Mode") {
+        box.innerHTML = "<strong>⚡ Power Mode</strong><br>रैपिड रिवीज़न और क्विज़ मोड यहाँ से शुरू होगा।";
+      } else if (name === "Downloads") {
+        box.innerHTML = "<strong>⬇️ Downloads</strong><br>आपके सेव किए गए नोट्स और ऑफ़लाइन पैक यहाँ दिखेंगे।";
+      } else if (name === "XP Rank") {
+        const xp = document.getElementById("xpVal").textContent;
+        box.innerHTML = `<strong>🏆 XP Rank</strong><br>#1 सुमन रॉय — ${xp} XP`;
+      } else {
+        box.innerHTML = `<strong>${name}</strong><br>यहाँ आपका डेटा लोड होगा।`;
+      }
     }
 
     function setActiveTab(el, name) {
@@ -124,10 +470,6 @@
       if (name === "Home") window.scrollTo({ top: 0, behavior: "smooth" });
       openSub(name);
     }
-
-    document.querySelectorAll("[data-sub]").forEach((btn) => {
-      btn.addEventListener("click", () => openSub(btn.dataset.sub));
-    });
   </script>
 </body>
 </html>
