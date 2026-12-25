@@ -32,7 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* Top Header (Left Logo + Profile/Stats) */
+    /* Top Header (Admin-controlled Logo + Stats) */
     .header {
       display: flex;
       align-items: center;
@@ -63,7 +63,6 @@
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
       flex-shrink: 0;
       overflow: hidden;
-      cursor: pointer;
     }
 
     .logo-circle img {
@@ -141,13 +140,8 @@
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .home-card:active {
-      transform: scale(0.96);
-    }
-
-    .home-card:hover {
-      filter: brightness(1.06);
-    }
+    .home-card:active { transform: scale(0.96); }
+    .home-card:hover { filter: brightness(1.06); }
 
     .home-icon-box {
       width: 44px;
@@ -174,7 +168,7 @@
     .grad-english { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
     .grad-homescience { background: linear-gradient(135deg, #a855f7, #6d28d9); }
 
-    /* ================= STUDY VIEW (Photo 2 Mind Master Style) ================= */
+    /* ================= STUDY VIEW (Mind Master Style) ================= */
     .stats-strip {
       display: flex;
       align-items: center;
@@ -208,15 +202,8 @@
       gap: 4px;
     }
 
-    .pill.xp {
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .pill.coins {
-      color: #fbbf24;
-      border-color: rgba(251, 191, 36, 0.35);
-    }
+    .pill.xp { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+    .pill.coins { color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); }
 
     .room-banner {
       background: linear-gradient(135deg, #161d2f, #1d1a2e);
@@ -226,16 +213,8 @@
       margin-bottom: 12px;
     }
 
-    .room-banner h2 {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .room-banner p {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 3px;
-    }
+    .room-banner h2 { font-size: 16px; font-weight: 800; }
+    .room-banner p { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
 
     .continue-card {
       background: linear-gradient(90deg, #1c2434, #28211f);
@@ -248,11 +227,7 @@
       margin-bottom: 16px;
     }
 
-    .continue-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .continue-left { display: flex; align-items: center; gap: 10px; }
 
     .continue-icon {
       width: 42px;
@@ -265,16 +240,8 @@
       font-size: 20px;
     }
 
-    .continue-info small {
-      color: #fb923c;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .continue-info h3 {
-      font-size: 14px;
-      font-weight: 800;
-    }
+    .continue-info small { color: #fb923c; font-size: 11px; font-weight: 700; }
+    .continue-info h3 { font-size: 14px; font-weight: 800; }
 
     .btn-continue {
       background: linear-gradient(135deg, #f59e0b, #ea580c);
@@ -294,16 +261,8 @@
       margin-bottom: 12px;
     }
 
-    .study-subhead h3 {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .study-subhead span {
-      font-size: 11px;
-      color: #38bdf8;
-      font-weight: 600;
-    }
+    .study-subhead h3 { font-size: 15px; font-weight: 700; }
+    .study-subhead span { font-size: 11px; color: #38bdf8; font-weight: 600; }
 
     .study-grid {
       display: grid;
@@ -319,9 +278,7 @@
       transition: transform 0.15s ease;
     }
 
-    .study-card:active {
-      transform: scale(0.97);
-    }
+    .study-card:active { transform: scale(0.97); }
 
     .study-top {
       display: flex;
@@ -349,16 +306,8 @@
       background: rgba(0, 0, 0, 0.32);
     }
 
-    .study-title {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .study-meta {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
-      margin: 3px 0 10px;
-    }
+    .study-title { font-size: 15px; font-weight: 800; }
+    .study-meta { font-size: 11px; color: rgba(255, 255, 255, 0.72); margin: 3px 0 10px; }
 
     .acc-row {
       display: flex;
@@ -376,27 +325,18 @@
       overflow: hidden;
     }
 
-    .bar-fill {
-      height: 100%;
-      border-radius: 6px;
-      transition: width 0.3s ease;
-    }
+    .bar-fill { height: 100%; border-radius: 6px; transition: width 0.3s ease; }
 
     .dark-history { background: linear-gradient(145deg, #2d2217, #121620); }
     .dark-history .bar-fill { background: #f59e0b; }
-
     .dark-geography { background: linear-gradient(145deg, #0f2b29, #101720); }
     .dark-geography .bar-fill { background: #10b981; }
-
     .dark-political { background: linear-gradient(145deg, #1d2242, #121624); }
     .dark-political .bar-fill { background: #818cf8; }
-
     .dark-hindi { background: linear-gradient(145deg, #331726, #141622); }
     .dark-hindi .bar-fill { background: #ec4899; }
-
     .dark-english { background: linear-gradient(145deg, #0d2b3c, #101722); }
     .dark-english .bar-fill { background: #38bdf8; }
-
     .dark-homescience { background: linear-gradient(145deg, #2b1b3a, #131622); }
     .dark-homescience .bar-fill { background: #c084fc; }
 
@@ -415,15 +355,8 @@
       cursor: pointer;
     }
 
-    .extra-card strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .extra-card span {
-      font-size: 11px;
-      color: #94a3b8;
-    }
+    .extra-card strong { display: block; font-size: 13px; }
+    .extra-card span { font-size: 11px; color: #94a3b8; }
 
     /* Chapters View inside Study */
     .back-btn {
@@ -453,9 +386,7 @@
       margin-bottom: 6px;
     }
 
-    .chapter-top h4 {
-      font-size: 14px;
-    }
+    .chapter-top h4 { font-size: 14px; }
 
     .acc-badge {
       background: rgba(56, 189, 248, 0.16);
@@ -466,11 +397,7 @@
       font-weight: 700;
     }
 
-    .chapter-meta {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 10px;
-    }
+    .chapter-meta { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
 
     .play-btn {
       width: 100%;
@@ -496,9 +423,7 @@
       z-index: 200;
     }
 
-    .modal.show {
-      display: flex;
-    }
+    .modal.show { display: flex; }
 
     .modal-card {
       width: 100%;
@@ -509,16 +434,8 @@
       padding: 18px;
     }
 
-    .modal-card h3 {
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-
-    .modal-card p {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
+    .modal-card h3 { font-size: 15px; margin-bottom: 6px; }
+    .modal-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
 
     .opt-btn {
       width: 100%;
@@ -594,10 +511,7 @@
     .nav-btn span:first-child { font-size: 20px; }
     .nav-btn span:last-child { font-size: 11px; font-weight: 600; }
 
-    .nav-btn.active {
-      background: rgba(14, 165, 233, 0.14);
-      color: #38bdf8;
-    }
+    .nav-btn.active { background: rgba(14, 165, 233, 0.14); color: #38bdf8; }
 
     .nav-btn.active::before {
       content: "";
@@ -610,12 +524,7 @@
       background: #f59e0b;
     }
 
-    .power-space {
-      width: 74px;
-      position: relative;
-      display: flex;
-      justify-content: center;
-    }
+    .power-space { width: 74px; position: relative; display: flex; justify-content: center; }
 
     .power-btn {
       position: absolute;
@@ -642,24 +551,27 @@
     <!-- Top Header -->
     <header class="header">
       <div class="brand-left">
-        <div class="logo-circle" id="logoCircle" title="Logo change karne ke liye click karein" onclick="triggerLogoUpload()">
-          <img id="logoImg" alt="Mind Master Logo" style="display:none;" />
-          <span id="logoFallback">MM</span>
+        <div class="logo-circle" title="Mind Master">
+          <img
+            id="adminLogoImg"
+            src="./logo.png"
+            alt="Mind Master Logo"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';"
+          />
+          <span id="logoFallback" style="display:none;">MM</span>
         </div>
-        <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
         <div class="brand-text">
           <h1>Mind Master</h1>
           <p>Class 12 Arts • Bihar Board</p>
         </div>
       </div>
       <div class="header-right">
-        <button class="avatar-btn" title="Logo Upload Karein" onclick="triggerLogoUpload()">🖼️</button>
         <button class="avatar-btn" title="Reset 0% Progress" onclick="resetAll()">↻</button>
         <button class="avatar-btn" title="Profile">🧑</button>
       </div>
     </header>
 
-    <!-- HOME TAB: Photo 1 Style -->
+    <!-- HOME TAB -->
     <section id="view-home" class="views active">
       <div class="home-heading">APNA SUBJECT CHUNEIN</div>
       <div class="home-grid">
@@ -690,7 +602,7 @@
       </div>
     </section>
 
-    <!-- STUDY TAB: Photo 2 Mind Master Style (0% starting accuracy + chapter quiz tracking) -->
+    <!-- STUDY TAB -->
     <section id="view-study" class="views">
       <div id="studyMain">
         <div class="stats-strip">
@@ -795,40 +707,8 @@
   </div>
 
   <script>
-    const LOGO_KEY = 'mind_master_logo_v1';
-
-    function applyLogo(dataUrl) {
-      const img = document.getElementById('logoImg');
-      const fallback = document.getElementById('logoFallback');
-      if (dataUrl) {
-        img.src = dataUrl;
-        img.style.display = 'block';
-        fallback.style.display = 'none';
-      } else {
-        img.removeAttribute('src');
-        img.style.display = 'none';
-        fallback.style.display = 'inline';
-      }
-    }
-
-    function triggerLogoUpload() {
-      document.getElementById('logoFileInput').click();
-    }
-
-    function handleLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem(LOGO_KEY, reader.result);
-        } catch (e) {
-          // Agar image bahut badi ho toh bhi session mein dikhegi
-        }
-        applyLogo(reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
+    // Admin-controlled global logo URL (sirf yahan ya backend config mein badalne par sabhi users ko naya logo dikhega)
+    const ADMIN_LOGO_URL = './logo.png';
 
     const SUBJECTS = [
       {
@@ -1033,7 +913,7 @@
       }
     }
 
-    applyLogo(localStorage.getItem(LOGO_KEY));
+    document.getElementById('adminLogoImg').src = ADMIN_LOGO_URL;
     renderStudy();
   </script>
 </body>
