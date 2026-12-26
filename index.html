@@ -8,36 +8,30 @@
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: #060b16; color: #fff; min-height: 100vh; display: flex; justify-content: center; }
     .app-container { width: 100%; max-width: 480px; min-height: 100vh; background: #091020; padding-bottom: 120px; position: relative; overflow-x: hidden; }
-    .header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: linear-gradient(180deg, #0f192d 0%, #091020 100%); border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 40; gap: 6px; }
+    .header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: linear-gradient(180deg, #0f192d 0%, #091020 100%); border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 40; gap: 8px; }
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-circle { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fbbf24, #ea580c 65%, #312e81); border: 2px solid #60a5fa; display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; }
     .logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-text h1 { font-size: 17px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
     .brand-text p { font-size: 11px; color: #94a3b8; margin-top: 2px; white-space: nowrap; }
-    .header-right { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
-    .icon-btn { width: 32px; height: 32px; border-radius: 50%; background: #172238; border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease; }
-    .icon-btn.spinning { transform: rotate(360deg); }
-    .pill-btn { height: 30px; padding: 0 8px; border-radius: 999px; background: #172238; border: 1px solid rgba(56,189,248,0.45); color: #38bdf8; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .header-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 50%; background: #172238; border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .avatar-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #60a5fa; background: #172846; color: #fff; font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pill-btn { height: 32px; padding: 0 9px; border-radius: 999px; background: #172238; border: 1px solid rgba(56,189,248,0.45); color: #38bdf8; font-size: 11px; font-weight: 800; cursor: pointer; }
     .pill-btn.off { border-color: rgba(148,163,184,0.35); color: #94a3b8; }
 
-    .toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #13223b; color: #e2e8f0; border: 1px solid rgba(56,189,248,0.45); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 350; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+    .toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #13223b; color: #e2e8f0; border: 1px solid rgba(56,189,248,0.45); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 400; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
     .toast.show { opacity: 1; }
     .views { display: none; padding: 16px; }
     .views.active { display: block; }
 
-    .id-pass-card { background: linear-gradient(145deg, #10192d 0%, #0b1222 60%, #151c2e 100%); border: 2px solid rgba(245,158,11,0.72); border-radius: 24px; padding: 18px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
-    .pass-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .pass-brand { display: flex; align-items: center; gap: 12px; }
-    .pass-medal { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b 65%, #b45309); display: flex; align-items: center; justify-content: center; font-size: 21px; color: #1e3a8a; }
+    .id-pass-card { background: linear-gradient(145deg, #10192d 0%, #0b1222 60%, #151c2e 100%); border: 2px solid rgba(245,158,11,0.72); border-radius: 24px; padding: 18px; margin-bottom: 18px; }
+    .pass-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .verified-badge { background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #34d399; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .student-name { font-size: 24px; font-weight: 900; margin: 6px 0 14px; }
-    .pass-bottom { display: flex; align-items: center; justify-content: space-between; }
-    .card-chip { width: 42px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #d97706); }
-
-    .home-heading { font-size: 14px; font-weight: 800; letter-spacing: 0.7px; color: #e2e8f0; margin-bottom: 14px; }
-    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .home-card { border: none; border-radius: 22px; padding: 16px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #fff; text-align: left; }
-    .home-icon-box { width: 46px; height: 46px; min-width: 46px; border-radius: 14px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .student-name { font-size: 24px; font-weight: 900; margin: 6px 0 8px; }
+    .home-heading { font-size: 14px; font-weight: 800; color: #e2e8f0; margin-bottom: 12px; }
+    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .home-card { border: none; border-radius: 20px; padding: 16px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #fff; font-size: 15px; font-weight: 700; text-align: left; }
     .grad-history { background: linear-gradient(135deg, #6366f1, #4338ca); }
     .grad-geography { background: linear-gradient(135deg, #10b981, #047857); }
     .grad-political { background: linear-gradient(135deg, #f97316, #c2410c); }
@@ -45,58 +39,52 @@
     .grad-english { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
     .grad-homescience { background: linear-gradient(135deg, #a855f7, #6d28d9); }
 
-    .chapter-card { background: #141e33; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
-    .act-btn { border: none; border-radius: 12px; padding: 9px 13px; font-size: 13px; font-weight: 700; cursor: pointer; background: #4f46e5; color: #fff; margin-top: 10px; }
+    /* Profile View */
+    .profile-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .profile-avatar-wrap { position: relative; width: 112px; height: 112px; margin: 0 auto 12px; }
+    .profile-avatar-circle { width: 112px; height: 112px; border-radius: 50%; border: 3px solid #38bdf8; background: #14223b; display: flex; align-items: center; justify-content: center; font-size: 54px; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
+    .cam-badge { position: absolute; right: 2px; bottom: 2px; width: 36px; height: 36px; border-radius: 50%; background: #1e2942; border: 2px solid #94a3b8; color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .stats-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .stat-card { background: #121c31; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 14px; }
+    .stat-card small { color: #94a3b8; font-size: 12px; display: block; margin-bottom: 6px; }
+    .stat-card strong { font-size: 22px; color: #fbbf24; }
 
+    /* Character Picker Modal */
+    .picker-backdrop { position: fixed; inset: 0; background: rgba(3, 7, 18, 0.78); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 300; }
+    .picker-backdrop.show { display: flex; }
+    .picker-sheet { width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto; background: #10172a; border-top-left-radius: 26px; border-top-right-radius: 26px; border: 1px solid rgba(255,255,255,0.12); padding: 18px 16px 28px; }
+    .picker-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .picker-head h3 { font-size: 20px; font-weight: 800; }
+    .close-x { width: 36px; height: 36px; border-radius: 50%; background: #1c2640; border: none; color: #cbd5e1; font-size: 18px; cursor: pointer; }
+    .gender-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .g-tab { padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: #161f36; color: #cbd5e1; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .g-tab.active { background: #4f46e5; border-color: #818cf8; color: #fff; }
+    .char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .char-card { background: #151f36; border: 2px solid transparent; border-radius: 18px; padding: 14px 8px; text-align: center; cursor: pointer; }
+    .char-card.selected { border-color: #38bdf8; background: #182a49; }
+    .char-emoji { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; background: #233352; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+    .char-name { font-size: 12px; font-weight: 700; color: #e2e8f0; line-height: 1.25; }
+
+    /* Power & Reels */
     .power-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.72); backdrop-filter: blur(8px); display: none; align-items: flex-end; justify-content: center; padding: 0 16px 104px; z-index: 180; }
     .power-backdrop.show { display: flex; }
-    .power-sheet { width: 100%; max-width: 448px; background: #11182c; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 14px; position: relative; box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
-    .power-sheet::after { content: ""; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-width: 10px 10px 0; border-style: solid; border-color: #11182c transparent transparent; }
-    .power-item { width: 100%; background: #161f38; border: 1.5px solid rgba(245,158,11,0.55); border-radius: 18px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; color: #fff; text-align: left; margin-bottom: 10px; }
-    .power-item.reels { border-color: rgba(168,85,247,0.75); }
-    .power-item:last-child { margin-bottom: 0; }
-    .power-item-left { display: flex; align-items: center; gap: 12px; }
-    .power-badge { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; background: rgba(245,158,11,0.16); color: #fbbf24; }
-    .power-item.reels .power-badge { background: rgba(168,85,247,0.22); color: #d8b4fe; }
-    .new-tag { background: #ef4444; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 6px; margin-left: 6px; }
+    .power-sheet { width: 100%; max-width: 448px; background: #11182c; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 14px; }
+    .power-item { width: 100%; background: #161f38; border: 1.5px solid rgba(245,158,11,0.55); border-radius: 18px; padding: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: #fff; margin-bottom: 10px; font-size: 15px; font-weight: 800; }
+    .power-item:last-child { margin-bottom: 0; border-color: rgba(168,85,247,0.75); }
 
     .reels-screen { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; background: #070c18; z-index: 250; display: none; flex-direction: column; padding: 14px 16px 20px; overflow-y: auto; }
     .reels-screen.show { display: flex; }
-    .reels-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .reels-title { font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-    .reels-stat { background: #141f36; border: 1px solid rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fbbf24; }
-    .reels-close { width: 38px; height: 38px; border-radius: 50%; background: #172238; border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 18px; cursor: pointer; }
-    .reels-cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; scrollbar-width: none; }
-    .reels-cats::-webkit-scrollbar { display: none; }
-    .cat-chip { padding: 8px 16px; border-radius: 999px; background: #141d33; border: 1px solid rgba(255,255,255,0.12); color: #cbd5e1; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .cat-chip.active { background: #a855f7; border-color: #d8b4fe; color: #fff; }
-    .reel-meta-pill { display: inline-block; background: #13294b; color: #7dd3fc; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 10px; margin-bottom: 10px; }
-    .reel-sub-tags { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
-    .vvi-tag { background: #eab308; color: #111827; font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 7px; }
-    .reel-q { font-size: 21px; font-weight: 800; line-height: 1.4; margin-bottom: 16px; }
-    .reel-body-row { display: flex; gap: 10px; align-items: flex-start; }
-    .reel-opts { flex: 1; }
-    .reel-opt { display: flex; align-items: center; gap: 12px; background: #121a2d; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 14px; margin-bottom: 10px; cursor: pointer; font-size: 15px; font-weight: 700; transition: 0.15s ease; }
-    .reel-opt .ltr { width: 28px; height: 28px; border-radius: 50%; background: #1e2b45; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
+    .reel-q { font-size: 20px; font-weight: 800; line-height: 1.4; margin: 12px 0 14px; }
+    .reel-opt { display: flex; align-items: center; gap: 12px; background: #121a2d; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 13px; margin-bottom: 10px; cursor: pointer; font-size: 15px; font-weight: 700; }
     .reel-opt.correct { background: rgba(16,185,129,0.22); border-color: #10b981; }
-    .reel-opt.correct .ltr { background: #10b981; color: #052e16; }
     .reel-opt.wrong { background: rgba(239,68,68,0.22); border-color: #ef4444; }
-    .reel-opt.wrong .ltr { background: #ef4444; color: #fff; }
-    .reel-rail { display: flex; flex-direction: column; gap: 12px; align-items: center; padding-top: 6px; }
-    .rail-btn { background: transparent; border: none; color: #e2e8f0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .rail-circle { width: 46px; height: 46px; border-radius: 50%; background: #172238; border: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 19px; }
-    .reel-feedback { margin-top: 6px; font-size: 15px; font-weight: 800; line-height: 1.45; min-height: 26px; }
-    .reel-feedback.bad { color: #f87171; }
-    .reel-feedback.good { color: #34d399; }
-    .reel-footer { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .swipe-next-btn { flex: 1; background: #1e2942; border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .reel-feedback { margin-top: 8px; font-size: 15px; font-weight: 800; }
+    .btn-dark { background: #1e2942; color: #fff; border: 1px solid rgba(255,255,255,0.15); padding: 9px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }
 
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #0c1424; border-top-left-radius: 24px; border-top-right-radius: 24px; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 8px 12px; display: flex; align-items: center; justify-content: space-between; z-index: 190; }
-    .nav-btn { flex: 1; background: transparent; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 14px; cursor: pointer; }
-    .nav-btn.active { background: rgba(14,165,233,0.14); color: #38bdf8; }
+    .nav-btn { flex: 1; background: transparent; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 14px; cursor: pointer; font-size: 11px; font-weight: 600; }
     .power-space { width: 76px; position: relative; display: flex; justify-content: center; }
-    .power-btn { position: absolute; bottom: 6px; width: 74px; height: 74px; border-radius: 50%; background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%); border: 4px solid #fff; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 22px rgba(245,158,11,0.6); }
-    .power-btn span { font-size: 12px; font-weight: 800; }
+    .power-btn { position: absolute; bottom: 6px; width: 74px; height: 74px; border-radius: 50%; background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%); border: 4px solid #fff; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; font-weight: 800; }
   </style>
 </head>
 <body>
@@ -113,10 +101,9 @@
         </div>
       </div>
       <div class="header-right">
-        <button id="genderToggleBtn" class="pill-btn" onclick="toggleGender()">♂ Male</button>
-        <button id="voiceToggleBtn" class="pill-btn" onclick="toggleVoicePack()">🔊 Voice</button>
         <button class="pill-btn" onclick="testVoiceNow()">Test</button>
-        <button id="headerRefreshBtn" class="icon-btn" onclick="refreshApp()">↻</button>
+        <button id="voiceToggleBtn" class="pill-btn" onclick="toggleVoicePack()">🔊 Voice</button>
+        <button class="avatar-btn" title="My Profile" onclick="openProfile()" id="headerAvatarBtn">🎧</button>
       </div>
     </header>
 
@@ -125,331 +112,289 @@
     <section id="view-home" class="views active">
       <div class="id-pass-card">
         <div class="pass-top">
-          <div class="pass-brand">
-            <div class="pass-medal">🏅</div>
-            <div><div class="pass-title">Mind Master Pass</div><div style="font-size:12px;color:#94a3b8;">Official Student Identity Card</div></div>
-          </div>
-          <div class="verified-badge">Verified ✓</div>
+          <div><strong>Mind Master Pass</strong><div style="font-size:12px;color:#94a3b8;">Official Student Identity Card</div></div>
+          <span class="verified-badge">Verified ✓</span>
         </div>
         <div class="student-name">SUMAN ROY</div>
-        <div class="pass-bottom">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="card-chip"></div>
-            <div style="font-size:13px;font-weight:700;">12th Arts • MM-12A-129-031</div>
-          </div>
-          <button id="passRefreshBtn" class="icon-btn" onclick="refreshApp()">↻</button>
-        </div>
+        <div style="font-size:13px;color:#cbd5e1;">12th Arts • MM-12A-129-031 • कैरेक्टर: <strong id="passCharName">ईयरबड स्टाइल</strong></div>
       </div>
 
       <div class="home-heading">APNA SUBJECT CHUNEIN</div>
       <div class="home-grid">
-        <button class="home-card grad-history" onclick="openHistory()"><div class="home-icon-box">🏛️</div><span>History</span></button>
-        <button class="home-card grad-geography" onclick="openReelsQuiz('Geography')"><div class="home-icon-box">🌍</div><span>Geography</span></button>
-        <button class="home-card grad-political" onclick="openReelsQuiz('Political Science')"><div class="home-icon-box">⚖️</div><span>Political Science</span></button>
-        <button class="home-card grad-hindi" onclick="openReelsQuiz('Hindi')"><div class="home-icon-box">📖</div><span>Hindi</span></button>
-        <button class="home-card grad-english" onclick="openReelsQuiz('English')"><div class="home-icon-box">📝</div><span>English</span></button>
-        <button class="home-card grad-homescience" onclick="openReelsQuiz('Home Science')"><div class="home-icon-box">🏠</div><span>Home Science</span></button>
+        <button class="home-card grad-history" onclick="openReelsQuiz('History')">🏛️ History</button>
+        <button class="home-card grad-geography" onclick="openReelsQuiz('Geography')">🌍 Geography</button>
+        <button class="home-card grad-political" onclick="openReelsQuiz('Political Science')">⚖️ Political Science</button>
+        <button class="home-card grad-hindi" onclick="openReelsQuiz('Hindi')">📖 Hindi</button>
+        <button class="home-card grad-english" onclick="openReelsQuiz('English')">📝 English</button>
+        <button class="home-card grad-homescience" onclick="openReelsQuiz('Home Science')">🏠 Home Science</button>
       </div>
     </section>
 
-    <section id="view-chapters" class="views">
-      <button class="act-btn" style="background:#1e2942;margin-bottom:12px;" onclick="switchView('home')">← Home</button>
-      <div id="chaptersBox"></div>
+    <section id="view-profile" class="views">
+      <div class="profile-top">
+        <button class="btn-dark" onclick="switchView('home')">← Back</button>
+        <h2 style="font-size:20px;font-weight:800;">My Profile</h2>
+      </div>
+      <div style="text-align:center;">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar-circle" id="profileAvatarEmoji">🎧</div>
+          <button class="cam-badge" title="कैरेक्टर बदलें" onclick="openCharacterPicker()">📷</button>
+        </div>
+        <h3 style="font-size:24px;font-weight:900;">SUMAN ROY ✓</h3>
+        <p style="color:#94a3b8;font-size:13px;margin-top:4px;">Level 1 • 12th Arts • <span id="profileCharLabel">ईयरबड स्टाइल (Boys)</span></p>
+      </div>
+      <div class="stats-2x2">
+        <div class="stat-card"><small>Total XP</small><strong id="xpVal">0</strong></div>
+        <div class="stat-card"><small>Current Streak</small><strong id="streakVal">0 दिन</strong></div>
+        <div class="stat-card"><small>Questions Solved</small><strong id="solvedVal">0</strong></div>
+        <div class="stat-card"><small>Accuracy</small><strong id="accVal">0%</strong></div>
+      </div>
     </section>
 
     <nav class="bottom-nav">
-      <button class="nav-btn active" onclick="switchView('home')"><span>🏠</span><span>Home</span></button>
+      <button class="nav-btn" onclick="switchView('home')"><span>🏠</span><span>Home</span></button>
       <button class="nav-btn" onclick="openReelsQuiz('All Mix')"><span>📚</span><span>Study</span></button>
       <div class="power-space"><button class="power-btn" onclick="togglePowerMenu()"><div>⚡</div><span>Power</span></button></div>
-      <button class="nav-btn" onclick="showToast(`Saved: ${savedReels.size} reels`)"><span>⬇️</span><span>Downloads</span></button>
-      <button class="nav-btn" onclick="showToast(`Aaj: ${reelsCorrectCount + reelsWrongCount} • XP: ${reelsCorrectCount * 10}`)"><span>🏆</span><span>XP Rank</span></button>
+      <button class="nav-btn" onclick="openProfile()"><span>👤</span><span>Profile</span></button>
+      <button class="nav-btn" onclick="showToast('Voice Pack Ready')"><span>🏆</span><span>XP Rank</span></button>
     </nav>
   </div>
 
-  <!-- Power Popup Menu -->
+  <!-- Character Picker Sheet -->
+  <div id="pickerBackdrop" class="picker-backdrop" onclick="if(event.target===this)closeCharacterPicker()">
+    <div class="picker-sheet">
+      <div class="picker-head">
+        <h3>अपना कैरेक्टर चुनें</h3>
+        <button class="close-x" onclick="closeCharacterPicker()">✕</button>
+      </div>
+      <div class="gender-tabs">
+        <button id="tabBoys" class="g-tab active" onclick="switchPickerTab('boys')">👦 लड़के (Boys)</button>
+        <button id="tabGirls" class="g-tab" onclick="switchPickerTab('girls')">👧 लड़कियाँ (Girls)</button>
+      </div>
+      <div id="charGrid" class="char-grid"></div>
+    </div>
+  </div>
+
+  <!-- Power Menu -->
   <div id="powerBackdrop" class="power-backdrop" onclick="if(event.target===this)togglePowerMenu(false)">
     <div class="power-sheet">
-      <button class="power-item" onclick="togglePowerMenu(false); openHistory();">
-        <div class="power-item-left">
-          <div class="power-badge">⚡</div>
-          <div>
-            <div style="font-size:16px;font-weight:800;">Focus Power Hub</div>
-            <div style="font-size:12px;color:#94a3b8;">Revision • Chapters • Tools</div>
-          </div>
-        </div>
-        <span>→</span>
+      <button class="power-item" onclick="togglePowerMenu(false); openCharacterPicker();">
+        <span>🎭 कैरेक्टर और वॉइस बदलें</span><span>→</span>
       </button>
-      <button class="power-item reels" onclick="togglePowerMenu(false); openReelsQuiz('All Mix');">
-        <div class="power-item-left">
-          <div class="power-badge">🎬</div>
-          <div>
-            <div style="font-size:16px;font-weight:800;">Reels Quiz <span class="new-tag">NEW</span></div>
-            <div style="font-size:12px;color:#cbd5e1;">Swipe 1-Sawal Feed • Instant Result</div>
-          </div>
-        </div>
-        <span>→</span>
+      <button class="power-item" onclick="togglePowerMenu(false); openReelsQuiz('All Mix');">
+        <span>🎬 Reels Quiz • Instant Result</span><span>→</span>
       </button>
     </div>
   </div>
 
-  <!-- Reels Quiz Screen -->
+  <!-- Reels Quiz -->
   <div id="reelsScreen" class="reels-screen">
-    <div class="reels-top">
-      <div class="reels-title"><span>▶ Reels Quiz</span><span class="new-tag">NEW</span></div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <div class="reels-stat" id="reelsStatsPill">आज: 0 • 🔥 0x</div>
-        <button class="reels-close" onclick="closeReelsQuiz()">✕</button>
-      </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:18px;">▶ Reels Quiz</strong>
+      <button class="btn-dark" onclick="closeReelsQuiz()">✕</button>
     </div>
-    <div id="reelsCats" class="reels-cats"></div>
     <div id="reelCard"></div>
-    <div class="reel-footer">
-      <button class="swipe-next-btn" onclick="nextReel()">↑ अगला सवाल स्वाइप करें</button>
-    </div>
+    <button class="btn-dark" style="margin-top:14px;width:100%;" onclick="nextReel()">↑ अगला सवाल स्वाइप करें</button>
   </div>
 
   <script>
-    const STUDENT_PROFILE = { name: 'सुमन रॉय', gender: 'male' };
+    const CHARACTERS = {
+      boys: [
+        { id: 'hoodie', name: 'स्कॉलर हुडी', emoji: '🤓' },
+        { id: 'headband', name: 'हेडबैंड हीरो', emoji: '🏃' },
+        { id: 'cap', name: 'कैप म्यूज़िक', emoji: '🧢' },
+        { id: 'notes', name: 'टॉपर नोट्स', emoji: '🎒' },
+        { id: 'beanie', name: 'बीनी कूल', emoji: '🧔' },
+        { id: 'wink', name: 'स्पोर्टी विंक', emoji: '😉' },
+        { id: 'earbuds', name: 'ईयरबड स्टाइल', emoji: '🎧' },
+        { id: 'blazer', name: 'ब्लेज़र टॉपर', emoji: '🤵' },
+        { id: 'kurta', name: 'क्लासिक कुर्ता', emoji: '🪔' },
+        { id: 'tech', name: 'टेक स्कॉलर', emoji: '💻' }
+      ],
+      girls: [
+        { id: 'braids', name: 'चोटी स्कॉलर', emoji: '👧' },
+        { id: 'ponytail', name: 'पोनीटेल', emoji: '💁‍♀️' },
+        { id: 'hijab', name: 'हिजाब स्टाइल', emoji: '🧕' },
+        { id: 'artist', name: 'आर्टिस्ट गर्ल', emoji: '🎨' },
+        { id: 'buns', name: 'बन्स स्टाइल', emoji: '👩' },
+        { id: 'blazer_g', name: 'ब्लेज़र स्कॉलर', emoji: '👩‍💼' },
+        { id: 'bun', name: 'बन स्टाइल', emoji: '👱‍♀️' },
+        { id: 'dupatta', name: 'दुपट्टा', emoji: '🪷' },
+        { id: 'traditional', name: 'ट्रेडिशनल', emoji: '✨' },
+        { id: 'flower', name: 'फ़्लावर', emoji: '🌸' }
+      ]
+    };
+
+    const PROFILE_KEY = 'mm_char_profile_v1';
+    let profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null') || {
+      gender: 'boys',
+      charId: 'earbuds',
+      charName: 'ईयरबड स्टाइल',
+      emoji: '🎧',
+      voiceOn: true
+    };
+    let pickerTab = profile.gender || 'boys';
 
     const VOICE_PACK = {
-      enabled: true,
       excellentStreak: 5,
       wrongStreakForRoast: 3,
-      audioFiles: {
-        roast: './voice-roast.mp3',
-        excellent: './voice-excellent.mp3'
-      },
       getLine(type) {
-        if (type === 'excellent') {
-          return `शानदार ${STUDENT_PROFILE.name}! ऐसे ही लगे रहो।`;
-        }
-        return `${STUDENT_PROFILE.name}, तुमसे यह उम्मीद नहीं थी।`;
+        if (type === 'excellent') return 'शानदार सुमन रॉय! ऐसे ही लगे रहो।';
+        return profile.gender === 'girls'
+          ? 'सुमन रॉय, तुमसे यह उम्मीद नहीं थी।'
+          : 'सुमन रॉय, तुमसे यह उम्मीद नहीं थी।';
       }
     };
 
-    let audioCtx = null;
-    function playChime(type) {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type === 'excellent' ? 'triangle' : 'sawtooth';
-        osc.frequency.setValueAtTime(type === 'excellent' ? 660 : 220, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.36);
-      } catch (_) {}
+    function syncAvatarUI() {
+      document.getElementById('headerAvatarBtn').textContent = profile.emoji;
+      document.getElementById('profileAvatarEmoji').textContent = profile.emoji;
+      document.getElementById('passCharName').textContent = profile.charName;
+      document.getElementById('profileCharLabel').textContent = `${profile.charName} (${profile.gender === 'girls' ? 'Girls' : 'Boys'})`;
+      const vb = document.getElementById('voiceToggleBtn');
+      vb.textContent = profile.voiceOn ? '🔊 Voice' : '🔇 Off';
+      vb.classList.toggle('off', !profile.voiceOn);
     }
 
-    function pickHindiVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      return (
-        voices.find(v => /hi(-|_)?IN/i.test(v.lang)) ||
-        voices.find(v => /hindi/i.test(v.name)) ||
-        voices.find(v => /en(-|_)?IN/i.test(v.lang)) ||
-        null
-      );
+    function openProfile() { switchView('profile'); updateStatsUI(); }
+    function switchView(v) {
+      document.querySelectorAll('.views').forEach(el => el.classList.remove('active'));
+      document.getElementById(`view-${v}`).classList.add('active');
+    }
+
+    function openCharacterPicker() {
+      pickerTab = profile.gender || 'boys';
+      document.getElementById('pickerBackdrop').classList.add('show');
+      renderPicker();
+    }
+    function closeCharacterPicker() { document.getElementById('pickerBackdrop').classList.remove('show'); }
+
+    function switchPickerTab(g) {
+      pickerTab = g;
+      renderPicker();
+    }
+
+    function renderPicker() {
+      document.getElementById('tabBoys').classList.toggle('active', pickerTab === 'boys');
+      document.getElementById('tabGirls').classList.toggle('active', pickerTab === 'girls');
+      const list = CHARACTERS[pickerTab];
+      document.getElementById('charGrid').innerHTML = list.map(c => `
+        <div class="char-card ${profile.charId === c.id ? 'selected' : ''}" onclick="selectCharacter('${pickerTab}','${c.id}','${c.name}','${c.emoji}')">
+          <div class="char-emoji">${c.emoji}</div>
+          <div class="char-name">${c.name}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectCharacter(gender, charId, charName, emoji) {
+      profile = { ...profile, gender, charId, charName, emoji };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      syncAvatarUI();
+      closeCharacterPicker();
+      showToast(`${emoji} ${charName} चुना गया`);
+      speakLine('roast');
+    }
+
+    function toggleVoicePack() {
+      profile.voiceOn = !profile.voiceOn;
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      syncAvatarUI();
     }
 
     function speakLine(type) {
-      if (!VOICE_PACK.enabled) return;
+      if (!profile.voiceOn) return;
       const text = VOICE_PACK.getLine(type);
-      const mp3 = VOICE_PACK.audioFiles[type];
       showToast(`🎙️ ${text}`);
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices() || [];
+      const hi = voices.find(v => /hi(-|_)?IN/i.test(v.lang)) || voices.find(v => /hindi/i.test(v.name));
+      if (hi) u.voice = hi;
+      u.lang = hi?.lang || 'hi-IN';
+      u.pitch = profile.gender === 'girls' ? 1.25 : 0.86;
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    }
 
-      const runTTS = () => {
-        if (!('speechSynthesis' in window)) {
-          playChime(type);
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        const v = pickHindiVoice();
-        if (v) u.voice = v;
-        u.lang = v?.lang || 'hi-IN';
-        u.pitch = STUDENT_PROFILE.gender === 'female' ? 1.22 : 0.88;
-        u.rate = 0.96;
-        u.onerror = () => playChime(type);
-        window.speechSynthesis.speak(u);
-      };
+    function testVoiceNow() { speakLine('roast'); }
 
-      if (mp3) {
-        const audio = new Audio(mp3);
-        audio.play().catch(runTTS);
+    function togglePowerMenu(force) {
+      const el = document.getElementById('powerBackdrop');
+      const next = typeof force === 'boolean' ? force : !el.classList.contains('show');
+      el.classList.toggle('show', next);
+    }
+
+    const REELS = [
+      { sub: 'History', q: 'हड़प्पा के ‘दुर्ग’ क्षेत्र में सबसे विशिष्ट संरचना कौन-सी है?', opts: ['गोदीवाड़ा', 'विशाल स्नानागार', 'अग्नि वेदिका', 'राजसभा'], ans: 1 },
+      { sub: 'Geography', q: 'नव-निश्चयवाद की संकल्पना किसने दी?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट', 'ब्लांश'], ans: 0 },
+      { sub: 'Political Science', q: 'स्वतंत्र भारत के प्रथम गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार पटेल', 'अम्बेडकर', 'राजेन्द्र प्रसाद'], ans: 1 },
+      { sub: 'Hindi', q: '‘बातचीत’ निबंध के लेखक कौन हैं?', opts: ['प्रेमचंद', 'दिनकर', 'बालकृष्ण भट्ट', 'अज्ञेय'], ans: 2 }
+    ];
+
+    let rIdx = 0, picked = null, okCnt = 0, badCnt = 0, okStreak = 0, badStreak = 0;
+
+    function openReelsQuiz(sub) {
+      rIdx = 0; picked = null; okStreak = 0; badStreak = 0;
+      document.getElementById('reelsScreen').classList.add('show');
+      renderReel();
+    }
+    function closeReelsQuiz() { document.getElementById('reelsScreen').classList.remove('show'); }
+
+    function renderReel() {
+      const item = REELS[rIdx % REELS.length];
+      const letters = ['A', 'B', 'C', 'D'];
+      const fb = picked === null ? '' : (picked === item.ans ? '<div class="reel-feedback" style="color:#34d399;">✓ सही उत्तर!</div>' : `<div class="reel-feedback" style="color:#f87171;">✕ गलत — सही: ${item.opts[item.ans]}</div>`);
+      document.getElementById('reelCard').innerHTML = `
+        <div style="font-size:12px;color:#7dd3fc;font-weight:800;">${item.sub} • #${(rIdx % REELS.length) + 1}</div>
+        <div class="reel-q">${item.q}</div>
+        ${item.opts.map((o, i) => {
+          let cls = 'reel-opt';
+          if (picked !== null) { if (i === item.ans) cls += ' correct'; else if (i === picked) cls += ' wrong'; }
+          return `<div class="${cls}" onclick="pickReel(${i},${item.ans})"><strong>${letters[i]}</strong><span>${o}</span></div>`;
+        }).join('')}
+        ${fb}
+      `;
+    }
+
+    function pickReel(i, ans) {
+      if (picked !== null) return;
+      picked = i;
+      if (i === ans) {
+        okCnt++; okStreak++; badStreak = 0;
+        if (okStreak >= VOICE_PACK.excellentStreak) { speakLine('excellent'); okStreak = 0; }
       } else {
-        runTTS();
+        badCnt++; badStreak++; okStreak = 0;
+        if (badStreak >= VOICE_PACK.wrongStreakForRoast) { speakLine('roast'); badStreak = 0; }
       }
+      updateStatsUI();
+      renderReel();
+    }
+
+    function nextReel() { rIdx++; picked = null; renderReel(); }
+
+    function updateStatsUI() {
+      const total = okCnt + badCnt;
+      const acc = total ? Math.round((okCnt / total) * 100) : 0;
+      document.getElementById('xpVal').textContent = okCnt * 10;
+      document.getElementById('streakVal').textContent = `${okStreak}x`;
+      document.getElementById('solvedVal').textContent = total;
+      document.getElementById('accVal').textContent = `${acc}%`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window.tt);
+      window.tt = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
-
-    function testVoiceNow() {
-      speakLine('roast');
-    }
-
-    function toggleGender() {
-      STUDENT_PROFILE.gender = STUDENT_PROFILE.gender === 'male' ? 'female' : 'male';
-      document.getElementById('genderToggleBtn').textContent = STUDENT_PROFILE.gender === 'male' ? '♂ Male' : '♀ Female';
-      showToast(`Voice gender: ${STUDENT_PROFILE.gender.toUpperCase()}`);
-    }
-
-    function toggleVoicePack() {
-      VOICE_PACK.enabled = !VOICE_PACK.enabled;
-      const b = document.getElementById('voiceToggleBtn');
-      b.textContent = VOICE_PACK.enabled ? '🔊 Voice' : '🔇 Off';
-      b.classList.toggle('off', !VOICE_PACK.enabled);
-      showToast(VOICE_PACK.enabled ? 'Voice ON' : 'Voice OFF');
-    }
-
-    const REEL_BANK = [
-      { sub: 'Home Science', tag: 'Home Science • 4. खान-पान व्यवस्था और भोजन सेवा प्रबंधन', q: 'कुक-चिल (Cook-Chill) प्रणाली में भोजन पकाने के बाद क्या किया जाता है?', opts: ['तुरंत फेंक दिया जाता है', 'धूप में सुखाया जाता है', 'शीघ्र ठंडा करके सुरक्षित तापमान पर संग्रहित किया जाता है', 'पानी में डुबोया जाता है'], ans: 2 },
-      { sub: 'History', tag: 'History • 1. ईंटें, मनके तथा अस्थियाँ', q: 'हड़प्पा के ‘दुर्ग’ क्षेत्र में सबसे विशिष्ट संरचना कौन-सी मानी जाती है?', opts: ['गोदीवाड़ा', 'विशाल स्नानागार', 'अग्नि वेदिका', 'राजसभा'], ans: 1 },
-      { sub: 'History', tag: 'History • 2. राजा, किसान और नगर', q: 'ब्राह्मी और खरोष्ठी लिपियों का अर्थ सबसे पहले किसने निकाला था?', opts: ['जॉन मार्शल', 'कनिंघम', 'जेम्स प्रिंसेप', 'व्हीलर'], ans: 2 },
-      { sub: 'Geography', tag: 'Geography • 1. मानव भूगोल प्रकृति एवं विषय क्षेत्र', q: 'नव-निश्चयवाद की संकल्पना किसने दी थी?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट', 'ब्लांश'], ans: 0 },
-      { sub: 'Political Science', tag: 'Political Science • 1. राष्ट्र निर्माण की चुनौतियाँ', q: 'स्वतंत्र भारत के प्रथम गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार वल्लभभाई पटेल', 'अम्बेडकर', 'राजेन्द्र प्रसाद'], ans: 1 },
-      { sub: 'Hindi', tag: 'Hindi • 1. बातचीत', q: '‘बातचीत’ निबंध के लेखक कौन हैं?', opts: ['प्रेमचंद', 'दिनकर', 'बालकृष्ण भट्ट', 'अज्ञेय'], ans: 2 },
-      { sub: 'English', tag: 'English • 1. Indian Civilization and Culture', q: 'Who wrote Indian Civilization and Culture?', opts: ['Mahatma Gandhi', 'Dr. Zakir Hussain', 'Nehru', 'Tagore'], ans: 0 }
-    ];
-
-    const CATS = ['All Mix', 'History', 'Geography', 'Political Science', 'Hindi', 'English', 'Home Science'];
-    let activeCat = 'All Mix', reelIndex = 0, pickedAns = null;
-    let reelsCorrectCount = 0, reelsWrongCount = 0, correctStreak = 0, wrongStreak = 0;
-    let savedReels = new Set(), touchStartY = 0;
-
-    function switchView(name) {
-      document.querySelectorAll('.views').forEach(v => v.classList.remove('active'));
-      document.getElementById(`view-${name}`).classList.add('active');
-    }
-
-    function openHistory() {
-      const titles = ['ईंटें, मनके तथा अस्थियाँ', 'राजा, किसान और नगर', 'बंधुत्व, जाति तथा वर्ग', 'विचारक, विश्वास और इमारतें'];
-      document.getElementById('chaptersBox').innerHTML = titles.map((t, i) => `
-        <div class="chapter-card">
-          <div style="font-size:17px;font-weight:800;">${i + 1}. ${t}</div>
-          <button class="act-btn" onclick="openReelsQuiz('History')">Reels Mode Mein Khele</button>
-        </div>
-      `).join('');
-      switchView('chapters');
-    }
-
-    function togglePowerMenu(forceState) {
-      const el = document.getElementById('powerBackdrop');
-      const next = typeof forceState === 'boolean' ? forceState : !el.classList.contains('show');
-      el.classList.toggle('show', next);
-    }
-
-    function openReelsQuiz(cat) {
-      activeCat = cat || 'All Mix';
-      reelIndex = 0; pickedAns = null; correctStreak = 0; wrongStreak = 0;
-      document.getElementById('reelsScreen').classList.add('show');
-      renderReelCats();
-      renderReelCard();
-    }
-
-    function closeReelsQuiz() { document.getElementById('reelsScreen').classList.remove('show'); }
-
-    function renderReelCats() {
-      document.getElementById('reelsCats').innerHTML = CATS.map(c =>
-        `<button class="cat-chip ${c === activeCat ? 'active' : ''}" onclick="openReelsQuiz('${c}')">${c}</button>`
-      ).join('');
-    }
-
-    function getFilteredReels() {
-      if (activeCat === 'All Mix') return REEL_BANK;
-      const list = REEL_BANK.filter(r => r.sub === activeCat);
-      return list.length ? list : REEL_BANK;
-    }
-
-    function renderReelCard() {
-      const list = getFilteredReels();
-      const item = list[reelIndex % list.length];
-      const letters = ['A', 'B', 'C', 'D'];
-      const isSaved = savedReels.has(item.q);
-
-      const feedbackHtml = pickedAns === null ? '' : (
-        pickedAns === item.ans
-          ? `<div class="reel-feedback good">✓ सही उत्तर!</div>`
-          : `<div class="reel-feedback bad">✕ गलत — सही उत्तर: ${item.opts[item.ans]}</div>`
-      );
-
-      document.getElementById('reelCard').innerHTML = `
-        <div class="reel-meta-pill">${item.tag}</div>
-        <div class="reel-sub-tags"><span class="vvi-tag">VVI</span><span style="color:#94a3b8;font-weight:700;">#${(reelIndex % list.length) + 1}</span></div>
-        <div class="reel-q">${item.q}</div>
-        <div class="reel-body-row">
-          <div class="reel-opts">
-            ${item.opts.map((opt, idx) => {
-              let cls = 'reel-opt';
-              if (pickedAns !== null) {
-                if (idx === item.ans) cls += ' correct';
-                else if (idx === pickedAns) cls += ' wrong';
-              }
-              return `<div class="${cls}" onclick="pickReelOption(${idx}, ${item.ans})"><span class="ltr">${letters[idx]}</span><span>${opt}</span></div>`;
-            }).join('')}
-          </div>
-          <div class="reel-rail">
-            <button class="rail-btn" onclick="savedReels.add('${item.q.replace(/'/g, "\\'")}'); renderReelCard();"><div class="rail-circle">${isSaved ? '★' : '☆'}</div><span>Save</span></button>
-            <button class="rail-btn" onclick="showToast('AI Hint: ${item.opts[item.ans]}')"><div class="rail-circle">🤖</div><span>AI से समझें</span></button>
-            <button class="rail-btn" onclick="testVoiceNow()"><div class="rail-circle">🔊</div><span>Voice</span></button>
-          </div>
-        </div>
-        ${feedbackHtml}
-      `;
-      updateReelsStats();
-    }
-
-    function pickReelOption(idx, ans) {
-      if (pickedAns !== null) return;
-      pickedAns = idx;
-
-      if (idx === ans) {
-        reelsCorrectCount += 1;
-        correctStreak += 1;
-        wrongStreak = 0;
-        if (correctStreak >= VOICE_PACK.excellentStreak) {
-          speakLine('excellent');
-          correctStreak = 0;
-        }
-      } else {
-        reelsWrongCount += 1;
-        wrongStreak += 1;
-        correctStreak = 0;
-        if (wrongStreak >= VOICE_PACK.wrongStreakForRoast) {
-          speakLine('roast');
-          wrongStreak = 0;
-        }
-      }
-      renderReelCard();
-    }
-
-    function nextReel() { reelIndex += 1; pickedAns = null; renderReelCard(); }
-    function updateReelsStats() { document.getElementById('reelsStatsPill').textContent = `आज: ${reelsCorrectCount + reelsWrongCount} • 🔥 ${correctStreak}x`; }
-
-    const reelsEl = document.getElementById('reelsScreen');
-    reelsEl.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive: true });
-    reelsEl.addEventListener('touchend', e => { if (touchStartY - e.changedTouches[0].clientY > 70) nextReel(); }, { passive: true });
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(window.tt);
-      window.tt = setTimeout(() => t.classList.remove('show'), 2500);
-    }
-
-    function refreshApp() {
-      const b = document.getElementById('headerRefreshBtn');
-      b.classList.add('spinning');
-      showToast('Refreshed • XP safe hai');
-      setTimeout(() => b.classList.remove('spinning'), 450);
-    }
+    syncAvatarUI();
+    updateStatsUI();
   </script>
 </body>
 </html>
