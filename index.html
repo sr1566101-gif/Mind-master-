@@ -18,7 +18,6 @@
     .icon-btn { width: 38px; height: 38px; border-radius: 50%; background: #172238; border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease; }
     .icon-btn.spinning { transform: rotate(360deg); }
 
-    /* Sirf naya version aane par hi dikhne wala Update Notification */
     .update-banner { display: none; margin: 12px 16px 0; background: linear-gradient(135deg, #065f46, #047857); border: 1px solid #34d399; border-radius: 16px; padding: 12px 14px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
     .update-banner.show { display: flex; }
     .update-banner-text strong { display: block; font-size: 13px; color: #ecfdf5; }
@@ -82,6 +81,9 @@
     .q-num-btn { min-width: 44px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: #172238; color: #cbd5e1; font-weight: 800; cursor: pointer; flex-shrink: 0; }
     .q-num-btn.active { border: 2px solid #ef4444; color: #fff; background: #1e293b; }
     .q-num-btn.answered { background: #065f46; border-color: #10b981; color: #fff; }
+    .q-num-btn.res-correct { background: #065f46; border-color: #34d399; color: #fff; }
+    .q-num-btn.res-wrong { background: #7f1d1d; border-color: #f87171; color: #fff; }
+    .q-num-btn.res-skipped { background: #172238; border-color: #f59e0b; color: #fbbf24; }
     .q-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
     .q-badge-num { background: #4f46e5; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .q-badge-meta { background: #172238; border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
@@ -97,9 +99,51 @@
     .quiz-footer-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
     .btn-prev { background: #1e2942; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.1); padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
     .btn-save-next { background: #4f46e5; color: #fff; border: none; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .result-card { background: #131e33; border: 1px solid rgba(56,189,248,0.35); border-radius: 20px; padding: 20px; text-align: center; margin-top: 14px; }
-    .result-card h3 { font-size: 20px; margin-bottom: 8px; color: #34d399; }
-    .result-card p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+
+    /* Screenshot 2 jaisa Result Dashboard */
+    .result-wrap { margin-top: 8px; }
+    .score-rank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .score-box { background: linear-gradient(180deg, #162238, #0f1728); border: 1px solid rgba(56,189,248,0.45); border-radius: 20px; padding: 18px 12px; text-align: center; }
+    .rank-box { background: linear-gradient(180deg, #192133, #111726); border: 1px solid rgba(245,158,11,0.55); border-radius: 20px; padding: 18px 12px; text-align: center; }
+    .box-label { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #cbd5e1; margin-bottom: 6px; }
+    .score-val { font-size: 30px; font-weight: 900; color: #38bdf8; }
+    .rank-val { font-size: 30px; font-weight: 900; color: #fbbf24; }
+
+    .metrics-card { background: #111a2d; border: 1px solid rgba(255,255,255,0.09); border-radius: 22px; padding: 16px; margin-bottom: 14px; }
+    .metric-row { margin-bottom: 14px; }
+    .metric-row:last-child { margin-bottom: 0; }
+    .metric-top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .m-green { color: #34d399; }
+    .m-red { color: #f87171; }
+    .m-gold { color: #fbbf24; }
+    .m-blue { color: #38bdf8; }
+    .m-purple { color: #c084fc; }
+    .m-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .m-fill { height: 100%; border-radius: 999px; }
+    .f-green { background: #10b981; }
+    .f-red { background: #ef4444; }
+    .f-gold { background: #f59e0b; }
+    .f-blue { background: #0ea5e9; }
+    .f-purple { background: #a855f7; }
+
+    .comp-card { background: #111a2d; border: 1px solid rgba(255,255,255,0.09); border-radius: 22px; padding: 16px; margin-bottom: 14px; }
+    .comp-title { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .comp-table th { color: #94a3b8; font-weight: 700; text-align: left; padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .comp-table th:not(:first-child), .comp-table td:not(:first-child) { text-align: center; }
+    .comp-table td { padding: 10px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 700; }
+    .comp-table tr:last-child td { border-bottom: none; }
+
+    .filter-pills { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .f-btn { background: #172238; border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .f-btn.active { background: #4f46e5; border-color: #818cf8; color: #fff; }
+    .review-item { background: #111a2d; border-radius: 16px; padding: 14px; margin-bottom: 10px; border-left: 4px solid #94a3b8; }
+    .review-item.correct { border-left-color: #10b981; }
+    .review-item.wrong { border-left-color: #ef4444; }
+    .review-item.skipped { border-left-color: #f59e0b; }
+    .review-q { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .review-ans { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 
     .study-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .study-head h2 { font-size: 17px; font-weight: 800; }
@@ -149,7 +193,6 @@
       </div>
     </header>
 
-    <!-- Yeh banner sirf tabhi dikhega jab aap APP_VERSION badhayenge -->
     <div id="updateBanner" class="update-banner">
       <div class="update-banner-text">
         <strong>Naya Update Aaya Hai!</strong>
@@ -208,7 +251,7 @@
     <section id="view-quiz" class="views">
       <div class="quiz-topbar">
         <div class="timer-pill" id="quizTimer">🕒 00:49:59</div>
-        <button class="submit-test-btn" onclick="submitQuizTest()">Submit Test</button>
+        <button class="submit-test-btn" id="submitTopBtn" onclick="submitQuizTest()">Submit Test</button>
       </div>
       <div class="quiz-sub-label" id="quizSubLabel"></div>
       <div id="questionStrip" class="q-strip"></div>
@@ -227,7 +270,7 @@
           <button class="btn-save-next" onclick="saveAndNext()">Save & Next</button>
         </div>
       </div>
-      <div id="quizResultArea" class="result-card" style="display:none;"></div>
+      <div id="quizResultArea" class="result-wrap" style="display:none;"></div>
     </section>
 
     <section id="view-study" class="views">
@@ -256,7 +299,6 @@
   </div>
 
   <script>
-    // Jab bhi aap app mein kuchh naya update karein, bas APP_VERSION badha dein (e.g. '1.0' -> '1.1')
     const APP_VERSION = '1.0';
     const UPDATE_NOTE = 'Naya update aaya hai — jaldi se update kar lo!';
     const ADMIN_LOGO_URL = './logo.png';
@@ -328,15 +370,11 @@
     let currentSubjectKey = 'history';
     let quizSession = null;
     let timerInterval = null;
+    let lastResultData = null;
 
     function checkForAppUpdate() {
       const savedVer = localStorage.getItem(VER_KEY);
-      // Pehli baar open hone par current version save kar do, banner mat dikhao
-      if (!savedVer) {
-        localStorage.setItem(VER_KEY, APP_VERSION);
-        return;
-      }
-      // Sirf tabhi banner dikhao jab code ka APP_VERSION saved version se alag ho
+      if (!savedVer) { localStorage.setItem(VER_KEY, APP_VERSION); return; }
       if (savedVer !== APP_VERSION) {
         document.getElementById('updateBannerMsg').textContent = `${UPDATE_NOTE} (v${savedVer} → v${APP_VERSION})`;
         document.getElementById('updateBanner').classList.add('show');
@@ -410,14 +448,20 @@
     function startChapterQuiz(key, chId) {
       const subj = SUBJECTS[key];
       const ch = subj.chapters.find(c => c.id === chId);
-      quizSession = { key, ch, index: 0, answers: {}, reviews: {}, secondsLeft: 49 * 60 + 59 };
+      const totalSec = 50 * 60;
+      quizSession = { key, ch, index: 0, answers: {}, reviews: {}, secondsLeft: totalSec - 1, totalSec, submitted: false };
+      lastResultData = null;
+      document.getElementById('submitTopBtn').style.display = 'inline-block';
       document.getElementById('quizSubLabel').textContent = `${subj.name} • ${ch.title}`;
       document.getElementById('quizPlayArea').style.display = 'block';
       document.getElementById('quizResultArea').style.display = 'none';
       clearInterval(timerInterval);
       updateTimerText();
       timerInterval = setInterval(() => {
-        if (quizSession && quizSession.secondsLeft > 0) { quizSession.secondsLeft -= 1; updateTimerText(); }
+        if (quizSession && !quizSession.submitted && quizSession.secondsLeft > 0) {
+          quizSession.secondsLeft -= 1;
+          updateTimerText();
+        }
       }, 1000);
       setActiveView('quiz', 'home');
       renderQuizQuestion();
@@ -431,16 +475,29 @@
       document.getElementById('quizTimer').textContent = `🕒 ${h}:${m}:${s}`;
     }
 
+    function formatTakenTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
     function renderQuizQuestion() {
-      const { ch, index, answers, reviews } = quizSession;
+      const { ch, index, answers, reviews, submitted } = quizSession;
       const qObj = ch.questions[index];
       const strip = document.getElementById('questionStrip');
       strip.innerHTML = '';
-      ch.questions.forEach((_, idx) => {
+      ch.questions.forEach((q, idx) => {
         const b = document.createElement('button');
         b.className = 'q-num-btn';
         if (idx === index) b.classList.add('active');
-        if (answers[idx] !== undefined) b.classList.add('answered');
+        if (submitted) {
+          if (answers[idx] === undefined) b.classList.add('res-skipped');
+          else if (answers[idx] === q.ans) b.classList.add('res-correct');
+          else b.classList.add('res-wrong');
+        } else if (answers[idx] !== undefined) {
+          b.classList.add('answered');
+        }
         b.textContent = idx + 1;
         b.onclick = () => { quizSession.index = idx; renderQuizQuestion(); };
         strip.appendChild(b);
@@ -454,7 +511,7 @@
       qObj.opts.forEach((opt, i) => {
         const row = document.createElement('div');
         row.className = `option-row ${answers[index] === i ? 'selected' : ''}`;
-        row.onclick = () => { quizSession.answers[index] = i; renderQuizQuestion(); };
+        row.onclick = () => { if (!submitted) { quizSession.answers[index] = i; renderQuizQuestion(); } };
         row.innerHTML = `<div class="option-left"><span>${i + 1}</span><span>|</span><span>${opt}</span></div><div class="radio-circle"></div>`;
         box.appendChild(row);
       });
@@ -471,18 +528,123 @@
     function submitQuizTest() {
       if (!quizSession) return;
       clearInterval(timerInterval);
-      const { key, ch, answers } = quizSession;
-      let correct = 0, attempted = 0;
-      ch.questions.forEach((q, idx) => { if (answers[idx] !== undefined) { attempted += 1; if (answers[idx] === q.ans) correct += 1; } });
+      quizSession.submitted = true;
+      document.getElementById('submitTopBtn').style.display = 'none';
+
+      const { key, ch, answers, totalSec, secondsLeft } = quizSession;
+      const total = ch.questions.length;
+      let correct = 0, wrong = 0, skipped = 0;
+
+      const items = ch.questions.map((q, idx) => {
+        const userAns = answers[idx];
+        let status = 'skipped';
+        if (userAns === undefined) { skipped += 1; }
+        else if (userAns === q.ans) { correct += 1; status = 'correct'; }
+        else { wrong += 1; status = 'wrong'; }
+        return { idx, q: q.q, opts: q.opts, userAns, ans: q.ans, status };
+      });
+
+      const attempted = correct + wrong;
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      const completed = Math.round((attempted / total) * 100);
+      const timeTaken = formatTakenTime(Math.max(1, totalSec - secondsLeft));
+      const rank = correct >= Math.ceil(total * 0.7) ? '#1' : correct >= Math.ceil(total * 0.4) ? '#3' : '#8';
+
       if (!stats[ch.id]) stats[ch.id] = { played: 0, correct: 0 };
       stats[ch.id].played += Math.max(attempted, 1);
       stats[ch.id].correct += correct;
       saveAll();
-      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+      lastResultData = { key, ch, total, correct, wrong, skipped, accuracy, completed, timeTaken, rank, items, filter: 'all' };
       document.getElementById('quizPlayArea').style.display = 'none';
+      renderResultDashboard();
+    }
+
+    function renderResultDashboard() {
+      const d = lastResultData;
+      if (!d) return;
       const r = document.getElementById('quizResultArea');
       r.style.display = 'block';
-      r.innerHTML = `<h3>Test Submitted ✓</h3><p><strong>${ch.num}. ${ch.title}</strong><br>Score: <strong>${correct} / ${ch.questions.length}</strong><br>Accuracy: <strong>${acc}%</strong> • XP: <strong>+${correct * 10}</strong></p><button class="submit-test-btn" onclick="openSubjectChapters('${key}')">Chapters Par Wapas</button>`;
+
+      const filtered = d.items.filter(it => d.filter === 'all' ? true : it.status === d.filter);
+      const reviewHtml = filtered.map(it => {
+        const badge = it.status === 'correct' ? '✓ Sahi' : it.status === 'wrong' ? '✕ Galat' : '— Skipped';
+        const userTxt = it.userAns === undefined ? 'Koi jawab nahi' : it.opts[it.userAns];
+        const rightTxt = it.opts[it.ans];
+        return `
+          <div class="review-item ${it.status}">
+            <div class="review-q">Q${it.idx + 1}. ${it.q} <span style="float:right;">${badge}</span></div>
+            <div class="review-ans">Aapka jawab: <strong>${userTxt}</strong>${it.status !== 'correct' ? ` • Sahi jawab: <strong style="color:#34d399;">${rightTxt}</strong>` : ''}</div>
+          </div>
+        `;
+      }).join('');
+
+      r.innerHTML = `
+        <div class="score-rank-grid">
+          <div class="score-box"><div class="box-label">SCORE</div><div class="score-val">${d.correct}/${d.total}</div></div>
+          <div class="rank-box"><div class="box-label">RANK</div><div class="rank-val">${d.rank}</div></div>
+        </div>
+
+        <div class="metrics-card">
+          <div class="metric-row">
+            <div class="metric-top"><span class="m-green">Correct +${d.correct} Marks</span><span>${d.correct}/${d.total}</span></div>
+            <div class="m-track"><div class="m-fill f-green" style="width:${(d.correct / d.total) * 100}%"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-top"><span class="m-red">Incorrect</span><span>${d.wrong}/${d.total}</span></div>
+            <div class="m-track"><div class="m-fill f-red" style="width:${(d.wrong / d.total) * 100}%"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-top"><span class="m-gold">Skipped</span><span>${d.skipped}/${d.total}</span></div>
+            <div class="m-track"><div class="m-fill f-gold" style="width:${(d.skipped / d.total) * 100}%"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-top"><span class="m-blue">Accuracy</span><span>${d.accuracy}%</span></div>
+            <div class="m-track"><div class="m-fill f-blue" style="width:${d.accuracy}%"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-top"><span class="m-purple">Completed</span><span>${d.completed}%</span></div>
+            <div class="m-track"><div class="m-fill f-purple" style="width:${d.completed}%"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-top"><span>Time Taken</span><span>${d.timeTaken}</span></div>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <div class="comp-title">📊 Comparison</div>
+          <table class="comp-table">
+            <thead><tr><th>Metric</th><th>You</th><th>Topper</th><th>Avg</th></tr></thead>
+            <tbody>
+              <tr><td>Score</td><td>${d.correct}</td><td>${d.total}</td><td>${Math.round(d.total * 0.54)}</td></tr>
+              <tr><td>Correct</td><td>${d.correct}</td><td>${d.total}</td><td>${Math.round(d.total * 0.54)}</td></tr>
+              <tr><td>Wrong</td><td>${d.wrong}</td><td>0</td><td>${Math.round(d.total * 0.24)}</td></tr>
+              <tr><td>Skipped</td><td>${d.skipped}</td><td>0</td><td>${Math.round(d.total * 0.22)}</td></tr>
+              <tr><td>Accuracy</td><td>${d.accuracy}%</td><td>100%</td><td>53%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="filter-pills">
+          <button class="f-btn ${d.filter === 'all' ? 'active' : ''}" onclick="setResultFilter('all')">Sab (${d.total})</button>
+          <button class="f-btn ${d.filter === 'wrong' ? 'active' : ''}" onclick="setResultFilter('wrong')">Galat (${d.wrong})</button>
+          <button class="f-btn ${d.filter === 'correct' ? 'active' : ''}" onclick="setResultFilter('correct')">Sahi (${d.correct})</button>
+          <button class="f-btn ${d.filter === 'skipped' ? 'active' : ''}" onclick="setResultFilter('skipped')">Skipped (${d.skipped})</button>
+        </div>
+
+        ${reviewHtml || '<div class="info-box">Is filter mein koi prashn nahi hai.</div>'}
+
+        <div class="result-actions">
+          <button class="btn-prev" onclick="startChapterQuiz('${d.key}','${d.ch.id}')">Re-Attempt</button>
+          <button class="submit-test-btn" onclick="openSubjectChapters('${d.key}')">Chapters Par Wapas</button>
+        </div>
+      `;
+    }
+
+    function setResultFilter(f) {
+      if (!lastResultData) return;
+      lastResultData.filter = f;
+      renderResultDashboard();
     }
 
     function openNotes(key, chId) {
