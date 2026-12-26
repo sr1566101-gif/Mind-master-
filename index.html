@@ -3,398 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mind Master • Class 12 Arts</title>
+  <title>Mind Master • Lights + Bhojpuri Music</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: #060b16; color: #fff; min-height: 100vh; display: flex; justify-content: center; }
-    .app-container { width: 100%; max-width: 480px; min-height: 100vh; background: #091020; padding-bottom: 120px; position: relative; overflow-x: hidden; }
-    .header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: linear-gradient(180deg, #0f192d 0%, #091020 100%); border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; z-index: 40; gap: 8px; }
-    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .logo-circle { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fbbf24, #ea580c 65%, #312e81); border: 2px solid #60a5fa; display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; }
-    .logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-text h1 { font-size: 17px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
-    .brand-text p { font-size: 11px; color: #94a3b8; margin-top: 2px; white-space: nowrap; }
-    .header-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-    .icon-btn { width: 34px; height: 34px; border-radius: 50%; background: #172238; border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .avatar-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #60a5fa; background: #172846; color: #fff; font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .pill-btn { height: 32px; padding: 0 9px; border-radius: 999px; background: #172238; border: 1px solid rgba(56,189,248,0.45); color: #38bdf8; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .pill-btn.off { border-color: rgba(148,163,184,0.35); color: #94a3b8; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: #060b16;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
 
-    .toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #13223b; color: #e2e8f0; border: 1px solid rgba(56,189,248,0.45); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 400; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
-    .toast.show { opacity: 1; }
-    .views { display: none; padding: 16px; }
-    .views.active { display: block; }
+    /* Charon taraf chalne wali light border */
+    .neon-frame {
+      position: fixed;
+      inset: 6px;
+      border-radius: 26px;
+      pointer-events: none;
+      z-index: 50;
+      padding: 4px;
+      background: conic-gradient(
+        from var(--angle, 0deg),
+        #ff0055,
+        #ffaa00,
+        #00f5d4,
+        #3a86ff,
+        #b5179e,
+        #ff0055
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinLights 3.5s linear infinite;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    }
 
-    .id-pass-card { background: linear-gradient(145deg, #10192d 0%, #0b1222 60%, #151c2e 100%); border: 2px solid rgba(245,158,11,0.72); border-radius: 24px; padding: 18px; margin-bottom: 18px; }
-    .pass-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .verified-badge { background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #34d399; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .student-name { font-size: 24px; font-weight: 900; margin: 6px 0 8px; }
-    .home-heading { font-size: 14px; font-weight: 800; color: #e2e8f0; margin-bottom: 12px; }
-    .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .home-card { border: none; border-radius: 20px; padding: 16px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; color: #fff; font-size: 15px; font-weight: 700; text-align: left; }
-    .grad-history { background: linear-gradient(135deg, #6366f1, #4338ca); }
-    .grad-geography { background: linear-gradient(135deg, #10b981, #047857); }
-    .grad-political { background: linear-gradient(135deg, #f97316, #c2410c); }
-    .grad-hindi { background: linear-gradient(135deg, #ec4899, #be185d); }
-    .grad-english { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
-    .grad-homescience { background: linear-gradient(135deg, #a855f7, #6d28d9); }
+    .neon-frame.off {
+      opacity: 0;
+      animation: none;
+    }
 
-    /* Profile View */
-    .profile-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .profile-avatar-wrap { position: relative; width: 112px; height: 112px; margin: 0 auto 12px; }
-    .profile-avatar-circle { width: 112px; height: 112px; border-radius: 50%; border: 3px solid #38bdf8; background: #14223b; display: flex; align-items: center; justify-content: center; font-size: 54px; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
-    .cam-badge { position: absolute; right: 2px; bottom: 2px; width: 36px; height: 36px; border-radius: 50%; background: #1e2942; border: 2px solid #94a3b8; color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .stats-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-    .stat-card { background: #121c31; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 14px; }
-    .stat-card small { color: #94a3b8; font-size: 12px; display: block; margin-bottom: 6px; }
-    .stat-card strong { font-size: 22px; color: #fbbf24; }
+    @keyframes spinLights {
+      to { --angle: 360deg; }
+    }
 
-    /* Character Picker Modal */
-    .picker-backdrop { position: fixed; inset: 0; background: rgba(3, 7, 18, 0.78); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 300; }
-    .picker-backdrop.show { display: flex; }
-    .picker-sheet { width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto; background: #10172a; border-top-left-radius: 26px; border-top-right-radius: 26px; border: 1px solid rgba(255,255,255,0.12); padding: 18px 16px 28px; }
-    .picker-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .picker-head h3 { font-size: 20px; font-weight: 800; }
-    .close-x { width: 36px; height: 36px; border-radius: 50%; background: #1c2640; border: none; color: #cbd5e1; font-size: 18px; cursor: pointer; }
-    .gender-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .g-tab { padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: #161f36; color: #cbd5e1; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .g-tab.active { background: #4f46e5; border-color: #818cf8; color: #fff; }
-    .char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .char-card { background: #151f36; border: 2px solid transparent; border-radius: 18px; padding: 14px 8px; text-align: center; cursor: pointer; }
-    .char-card.selected { border-color: #38bdf8; background: #182a49; }
-    .char-emoji { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; background: #233352; display: flex; align-items: center; justify-content: center; font-size: 32px; }
-    .char-name { font-size: 12px; font-weight: 700; color: #e2e8f0; line-height: 1.25; }
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
 
-    /* Power & Reels */
-    .power-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.72); backdrop-filter: blur(8px); display: none; align-items: flex-end; justify-content: center; padding: 0 16px 104px; z-index: 180; }
-    .power-backdrop.show { display: flex; }
-    .power-sheet { width: 100%; max-width: 448px; background: #11182c; border: 1px solid rgba(255,255,255,0.14); border-radius: 24px; padding: 14px; }
-    .power-item { width: 100%; background: #161f38; border: 1.5px solid rgba(245,158,11,0.55); border-radius: 18px; padding: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; color: #fff; margin-bottom: 10px; font-size: 15px; font-weight: 800; }
-    .power-item:last-child { margin-bottom: 0; border-color: rgba(168,85,247,0.75); }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #0d1629;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+    }
 
-    .reels-screen { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; background: #070c18; z-index: 250; display: none; flex-direction: column; padding: 14px 16px 20px; overflow-y: auto; }
-    .reels-screen.show { display: flex; }
-    .reel-q { font-size: 20px; font-weight: 800; line-height: 1.4; margin: 12px 0 14px; }
-    .reel-opt { display: flex; align-items: center; gap: 12px; background: #121a2d; border: 1.5px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 13px; margin-bottom: 10px; cursor: pointer; font-size: 15px; font-weight: 700; }
-    .reel-opt.correct { background: rgba(16,185,129,0.22); border-color: #10b981; }
-    .reel-opt.wrong { background: rgba(239,68,68,0.22); border-color: #ef4444; }
-    .reel-feedback { margin-top: 8px; font-size: 15px; font-weight: 800; }
-    .btn-dark { background: #1e2942; color: #fff; border: 1px solid rgba(255,255,255,0.15); padding: 9px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    p { font-size: 13px; color: #94a3b8; margin-bottom: 18px; }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #0c1424; border-top-left-radius: 24px; border-top-right-radius: 24px; border-top: 1px solid rgba(255,255,255,0.08); padding: 8px 8px 12px; display: flex; align-items: center; justify-content: space-between; z-index: 190; }
-    .nav-btn { flex: 1; background: transparent; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 14px; cursor: pointer; font-size: 11px; font-weight: 600; }
-    .power-space { width: 76px; position: relative; display: flex; justify-content: center; }
-    .power-btn { position: absolute; bottom: 6px; width: 74px; height: 74px; border-radius: 50%; background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%); border: 4px solid #fff; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; font-weight: 800; }
+    .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+    }
+    .play-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .light-btn { background: linear-gradient(135deg, #06b6d4, #2563eb); }
+
+    .note {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.05);
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <header class="header">
-      <div class="brand-left">
-        <div class="logo-circle">
-          <img id="adminLogoImg" src="./logo.png" alt="Logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline';" />
-          <span id="logoFallback" style="display:none;">MM</span>
-        </div>
-        <div class="brand-text">
-          <h1>Mind Master</h1>
-          <p>Class 12 Arts • Bihar Board</p>
-        </div>
-      </div>
-      <div class="header-right">
-        <button class="pill-btn" onclick="testVoiceNow()">Test</button>
-        <button id="voiceToggleBtn" class="pill-btn" onclick="toggleVoicePack()">🔊 Voice</button>
-        <button class="avatar-btn" title="My Profile" onclick="openProfile()" id="headerAvatarBtn">🎧</button>
-      </div>
-    </header>
+  <div id="neonFrame" class="neon-frame"></div>
 
-    <div id="toast" class="toast"></div>
+  <div class="card">
+    <h1>Mind Master Party Mode</h1>
+    <p>Charon taraf light + background Bhojpuri music</p>
 
-    <section id="view-home" class="views active">
-      <div class="id-pass-card">
-        <div class="pass-top">
-          <div><strong>Mind Master Pass</strong><div style="font-size:12px;color:#94a3b8;">Official Student Identity Card</div></div>
-          <span class="verified-badge">Verified ✓</span>
-        </div>
-        <div class="student-name">SUMAN ROY</div>
-        <div style="font-size:13px;color:#cbd5e1;">12th Arts • MM-12A-129-031 • कैरेक्टर: <strong id="passCharName">ईयरबड स्टाइल</strong></div>
-      </div>
-
-      <div class="home-heading">APNA SUBJECT CHUNEIN</div>
-      <div class="home-grid">
-        <button class="home-card grad-history" onclick="openReelsQuiz('History')">🏛️ History</button>
-        <button class="home-card grad-geography" onclick="openReelsQuiz('Geography')">🌍 Geography</button>
-        <button class="home-card grad-political" onclick="openReelsQuiz('Political Science')">⚖️ Political Science</button>
-        <button class="home-card grad-hindi" onclick="openReelsQuiz('Hindi')">📖 Hindi</button>
-        <button class="home-card grad-english" onclick="openReelsQuiz('English')">📝 English</button>
-        <button class="home-card grad-homescience" onclick="openReelsQuiz('Home Science')">🏠 Home Science</button>
-      </div>
-    </section>
-
-    <section id="view-profile" class="views">
-      <div class="profile-top">
-        <button class="btn-dark" onclick="switchView('home')">← Back</button>
-        <h2 style="font-size:20px;font-weight:800;">My Profile</h2>
-      </div>
-      <div style="text-align:center;">
-        <div class="profile-avatar-wrap">
-          <div class="profile-avatar-circle" id="profileAvatarEmoji">🎧</div>
-          <button class="cam-badge" title="कैरेक्टर बदलें" onclick="openCharacterPicker()">📷</button>
-        </div>
-        <h3 style="font-size:24px;font-weight:900;">SUMAN ROY ✓</h3>
-        <p style="color:#94a3b8;font-size:13px;margin-top:4px;">Level 1 • 12th Arts • <span id="profileCharLabel">ईयरबड स्टाइल (Boys)</span></p>
-      </div>
-      <div class="stats-2x2">
-        <div class="stat-card"><small>Total XP</small><strong id="xpVal">0</strong></div>
-        <div class="stat-card"><small>Current Streak</small><strong id="streakVal">0 दिन</strong></div>
-        <div class="stat-card"><small>Questions Solved</small><strong id="solvedVal">0</strong></div>
-        <div class="stat-card"><small>Accuracy</small><strong id="accVal">0%</strong></div>
-      </div>
-    </section>
-
-    <nav class="bottom-nav">
-      <button class="nav-btn" onclick="switchView('home')"><span>🏠</span><span>Home</span></button>
-      <button class="nav-btn" onclick="openReelsQuiz('All Mix')"><span>📚</span><span>Study</span></button>
-      <div class="power-space"><button class="power-btn" onclick="togglePowerMenu()"><div>⚡</div><span>Power</span></button></div>
-      <button class="nav-btn" onclick="openProfile()"><span>👤</span><span>Profile</span></button>
-      <button class="nav-btn" onclick="showToast('Voice Pack Ready')"><span>🏆</span><span>XP Rank</span></button>
-    </nav>
-  </div>
-
-  <!-- Character Picker Sheet -->
-  <div id="pickerBackdrop" class="picker-backdrop" onclick="if(event.target===this)closeCharacterPicker()">
-    <div class="picker-sheet">
-      <div class="picker-head">
-        <h3>अपना कैरेक्टर चुनें</h3>
-        <button class="close-x" onclick="closeCharacterPicker()">✕</button>
-      </div>
-      <div class="gender-tabs">
-        <button id="tabBoys" class="g-tab active" onclick="switchPickerTab('boys')">👦 लड़के (Boys)</button>
-        <button id="tabGirls" class="g-tab" onclick="switchPickerTab('girls')">👧 लड़कियाँ (Girls)</button>
-      </div>
-      <div id="charGrid" class="char-grid"></div>
+    <div class="controls">
+      <button id="musicBtn" class="play-btn" onclick="toggleMusic()">Play Bhojpuri Music</button>
+      <button id="lightBtn" class="light-btn" onclick="toggleLights()">Lights ON</button>
     </div>
-  </div>
 
-  <!-- Power Menu -->
-  <div id="powerBackdrop" class="power-backdrop" onclick="if(event.target===this)togglePowerMenu(false)">
-    <div class="power-sheet">
-      <button class="power-item" onclick="togglePowerMenu(false); openCharacterPicker();">
-        <span>🎭 कैरेक्टर और वॉइस बदलें</span><span>→</span>
-      </button>
-      <button class="power-item" onclick="togglePowerMenu(false); openReelsQuiz('All Mix');">
-        <span>🎬 Reels Quiz • Instant Result</span><span>→</span>
-      </button>
-    </div>
-  </div>
+    <audio id="bgMusic" loop preload="auto">
+      <!-- Apni Bhojpuri audio file ya direct MP3 link yahan lagayein -->
+      <source src="./bhojpuri.mp3" type="audio/mpeg" />
+    </audio>
 
-  <!-- Reels Quiz -->
-  <div id="reelsScreen" class="reels-screen">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <strong style="font-size:18px;">▶ Reels Quiz</strong>
-      <button class="btn-dark" onclick="closeReelsQuiz()">✕</button>
+    <div class="note">
+      Apni GitHub repo mein <strong>bhojpuri.mp3</strong> isi <code>index.html</code> ke paas rakh dein, ya upar <code>src</code> mein apna MP3 URL daal dein.
     </div>
-    <div id="reelCard"></div>
-    <button class="btn-dark" style="margin-top:14px;width:100%;" onclick="nextReel()">↑ अगला सवाल स्वाइप करें</button>
   </div>
 
   <script>
-    const CHARACTERS = {
-      boys: [
-        { id: 'hoodie', name: 'स्कॉलर हुडी', emoji: '🤓' },
-        { id: 'headband', name: 'हेडबैंड हीरो', emoji: '🏃' },
-        { id: 'cap', name: 'कैप म्यूज़िक', emoji: '🧢' },
-        { id: 'notes', name: 'टॉपर नोट्स', emoji: '🎒' },
-        { id: 'beanie', name: 'बीनी कूल', emoji: '🧔' },
-        { id: 'wink', name: 'स्पोर्टी विंक', emoji: '😉' },
-        { id: 'earbuds', name: 'ईयरबड स्टाइल', emoji: '🎧' },
-        { id: 'blazer', name: 'ब्लेज़र टॉपर', emoji: '🤵' },
-        { id: 'kurta', name: 'क्लासिक कुर्ता', emoji: '🪔' },
-        { id: 'tech', name: 'टेक स्कॉलर', emoji: '💻' }
-      ],
-      girls: [
-        { id: 'braids', name: 'चोटी स्कॉलर', emoji: '👧' },
-        { id: 'ponytail', name: 'पोनीटेल', emoji: '💁‍♀️' },
-        { id: 'hijab', name: 'हिजाब स्टाइल', emoji: '🧕' },
-        { id: 'artist', name: 'आर्टिस्ट गर्ल', emoji: '🎨' },
-        { id: 'buns', name: 'बन्स स्टाइल', emoji: '👩' },
-        { id: 'blazer_g', name: 'ब्लेज़र स्कॉलर', emoji: '👩‍💼' },
-        { id: 'bun', name: 'बन स्टाइल', emoji: '👱‍♀️' },
-        { id: 'dupatta', name: 'दुपट्टा', emoji: '🪷' },
-        { id: 'traditional', name: 'ट्रेडिशनल', emoji: '✨' },
-        { id: 'flower', name: 'फ़्लावर', emoji: '🌸' }
-      ]
-    };
+    const audio = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const lightBtn = document.getElementById('lightBtn');
+    const neonFrame = document.getElementById('neonFrame');
 
-    const PROFILE_KEY = 'mm_char_profile_v1';
-    let profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null') || {
-      gender: 'boys',
-      charId: 'earbuds',
-      charName: 'ईयरबड स्टाइल',
-      emoji: '🎧',
-      voiceOn: true
-    };
-    let pickerTab = profile.gender || 'boys';
+    let isPlaying = false;
+    let lightsOn = true;
 
-    const VOICE_PACK = {
-      excellentStreak: 5,
-      wrongStreakForRoast: 3,
-      getLine(type) {
-        if (type === 'excellent') return 'शानदार सुमन रॉय! ऐसे ही लगे रहो।';
-        return profile.gender === 'girls'
-          ? 'सुमन रॉय, तुमसे यह उम्मीद नहीं थी।'
-          : 'सुमन रॉय, तुमसे यह उम्मीद नहीं थी।';
+    async function toggleMusic() {
+      try {
+        if (!isPlaying) {
+          audio.volume = 0.65;
+          await audio.play();
+          isPlaying = true;
+          musicBtn.textContent = 'Pause Music';
+        } else {
+          audio.pause();
+          isPlaying = false;
+          musicBtn.textContent = 'Play Bhojpuri Music';
+        }
+      } catch (err) {
+        musicBtn.textContent = 'bhojpuri.mp3 check karo';
       }
-    };
-
-    function syncAvatarUI() {
-      document.getElementById('headerAvatarBtn').textContent = profile.emoji;
-      document.getElementById('profileAvatarEmoji').textContent = profile.emoji;
-      document.getElementById('passCharName').textContent = profile.charName;
-      document.getElementById('profileCharLabel').textContent = `${profile.charName} (${profile.gender === 'girls' ? 'Girls' : 'Boys'})`;
-      const vb = document.getElementById('voiceToggleBtn');
-      vb.textContent = profile.voiceOn ? '🔊 Voice' : '🔇 Off';
-      vb.classList.toggle('off', !profile.voiceOn);
     }
 
-    function openProfile() { switchView('profile'); updateStatsUI(); }
-    function switchView(v) {
-      document.querySelectorAll('.views').forEach(el => el.classList.remove('active'));
-      document.getElementById(`view-${v}`).classList.add('active');
+    function toggleLights() {
+      lightsOn = !lightsOn;
+      neonFrame.classList.toggle('off', !lightsOn);
+      lightBtn.textContent = lightsOn ? 'Lights ON' : 'Lights OFF';
     }
-
-    function openCharacterPicker() {
-      pickerTab = profile.gender || 'boys';
-      document.getElementById('pickerBackdrop').classList.add('show');
-      renderPicker();
-    }
-    function closeCharacterPicker() { document.getElementById('pickerBackdrop').classList.remove('show'); }
-
-    function switchPickerTab(g) {
-      pickerTab = g;
-      renderPicker();
-    }
-
-    function renderPicker() {
-      document.getElementById('tabBoys').classList.toggle('active', pickerTab === 'boys');
-      document.getElementById('tabGirls').classList.toggle('active', pickerTab === 'girls');
-      const list = CHARACTERS[pickerTab];
-      document.getElementById('charGrid').innerHTML = list.map(c => `
-        <div class="char-card ${profile.charId === c.id ? 'selected' : ''}" onclick="selectCharacter('${pickerTab}','${c.id}','${c.name}','${c.emoji}')">
-          <div class="char-emoji">${c.emoji}</div>
-          <div class="char-name">${c.name}</div>
-        </div>
-      `).join('');
-    }
-
-    function selectCharacter(gender, charId, charName, emoji) {
-      profile = { ...profile, gender, charId, charName, emoji };
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      syncAvatarUI();
-      closeCharacterPicker();
-      showToast(`${emoji} ${charName} चुना गया`);
-      speakLine('roast');
-    }
-
-    function toggleVoicePack() {
-      profile.voiceOn = !profile.voiceOn;
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      syncAvatarUI();
-    }
-
-    function speakLine(type) {
-      if (!profile.voiceOn) return;
-      const text = VOICE_PACK.getLine(type);
-      showToast(`🎙️ ${text}`);
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices() || [];
-      const hi = voices.find(v => /hi(-|_)?IN/i.test(v.lang)) || voices.find(v => /hindi/i.test(v.name));
-      if (hi) u.voice = hi;
-      u.lang = hi?.lang || 'hi-IN';
-      u.pitch = profile.gender === 'girls' ? 1.25 : 0.86;
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
-    }
-
-    function testVoiceNow() { speakLine('roast'); }
-
-    function togglePowerMenu(force) {
-      const el = document.getElementById('powerBackdrop');
-      const next = typeof force === 'boolean' ? force : !el.classList.contains('show');
-      el.classList.toggle('show', next);
-    }
-
-    const REELS = [
-      { sub: 'History', q: 'हड़प्पा के ‘दुर्ग’ क्षेत्र में सबसे विशिष्ट संरचना कौन-सी है?', opts: ['गोदीवाड़ा', 'विशाल स्नानागार', 'अग्नि वेदिका', 'राजसभा'], ans: 1 },
-      { sub: 'Geography', q: 'नव-निश्चयवाद की संकल्पना किसने दी?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट', 'ब्लांश'], ans: 0 },
-      { sub: 'Political Science', q: 'स्वतंत्र भारत के प्रथम गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार पटेल', 'अम्बेडकर', 'राजेन्द्र प्रसाद'], ans: 1 },
-      { sub: 'Hindi', q: '‘बातचीत’ निबंध के लेखक कौन हैं?', opts: ['प्रेमचंद', 'दिनकर', 'बालकृष्ण भट्ट', 'अज्ञेय'], ans: 2 }
-    ];
-
-    let rIdx = 0, picked = null, okCnt = 0, badCnt = 0, okStreak = 0, badStreak = 0;
-
-    function openReelsQuiz(sub) {
-      rIdx = 0; picked = null; okStreak = 0; badStreak = 0;
-      document.getElementById('reelsScreen').classList.add('show');
-      renderReel();
-    }
-    function closeReelsQuiz() { document.getElementById('reelsScreen').classList.remove('show'); }
-
-    function renderReel() {
-      const item = REELS[rIdx % REELS.length];
-      const letters = ['A', 'B', 'C', 'D'];
-      const fb = picked === null ? '' : (picked === item.ans ? '<div class="reel-feedback" style="color:#34d399;">✓ सही उत्तर!</div>' : `<div class="reel-feedback" style="color:#f87171;">✕ गलत — सही: ${item.opts[item.ans]}</div>`);
-      document.getElementById('reelCard').innerHTML = `
-        <div style="font-size:12px;color:#7dd3fc;font-weight:800;">${item.sub} • #${(rIdx % REELS.length) + 1}</div>
-        <div class="reel-q">${item.q}</div>
-        ${item.opts.map((o, i) => {
-          let cls = 'reel-opt';
-          if (picked !== null) { if (i === item.ans) cls += ' correct'; else if (i === picked) cls += ' wrong'; }
-          return `<div class="${cls}" onclick="pickReel(${i},${item.ans})"><strong>${letters[i]}</strong><span>${o}</span></div>`;
-        }).join('')}
-        ${fb}
-      `;
-    }
-
-    function pickReel(i, ans) {
-      if (picked !== null) return;
-      picked = i;
-      if (i === ans) {
-        okCnt++; okStreak++; badStreak = 0;
-        if (okStreak >= VOICE_PACK.excellentStreak) { speakLine('excellent'); okStreak = 0; }
-      } else {
-        badCnt++; badStreak++; okStreak = 0;
-        if (badStreak >= VOICE_PACK.wrongStreakForRoast) { speakLine('roast'); badStreak = 0; }
-      }
-      updateStatsUI();
-      renderReel();
-    }
-
-    function nextReel() { rIdx++; picked = null; renderReel(); }
-
-    function updateStatsUI() {
-      const total = okCnt + badCnt;
-      const acc = total ? Math.round((okCnt / total) * 100) : 0;
-      document.getElementById('xpVal').textContent = okCnt * 10;
-      document.getElementById('streakVal').textContent = `${okStreak}x`;
-      document.getElementById('solvedVal').textContent = total;
-      document.getElementById('accVal').textContent = `${acc}%`;
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(window.tt);
-      window.tt = setTimeout(() => t.classList.remove('show'), 2400);
-    }
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-    syncAvatarUI();
-    updateStatsUI();
   </script>
 </body>
 </html>
