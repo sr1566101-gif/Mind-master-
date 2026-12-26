@@ -4,233 +4,366 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mind Master • Class 12 Arts</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: #060b16; color: #fff; min-height: 100vh; display: flex; justify-content: center; position: relative; overflow-x: hidden; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #050a14; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; overflow-x: hidden; }
 
-    /* Charon taraf chalne wali light */
     .neon-frame {
-      position: fixed;
-      inset: 6px;
-      border-radius: 26px;
-      pointer-events: none;
-      z-index: 60;
-      padding: 4px;
+      position: fixed; inset: 5px; border-radius: 26px; pointer-events: none; z-index: 60; padding: 3px;
       background: conic-gradient(from var(--angle, 0deg), #ff0055, #ffaa00, #00f5d4, #3a86ff, #b5179e, #ff0055);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      animation: spinLights 3.5s linear infinite;
+      -webkit-mask-composite: xor; mask-composite: exclude; animation: spinLights 4s linear infinite;
+      opacity: 0; transition: opacity 0.25s ease;
     }
-    .neon-frame.off { opacity: 0; animation: none; }
+    .neon-frame.active { opacity: 1; }
     @keyframes spinLights { to { --angle: 360deg; } }
     @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 
-    .app { width: 100%; max-width: 480px; min-height: 100vh; background: #091020; padding-bottom: 105px; position: relative; z-index: 10; }
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #0f192d; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; z-index: 20; gap: 8px; }
-    .btn { background: #1e2942; color: #fff; border: 1px solid rgba(255,255,255,0.14); padding: 8px 12px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .btn.primary { background: #4f46e5; border: none; }
-    .view { padding: 16px; }
-    .card { background: #111a2d; border: 1px solid rgba(255,255,255,0.09); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+    .app { width: 100%; max-width: 480px; min-height: 100vh; background: #070e1c; padding-bottom: 104px; position: relative; }
 
-    /* Score ke upar Naam */
-    .score-box { background: linear-gradient(135deg, #172554, #1e1b4b); border: 1px solid rgba(251,191,36,0.45); border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; }
-    .score-name { font-size: 19px; font-weight: 900; color: #fff; letter-spacing: 0.4px; }
-    .score-val { font-size: 14px; font-weight: 800; color: #fbbf24; margin-top: 3px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 14px; background: #0b1426; border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky; top: 0; z-index: 25;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(255,255,255,0.18); }
+    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      background: #17233b; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; background: #17233b; color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.14); font-size: 16px; cursor: pointer;
+    }
 
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .sub-btn { border: none; border-radius: 18px; padding: 16px; color: #fff; font-size: 15px; font-weight: 800; text-align: left; cursor: pointer; background: linear-gradient(135deg, #4f46e5, #312e81); }
-    .opt { background: #162238; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 13px; margin-bottom: 10px; cursor: pointer; font-weight: 700; }
-    .opt.ok { background: #065f46; border-color: #34d399; }
-    .opt.bad { background: #7f1d1d; border-color: #f87171; }
-    .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #0c1424; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 8px; padding: 10px; z-index: 30; }
-    .nav button { flex: 1; }
+    .view { display: none; padding: 14px; }
+    .view.active { display: block; }
 
-    .reels-screen { position: fixed; inset: 0; max-width: 480px; margin: 0 auto; background: #070c18; z-index: 100; display: none; flex-direction: column; padding: 16px; overflow-y: auto; }
-    .reels-screen.show { display: flex; }
-    .reels-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .toast { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: #13223b; border: 1px solid rgba(56,189,248,0.45); color: #e2e8f0; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200; }
-    .toast.show { opacity: 1; }
+    .pass-card {
+      background: linear-gradient(160deg, #101b33 0%, #0a1222 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.75);
+      border-radius: 22px; padding: 16px; margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+    .pass-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .pass-left { display: flex; gap: 12px; align-items: center; }
+    .medal {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde047, #d97706);
+      display: grid; place-items: center; color: #1e293b; font-weight: 900; font-size: 20px;
+    }
+    .verified {
+      color: #34d399; border: 1px solid rgba(52,211,153,0.45); background: rgba(16,185,129,0.12);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .pass-label { font-size: 11px; letter-spacing: 0.08em; color: #94a3b8; margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .star-badge { background: rgba(245,158,11,0.18); color: #fbbf24; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .student-name { font-size: 24px; font-weight: 900; margin-top: 4px; letter-spacing: 0.02em; }
+    .pass-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 10px; }
+    .chip-gold { width: 64px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .pass-meta { font-size: 13px; color: #cbd5e1; font-weight: 600; flex: 1; }
+    .mini-sync {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(245,158,11,0.65);
+      background: rgba(245,158,11,0.1); color: #fbbf24; font-size: 16px; cursor: pointer;
+    }
+
+    .section-title { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #cbd5e1; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .sub-card {
+      border: none; border-radius: 20px; padding: 18px 14px; color: #fff; text-align: left;
+      display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 800; cursor: pointer;
+      min-height: 92px; box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+    .sub-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .c-history { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+    .c-geo { background: linear-gradient(135deg, #059669, #10b981); }
+    .c-pol { background: linear-gradient(135deg, #ea580c, #f97316); }
+    .c-hindi { background: linear-gradient(135deg, #db2777, #ec4899); }
+    .c-eng { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+    .c-home { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+
+    .panel { background: #0f1a30; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .chapter-btn {
+      width: 100%; text-align: left; background: #16233d; color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 14px;
+      margin-bottom: 8px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between;
+    }
+
+    .power-wrap {
+      position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%); z-index: 40;
+    }
+    .power-btn {
+      width: 78px; height: 78px; border-radius: 50%; border: 4px solid #070e1c;
+      background: radial-gradient(circle at 35% 30%, #fde047, #f97316 70%, #ea580c);
+      color: #fff; font-weight: 900; font-size: 13px; cursor: pointer;
+      box-shadow: 0 0 24px rgba(249,115,22,0.55); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #0b1324; border-top: 1px solid rgba(255,255,255,0.08);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px; z-index: 35;
+    }
+    .nav-btn {
+      background: transparent; border: none; color: #94a3b8; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px;
+    }
+    .nav-btn.active { color: #fbbf24; }
+
+    .reels-modal {
+      position: fixed; inset: 0; max-width: 480px; margin: 0 auto; background: #060b16;
+      z-index: 90; display: none; flex-direction: column; padding: 16px; overflow-y: auto;
+    }
+    .reels-modal.show { display: flex; }
+    .opt-btn {
+      width: 100%; text-align: left; background: #142038; color: #fff;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 13px;
+      margin-bottom: 10px; font-weight: 700; cursor: pointer;
+    }
+    .opt-btn.ok { background: #065f46; border-color: #34d399; }
+    .opt-btn.bad { background: #7f1d1d; border-color: #f87171; }
   </style>
 </head>
 <body>
   <div id="neonFrame" class="neon-frame"></div>
-  <div id="toast" class="toast"></div>
 
   <div class="app">
-    <div class="header">
-      <div><strong>Mind Master</strong><div style="font-size:12px;color:#94a3b8;">Class 12 Arts</div></div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn" id="lightBtn" onclick="toggleLights()">💡 Lights</button>
-        <button class="btn" id="voiceBtn" onclick="toggleVoice()">🔊 Voice</button>
-        <button class="btn primary" onclick="openReels('All Mix')">🎬 Reels</button>
+    <header class="topbar">
+      <div class="brand">
+        <img src="./logo.png" alt="Mind Master" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">Mind Master</div>
+          <div class="brand-sub">Class 12 Arts • Bihar Board</div>
+        </div>
       </div>
-    </div>
+      <div class="top-actions">
+        <button id="voiceToggleBtn" class="pill-btn" onclick="toggleVoice()">Voice ON</button>
+        <button class="icon-btn" title="Reload" onclick="location.reload()">↻</button>
+      </div>
+    </header>
 
-    <div id="home" class="view">
-      <!-- Score ke upar Naam -->
-      <div class="score-box">
-        <div id="scoreName" class="score-name">SUMAN ROY</div>
-        <div id="scoreValue" class="score-val">Score: 0</div>
-      </div>
+    <main id="homeView" class="view active">
+      <section class="pass-card">
+        <div class="pass-top">
+          <div class="pass-left">
+            <div class="medal">★</div>
+            <div>
+              <div style="font-size:17px;font-weight:900;">Mind Master Pass</div>
+              <div style="font-size:12px;color:#cbd5e1;">Official Student Identity Card</div>
+            </div>
+          </div>
+          <div class="verified">Verified ✓</div>
+        </div>
 
-      <div class="grid">
-        <button class="sub-btn" onclick="openReels('History')">🏛️ History</button>
-        <button class="sub-btn" onclick="openReels('Geography')">🌍 Geography</button>
-        <button class="sub-btn" onclick="openReels('Political Science')">⚖️ Political Science</button>
-        <button class="sub-btn" onclick="openReels('Hindi')">📖 Hindi</button>
+        <div class="pass-label">
+          <span>STUDENT NAME</span>
+          <span class="star-badge">★ STAR MEMBER</span>
+        </div>
+        <div class="student-name">SUMAN ROY</div>
+
+        <div class="pass-bottom">
+          <div class="chip-gold"></div>
+          <div class="pass-meta" id="passMeta">12th Arts • MM-12A-129-031 • Score: 0</div>
+          <button class="mini-sync" title="Neon Lights" onclick="toggleLights()">↻</button>
+        </div>
+      </section>
+
+      <div class="section-title">APNA SUBJECT CHUNEIN</div>
+      <div class="grid-2">
+        <button class="sub-card c-history" onclick="openSubject('History')"><span class="sub-icon">🏛️</span><span>History</span></button>
+        <button class="sub-card c-geo" onclick="openSubject('Geography')"><span class="sub-icon">🌍</span><span>Geography</span></button>
+        <button class="sub-card c-pol" onclick="openSubject('Political Science')"><span class="sub-icon">⚖️</span><span>Political Science</span></button>
+        <button class="sub-card c-hindi" onclick="openSubject('Hindi')"><span class="sub-icon">📖</span><span>Hindi</span></button>
+        <button class="sub-card c-eng" onclick="openSubject('English')"><span class="sub-icon">📝</span><span>English</span></button>
+        <button class="sub-card c-home" onclick="openSubject('Home Science')"><span class="sub-icon">🏠</span><span>Home Science</span></button>
       </div>
-    </div>
+    </main>
+
+    <main id="studyView" class="view">
+      <div class="panel">
+        <h3 id="studyHeading" style="margin-bottom:10px;">Chapters</h3>
+        <div id="chapterList"></div>
+      </div>
+    </main>
+
+    <main id="downloadsView" class="view">
+      <div class="panel">
+        <h3 style="margin-bottom:8px;">Downloads</h3>
+        <p style="color:#94a3b8;font-size:14px;">Offline notes aur MCQs yahan dikhenge. Reels audio: <code>Reel-song.mp3</code></p>
+      </div>
+    </main>
+
+    <main id="rankView" class="view">
+      <div class="panel">
+        <h3 style="margin-bottom:8px;">XP Rank</h3>
+        <p id="rankInfo" style="color:#fbbf24;font-weight:800;">SUMAN ROY • 0 XP</p>
+      </div>
+    </main>
   </div>
 
-  <!-- Reels Quiz: Bhojpuri Gana ON, Voice Pack OFF -->
-  <div id="reelsScreen" class="reels-screen">
-    <div class="reels-top">
-      <div><strong id="reelSub">Reels Quiz</strong><div style="font-size:11px;color:#94a3b8;">Reel-song.mp3 • Voice Pack OFF</div></div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn" id="reelMuteBtn" onclick="toggleReelMute()">🎵 Mute</button>
-        <button class="btn" onclick="closeReels()">✕</button>
-      </div>
-    </div>
-
-    <div class="score-box">
-      <div id="reelScoreName" class="score-name">SUMAN ROY</div>
-      <div id="reelScoreValue" class="score-val">Score: 0</div>
-    </div>
-
-    <div id="reelBox"></div>
-    <button class="btn primary" style="margin-top:12px;width:100%;" onclick="nextReel()">↑ अगला सवाल</button>
+  <div class="power-wrap">
+    <button class="power-btn" onclick="openReelsMode()" title="Reels Mode">
+      <span>⚡</span>
+      <span>Power</span>
+    </button>
   </div>
 
-  <div class="nav">
-    <button class="btn" onclick="closeReels()">Home</button>
-    <button class="btn primary" onclick="openReels('All Mix')">Reels Quiz</button>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span>🏠</span><span>Home</span></button>
+    <button class="nav-btn" id="nav-study" onclick="switchTab('study')"><span>📚</span><span>Study</span></button>
+    <button class="nav-btn" id="nav-downloads" onclick="switchTab('downloads')"><span>⬇️</span><span>Downloads</span></button>
+    <button class="nav-btn" id="nav-rank" onclick="switchTab('rank')"><span>🏆</span><span>XP Rank</span></button>
+  </nav>
+
+  <div id="reelsModal" class="reels-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <div style="font-size:18px;font-weight:900;">Reels Mode</div>
+        <div style="font-size:12px;color:#94a3b8;">Reel-song.mp3 playing • Voice Pack OFF</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill-btn" id="reelMuteBtn" onclick="toggleReelMute()">Mute</button>
+        <button class="pill-btn" onclick="closeReelsMode()">Exit</button>
+      </div>
+    </div>
+    <div class="panel" id="reelBox"></div>
+    <button class="pill-btn" style="width:100%;padding:12px;background:#4f46e5;" onclick="nextReel()">Agla Sawal</button>
   </div>
 
   <audio id="reelAudio" src="./Reel-song.mp3" loop preload="auto"></audio>
 
+  <script src="./history-chapters.js"></script>
+  <script src="./history-ch1-100.js"></script>
+  <script src="./questions.js"></script>
+  <script src="./app.js"></script>
   <script>
-    const STUDENT_NAME = 'SUMAN ROY';
-    const REELS = [
-      { sub: 'History', q: 'हड़प्पा के विशाल स्नानागार का प्रमाण कहाँ मिला?', opts: ['लोथल', 'मोहनजोदड़ो', 'कालीबंगा', 'धोलावीरा'], ans: 1 },
-      { sub: 'Geography', q: 'नव-निश्चयवाद की संकल्पना किसने दी?', opts: ['ग्रिफिथ टेलर', 'रेटजेल', 'हम्बोल्ट', 'ब्लांश'], ans: 0 },
-      { sub: 'Political Science', q: 'स्वतंत्र भारत के प्रथम गृह मंत्री कौन थे?', opts: ['नेहरू', 'सरदार पटेल', 'अम्बेडकर', 'राजेन्द्र प्रसाद'], ans: 1 },
-      { sub: 'Hindi', q: '‘बातचीत’ निबंध के लेखक कौन हैं?', opts: ['प्रेमचंद', 'दिनकर', 'बालकृष्ण भट्ट', 'अज्ञेय'], ans: 2 }
-    ];
-
     const reelAudio = document.getElementById('reelAudio');
-    let score = 0;
-    let inReelsMode = false;
+    let voiceEnabled = true;
+    let lightsEnabled = false;
     let reelMuted = false;
-    let lightsOn = true;
-    let voiceOn = true;
-    let rIdx = 0;
-    let wrongStreak = 0;
-    let rightStreak = 0;
+    let inReels = false;
+    let xpScore = 0;
+    let reelIndex = 0;
 
-    function updateScoreUI() {
-      document.getElementById('scoreName').textContent = STUDENT_NAME;
-      document.getElementById('scoreValue').textContent = `Score: ${score}`;
-      document.getElementById('reelScoreName').textContent = STUDENT_NAME;
-      document.getElementById('reelScoreValue').textContent = `Score: ${score}`;
+    const defaultChapters = {
+      'History': ['Ch 1: ईंटें, मनके तथा अस्थियाँ', 'Ch 2: राजा, किसान और नगर', 'Ch 3: बंधुत्व, जाति तथा वर्ग', 'Ch 4: विचारक, विश्वास और इमारतें'],
+      'Geography': ['Ch 1: मानव भूगोल – प्रकृति एवं विषय क्षेत्र', 'Ch 2: विश्व जनसंख्या', 'Ch 3: जनसंख्या संघटन'],
+      'Political Science': ['Ch 1: शीत युद्ध का दौर', 'Ch 2: दो ध्रुवीयता का अंत', 'Ch 3: समकालीन विश्व में अमेरिकी वर्चस्व'],
+      'Hindi': ['बातचीत', 'उसने कहा था', 'सम्पूर्ण क्रांति'],
+      'English': ['Indian Civilization and Culture', 'Bharat is My Home', 'A Pinch of Snuff'],
+      'Home Science': ['कार्य, आजीविका तथा जीविका', 'क्लिनिकल पोषण और आहारिकी']
+    };
+
+    const reelQuestions = (Array.isArray(window.HISTORY_CH1_100) && window.HISTORY_CH1_100.length)
+      ? window.HISTORY_CH1_100.slice(0, 30).map((item, i) => ({
+          q: item.q || item.question || `प्रश्न ${i + 1}`,
+          opts: item.opts || item.options || ['विकल्प A', 'विकल्प B', 'विकल्प C', 'विकल्प D'],
+          ans: typeof item.ans === 'number' ? item.ans : 0
+        }))
+      : [
+          { q: 'हड़प्पा सभ्यता किस युग की थी?', opts: ['पाषाण युग', 'कांस्य युग', 'लौह युग', 'ताम्र युग'], ans: 1 },
+          { q: 'महात्मा गांधी ने चंपारण सत्याग्रह कब किया?', opts: ['1915', '1917', '1920', '1930'], ans: 1 }
+        ];
+
+    function updateStats() {
+      document.getElementById('passMeta').textContent = `12th Arts • MM-12A-129-031 • Score: ${xpScore}`;
+      document.getElementById('rankInfo').textContent = `SUMAN ROY • ${xpScore} XP`;
     }
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window.tt);
-      window.tt = setTimeout(() => t.classList.remove('show'), 2200);
+    function switchTab(tab) {
+      closeReelsMode();
+      ['home', 'study', 'downloads', 'rank'].forEach(t => {
+        document.getElementById(t + 'View').classList.toggle('active', t === tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'study' && !document.getElementById('chapterList').innerHTML.trim()) {
+        openSubject('History');
+      }
+    }
+
+    function openSubject(subject) {
+      switchTab('study');
+      document.getElementById('studyHeading').textContent = `${subject} — Chapters`;
+      const list = (Array.isArray(window.HISTORY_CHAPTERS) && subject === 'History' && window.HISTORY_CHAPTERS.length)
+        ? window.HISTORY_CHAPTERS
+        : (defaultChapters[subject] || ['Chapter 1']);
+
+      document.getElementById('chapterList').innerHTML = list.map((ch, idx) => {
+        const label = typeof ch === 'string' ? ch : (ch.title || ch.name || `Chapter ${idx + 1}`);
+        return `<button class="chapter-btn" onclick="openReelsMode()"><span>${label}</span><span>▶</span></button>`;
+      }).join('');
+    }
+
+    function toggleVoice() {
+      if (inReels) return;
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceToggleBtn').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
+      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
     function toggleLights() {
-      lightsOn = !lightsOn;
-      document.getElementById('neonFrame').classList.toggle('off', !lightsOn);
-      document.getElementById('lightBtn').textContent = lightsOn ? '💡 Lights' : '🌑 Off';
-    }
-
-    function startReelMusic() {
-      if (!reelAudio) return;
-      reelAudio.muted = reelMuted;
-      reelAudio.volume = 0.8;
-      reelAudio.play().catch(() => showToast('Reel-song.mp3 check karein ya tap karein'));
-    }
-
-    function stopReelMusic() {
-      if (!reelAudio) return;
-      reelAudio.pause();
-      reelAudio.currentTime = 0;
+      lightsEnabled = !lightsEnabled;
+      document.getElementById('neonFrame').classList.toggle('active', lightsEnabled);
     }
 
     function toggleReelMute() {
       reelMuted = !reelMuted;
-      if (reelAudio) reelAudio.muted = reelMuted;
-      document.getElementById('reelMuteBtn').textContent = reelMuted ? '🔇 Unmute' : '🎵 Mute';
+      reelAudio.muted = reelMuted;
+      document.getElementById('reelMuteBtn').textContent = reelMuted ? 'Unmute' : 'Mute';
     }
 
-    function openReels(sub) {
-      inReelsMode = true;
+    function openReelsMode() {
+      inReels = true;
+      lightsEnabled = true;
+      document.getElementById('neonFrame').classList.add('active');
+      document.getElementById('voiceToggleBtn').textContent = 'Voice OFF';
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      rIdx = 0;
-      document.getElementById('reelSub').textContent = `Reels • ${sub}`;
-      document.getElementById('reelsScreen').classList.add('show');
-      updateScoreUI();
+      document.getElementById('reelsModal').classList.add('show');
       renderReel();
-      startReelMusic();
+      reelAudio.muted = reelMuted;
+      reelAudio.play().catch(() => {});
     }
 
-    function closeReels() {
-      inReelsMode = false;
-      stopReelMusic();
-      document.getElementById('reelsScreen').classList.remove('show');
-      updateScoreUI();
+    function closeReelsMode() {
+      inReels = false;
+      reelAudio.pause();
+      reelAudio.currentTime = 0;
+      document.getElementById('reelsModal').classList.remove('show');
+      document.getElementById('voiceToggleBtn').textContent = voiceEnabled ? 'Voice ON' : 'Voice OFF';
     }
 
     function renderReel() {
-      const item = REELS[rIdx % REELS.length];
+      const item = reelQuestions[reelIndex % reelQuestions.length];
       document.getElementById('reelBox').innerHTML = `
-        <div class="card">
-          <div style="font-size:12px;color:#7dd3fc;font-weight:800;margin-bottom:6px;">${item.sub} • #${(rIdx % REELS.length) + 1}</div>
-          <div style="font-size:18px;font-weight:800;margin-bottom:14px;">${item.q}</div>
-          ${item.opts.map((o, i) => `<div class="opt" onclick="pickReel(${i},${item.ans},this)">${o}</div>`).join('')}
-        </div>
+        <div style="font-size:17px;font-weight:800;margin-bottom:12px;">${item.q}</div>
+        ${item.opts.map((opt, idx) => `<button class="opt-btn" onclick="answerReel(${idx}, ${item.ans}, this)">${opt}</button>`).join('')}
       `;
     }
 
-    function pickReel(i, ans, el) {
-      document.querySelectorAll('#reelBox .opt').forEach(x => x.style.pointerEvents = 'none');
-      if (i === ans) {
-        el.classList.add('ok');
-        score += 10;
-        rightStreak++; wrongStreak = 0;
-        if (!inReelsMode && rightStreak >= 5) { speakLine('शानदार सुमन रॉय!'); rightStreak = 0; }
+    function answerReel(picked, ans, btn) {
+      document.querySelectorAll('#reelBox .opt-btn').forEach(b => b.disabled = true);
+      if (picked === ans) {
+        btn.classList.add('ok');
+        xpScore += 10;
       } else {
-        el.classList.add('bad');
-        wrongStreak++; rightStreak = 0;
-        if (!inReelsMode && wrongStreak >= 3) { speakLine('सुमन रॉय, तुमसे यह उम्मीद नहीं थी।'); wrongStreak = 0; }
+        btn.classList.add('bad');
       }
-      updateScoreUI();
-      setTimeout(nextReel, 700);
+      updateStats();
+      setTimeout(nextReel, 650);
     }
 
-    function nextReel() { rIdx++; renderReel(); }
-
-    function toggleVoice() {
-      voiceOn = !voiceOn;
-      document.getElementById('voiceBtn').textContent = voiceOn ? '🔊 Voice' : '🔇 Off';
+    function nextReel() {
+      reelIndex++;
+      renderReel();
     }
 
-    function speakLine(text) {
-      if (inReelsMode || !voiceOn) return;
-      showToast(`🎙️ ${text}`);
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'hi-IN';
-      window.speechSynthesis.speak(u);
-    }
-
-    updateScoreUI();
+    updateStats();
   </script>
 </body>
 </html>
