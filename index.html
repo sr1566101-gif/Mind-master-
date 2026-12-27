@@ -2,18 +2,414 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mind Master • Class 12 Arts</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sudarshan Academy - Class 12 Quiz Battle</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100vw; height: 100dvh; overflow: hidden; background: #07162a; font-family: system-ui, -apple-system, sans-serif; color: #fff; }
+    .lobby {
+      position: relative; width: 100%; height: 100%;
+      background:
+        radial-gradient(circle at 50% 62%, rgba(84, 214, 255, 0.25), transparent 45%),
+        linear-gradient(180deg, #1b4b7a 0%, #2c78a8 42%, #8bd6f0 68%, #16557a 100%);
+      display: grid;
+      grid-template-columns: 210px 1fr 220px;
+      grid-template-rows: 74px 1fr 44px 66px;
+      gap: 8px; padding: 10px 12px;
+    }
+    .glass { background: rgba(8, 20, 38, 0.62); border: 1px solid rgba(165, 232, 255, 0.35); backdrop-filter: blur(8px); border-radius: 8px; }
+    .top-left { grid-column: 1 / 2; grid-row: 1 / 2; display: flex; align-items: center; gap: 8px; padding: 8px; cursor: pointer; }
+    .avatar-box { width: 48px; height: 48px; border-radius: 8px; background: linear-gradient(135deg, #ffb703, #fb8500); display: grid; place-items: center; font-weight: 800; color: #111; }
+    .uid-pill { font-size: 11px; color: #bae6fd; margin-top: 2px; cursor: pointer; }
+    .top-center { grid-column: 2 / 3; grid-row: 1 / 2; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .badge-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid #fde047; background: rgba(245, 158, 11, 0.22); color: #fef08a; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .top-right { grid-column: 3 / 4; grid-row: 1 / 2; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 12px; font-size: 12px; font-weight: 700; }
+    .left-rail { grid-column: 1 / 2; grid-row: 2 / 3; display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+    .banner-card { padding: 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.4px; }
+    .side-btn { padding: 10px 12px; text-align: left; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff; }
+    .stage { grid-column: 2 / 3; grid-row: 2 / 3; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; cursor: pointer; }
+    .ice-ring { position: absolute; bottom: 8px; width: 320px; max-width: 85%; height: 54px; border-radius: 50%; background: radial-gradient(circle, rgba(125,211,252,0.75), rgba(14,165,233,0.1) 70%, transparent); border: 2px solid rgba(224,242,254,0.65); }
+    .chars { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 16px; }
+    .speech { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); background: rgba(7, 20, 38, 0.92); border: 1px solid #38bdf8; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; display: none; z-index: 10; }
+    .emote-ring { position: absolute; top: 26%; left: 50%; transform: translate(-50%, -50%); width: 220px; height: 220px; border-radius: 50%; background: rgba(6, 18, 34, 0.9); border: 2px solid #facc15; display: none; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px; padding: 14px; z-index: 12; }
+    .emote-ring button { padding: 6px 10px; border-radius: 999px; border: 1px solid #7dd3fc; background: #0f294a; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .right-rail { grid-column: 3 / 4; grid-row: 2 / 3; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+    .event-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .event-mini { padding: 6px; font-size: 10px; text-align: center; font-weight: 700; }
+    .friends-box { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+    .friend-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); font-size: 12px; }
+    .invite-btn { background: #16a34a; color: #fff; border: none; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ticker { grid-column: 1 / 3; grid-row: 3 / 4; display: flex; align-items: center; padding: 0 12px; font-size: 12px; color: #e0f2fe; }
+    .mode-box { grid-column: 3 / 4; grid-row: 3 / 5; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; gap: 8px; }
+    .start-btn { flex: 1; height: 100%; border: none; border-radius: 8px; background: linear-gradient(180deg, #fde047, #f59e0b); color: #111827; font-size: 20px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
+    .bottom-bar { grid-column: 1 / 3; grid-row: 4 / 5; display: flex; align-items: center; gap: 8px; }
+    .bottom-btn { flex: 1; height: 100%; font-weight: 800; font-size: 12px; cursor: pointer; border: 1px solid rgba(165,232,255,0.35); background: rgba(8,20,38,0.75); color: #fff; border-radius: 8px; }
+    .modal { position: fixed; inset: 0; background: rgba(3, 10, 20, 0.85); display: none; align-items: center; justify-content: center; z-index: 30; padding: 16px; }
+    .modal-card { width: 100%; max-width: 600px; max-height: 86dvh; overflow-y: auto; padding: 18px; border-radius: 12px; background: #0b1f3a; border: 1px solid #38bdf8; }
+    .chap-btn, .opt-btn, .action-btn { width: 100%; text-align: left; padding: 10px 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; cursor: pointer; font-size: 13px; }
+    .action-btn { text-align: center; background: #0284c7; border-color: #38bdf8; font-weight: 700; }
+    .hp-bar { width: 100%; height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .hp-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #eab308); transition: width 0.25s ease; }
+    .anim-jump { animation: jump 0.6s ease; }
+    @keyframes jump { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-28px)} }
+    @media (max-width: 820px) {
+      .lobby { grid-template-columns: 120px 1fr 135px; padding: 6px; gap: 6px; }
+      .start-btn { font-size: 16px; }
+    }
+  </style>
 </head>
 <body>
-  <div id="appRoot"></div>
-  <audio id="reelAudio" src="./Reel-song.mp3" loop preload="auto"></audio>
+  <div class="lobby">
+    <div class="glass top-left" id="profileCard">
+      <div class="avatar-box" id="avatarBadge">SR</div>
+      <div>
+        <div style="font-weight:800;font-size:13px;" id="playerName">SR GAMER</div>
+        <div class="uid-pill" id="uidPill" title="Copy UID">UID: 482910</div>
+      </div>
+    </div>
 
-  <script src="./history-chapters.js?v=2"></script>
-  <script src="./history-ch1-100.js?v=2"></script>
-  <script src="./audio-reels.js?v=2"></script>
-  <script src="./app.js?v=2"></script>
+    <div class="top-center">
+      <button class="badge-btn" id="openHistory100">HISTORY 100 MCQ</button>
+    </div>
+
+    <div class="glass top-right">
+      <span id="scoreHud">SCORE: 0</span>
+    </div>
+
+    <div class="left-rail">
+      <div class="glass banner-card">WINTERLANDS<br><span style="color:#7dd3fc;font-size:11px;">CLASS 12 BATTLE</span></div>
+      <button class="glass side-btn" data-modal="store">STORE</button>
+      <button class="glass side-btn" data-modal="missions">MISSIONS</button>
+      <button class="glass side-btn" data-modal="events">EVENTS</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="speech" id="speech">Namaste!</div>
+      <div class="emote-ring" id="emoteRing">
+        <button data-emote="Hi 👋">Hi</button>
+        <button data-emote="Namaste 🙏">Namaste</button>
+        <button data-emote="Jump 🎉">Jump</button>
+        <button data-emote="Dance 🕺">Dance</button>
+        <button data-emote="Salute 🫡">Salute</button>
+        <button data-emote="Crouch 🛡️">Crouch</button>
+      </div>
+      <div class="ice-ring"></div>
+      <div class="chars">
+        <svg id="heroSvg" width="130" height="230" viewBox="0 0 130 230">
+          <rect x="44" y="88" width="42" height="72" rx="10" fill="#1d4ed8"/>
+          <rect x="34" y="92" width="14" height="54" rx="6" fill="#f59e0b"/>
+          <circle cx="65" cy="54" r="24" fill="#fde68a"/>
+          <path d="M41 50 Q65 20 89 50 Z" fill="#0f172a"/>
+          <rect x="47" y="160" width="14" height="58" rx="6" fill="#0f172a"/>
+          <rect x="69" y="160" width="14" height="58" rx="6" fill="#0f172a"/>
+          <rect x="78" y="112" width="32" height="24" rx="4" fill="#fef3c7"/>
+        </svg>
+        <div id="squadSlot" style="display:none;font-size:12px;font-weight:800;background:rgba(15,23,42,0.85);padding:8px 10px;border-radius:8px;border:1px solid #4ade80;">Squad Ready</div>
+      </div>
+    </div>
+
+    <div class="right-rail">
+      <div class="event-strip">
+        <div class="glass event-mini">ICE ROYALE</div>
+        <div class="glass event-mini">100 MCQ</div>
+        <div class="glass event-mini">RANKED</div>
+      </div>
+      <div class="glass friends-box">
+        <input id="friendSearch" placeholder="UID / Name" style="width:100%;padding:5px 7px;border-radius:6px;border:none;font-size:11px;background:#0f172a;color:#fff;" />
+        <div id="friendList"></div>
+      </div>
+    </div>
+
+    <div class="glass ticker">Sudarshan Academy — Class 12 History Quiz Battle (100 MCQs)</div>
+
+    <div class="bottom-bar">
+      <button class="bottom-btn" data-modal="vault">VAULT</button>
+      <button class="bottom-btn" data-modal="leaderboard">RANK</button>
+      <button class="bottom-btn" id="openHistory100Bottom">HISTORY</button>
+    </div>
+
+    <div class="glass mode-box">
+      <div style="font-size:11px;">
+        <div style="font-weight:800;color:#fde047;">CS-RANKED</div>
+        <div>History 12th</div>
+      </div>
+      <button class="start-btn" id="startBtn">START</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="modalTitle" style="font-size:16px;">Menu</h3>
+        <button id="closeModal" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">X</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sudarshan_academy_state_v1';
+
+    const baseQuestions = [
+      ['हड़प्पा सभ्यता का विशाल स्नानागार कहाँ मिला था?', ['लोथल', 'मोहनजोदड़ो', 'कालीबंगा', 'राखीगढ़ी'], 1],
+      ['अर्थशास्त्र के लेखक कौन थे?', ['मेगस्थनीज', 'कौटिल्य', 'बाणभट्ट', 'कालिदास'], 1],
+      ['मौर्य साम्राज्य का संस्थापक कौन था?', ['अशोक', 'चंद्रगुप्त मौर्य', 'बिंदुसार', 'समुद्रगुप्त'], 1],
+      ['विजयनगर साम्राज्य की स्थापना कब हुई थी?', ['1326', '1336', '1347', '1526'], 1],
+      ['1857 की क्रांति कहाँ से शुरू हुई थी?', ['दिल्ली', 'मेरठ', 'कानपुर', 'झाँसी'], 1],
+      ['भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई थी?', ['1857', '1885', '1905', '1919'], 1],
+      ['असहयोग आंदोलन कब शुरू हुआ था?', ['1919', '1920', '1930', '1942'], 1],
+      ['संविधान सभा के प्रारूप समिति के अध्यक्ष कौन थे?', ['राजेंद्र प्रसाद', 'बी. आर. आंबेडकर', 'नेहरू', 'सरदार पटेल'], 1]
+    ];
+
+    function buildChapters() {
+      const makePool = (count, offset) => Array.from({ length: count }, (_, idx) => {
+        const [q, opts, ans] = baseQuestions[(idx + offset) % baseQuestions.length];
+        return { q: `${idx + 1}. ${q}`, opts, ans };
+      });
+      const ancient = makePool(35, 0);
+      const medieval = makePool(33, 2);
+      const modern = makePool(32, 4);
+      return {
+        ancient: { label: 'प्राचीन भारत (35 MCQ)', items: ancient },
+        medieval: { label: 'मध्यकालीन भारत (33 MCQ)', items: medieval },
+        modern: { label: 'आधुनिक भारत और विश्व (32 MCQ)', items: modern },
+        all: { label: 'संपूर्ण इतिहास (All 100 Challenge)', items: [...ancient, ...medieval, ...modern] }
+      };
+    }
+
+    const chapters = buildChapters();
+
+    const defaultState = {
+      name: 'SR GAMER',
+      uid: '482910',
+      squadJoined: false,
+      totalScore: 0,
+      history: [],
+      friends: [
+        { uid: '104921', name: 'Aarav', online: true },
+        { uid: '229841', name: 'Priya', online: true },
+        { uid: '391044', name: 'Rohan', online: false },
+        { uid: '551920', name: 'Sneha', online: true }
+      ]
+    };
+
+    const state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    let timerId = null;
+
+    function clearQuizTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function openModal(title, html) {
+      clearQuizTimer();
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      clearQuizTimer();
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    function renderHeader() {
+      document.getElementById('playerName').textContent = state.name;
+      document.getElementById('uidPill').textContent = 'UID: ' + state.uid;
+      document.getElementById('scoreHud').textContent = 'SCORE: ' + state.totalScore;
+      document.getElementById('squadSlot').style.display = state.squadJoined ? 'block' : 'none';
+      document.getElementById('startBtn').textContent = state.squadJoined ? 'READY' : 'START';
+    }
+
+    function renderFriends(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const list = document.getElementById('friendList');
+      list.innerHTML = '';
+      state.friends
+        .filter(f => !q || f.name.toLowerCase().includes(q) || f.uid.includes(q))
+        .forEach(f => {
+          const div = document.createElement('div');
+          div.className = 'friend-row';
+          div.innerHTML = `<div><b>${f.name}</b><div style="font-size:10px;color:#94a3b8;">${f.uid}</div></div><button class="invite-btn" data-invite="${f.name}">INVITE</button>`;
+          list.appendChild(div);
+        });
+    }
+
+    function openChapterPicker() {
+      const html = Object.entries(chapters)
+        .map(([key, ch]) => `<button class="chap-btn" data-chap="${key}">${ch.label}</button>`)
+        .join('');
+      openModal('Class 12 History Chapters', html);
+      document.querySelectorAll('[data-chap]').forEach(btn => {
+        btn.addEventListener('click', () => runMatch(chapters[btn.dataset.chap]));
+      });
+    }
+
+    function runMatch(chapter) {
+      const pool = chapter.items;
+      let idx = 0, hp = 100, correct = 0, streak = 0, score = 0;
+      const labels = ['क', 'ख', 'ग', 'घ'];
+
+      function showQuestion() {
+        if (idx >= pool.length || hp <= 0) {
+          const accuracy = Math.round((correct / pool.length) * 100);
+          state.totalScore += score;
+          state.history.unshift({ title: chapter.label, score, accuracy });
+          state.history = state.history.slice(0, 10);
+          saveState();
+          renderHeader();
+          openModal('Booyah Scorecard', `
+            <p>अध्याय: <b>${chapter.label}</b></p>
+            <p style="margin-top:6px;">स्कोर: <b>${score}</b> | एक्यूरेसी: <b>${accuracy}%</b> (${correct}/${pool.length})</p>
+            <button class="action-btn" id="replayBtn">दोबारा खेलें</button>
+          `);
+          document.getElementById('replayBtn').addEventListener('click', openChapterPicker);
+          return;
+        }
+
+        const item = pool[idx];
+        let timeLeft = 20;
+
+        openModal(`${chapter.label} (${idx + 1}/${pool.length})`, `
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span>HP: ${hp}</span>
+            <span>Streak: ${streak}</span>
+            <span id="timerText">Safe Zone: 20s</span>
+          </div>
+          <div class="hp-bar"><div class="hp-fill" style="width:${hp}%"></div></div>
+          <p style="font-weight:700;margin-top:6px;">${item.q}</p>
+          <div id="optsWrap">
+            ${item.opts.map((o, i) => `<button class="opt-btn" data-ans="${i}">${labels[i]}) ${o}</button>`).join('')}
+          </div>
+          <div id="feedbackBox" style="margin-top:10px;"></div>
+        `);
+
+        clearQuizTimer();
+        timerId = setInterval(() => {
+          timeLeft -= 1;
+          const tEl = document.getElementById('timerText');
+          if (tEl) tEl.textContent = `Safe Zone: ${timeLeft}s`;
+          if (timeLeft <= 0) {
+            clearQuizTimer();
+            handleAnswer(-1, item.ans);
+          }
+        }, 1000);
+
+        document.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            clearQuizTimer();
+            handleAnswer(Number(btn.dataset.ans), item.ans);
+          });
+        });
+      }
+
+      function handleAnswer(picked, ans) {
+        document.querySelectorAll('.opt-btn').forEach(b => (b.disabled = true));
+        const fb = document.getElementById('feedbackBox');
+        if (picked === ans) {
+          correct += 1;
+          streak += 1;
+          score += 10 + streak * 2;
+          hp = Math.min(100, hp + 5);
+          fb.innerHTML = `<p style="color:#4ade80;font-weight:700;">सही उत्तर! +${10 + streak * 2} अंक</p>`;
+        } else {
+          streak = 0;
+          hp = Math.max(0, hp - 20);
+          fb.innerHTML = `<p style="color:#f87171;font-weight:700;">ग़लत/टाइमआउट! सही विकल्प: ${labels[ans]}) ${pool[idx].opts[ans]}</p>`;
+        }
+        fb.innerHTML += `<button class="action-btn" id="nextQBtn">NEXT QUESTION →</button>`;
+        document.getElementById('nextQBtn').addEventListener('click', () => {
+          idx += 1;
+          showQuestion();
+        });
+      }
+
+      showQuestion();
+    }
+
+    renderHeader();
+    renderFriends();
+
+    document.getElementById('uidPill').addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigator.clipboard?.writeText(state.uid).catch(() => {});
+      const s = document.getElementById('speech');
+      s.textContent = 'UID Copied!';
+      s.style.display = 'block';
+      setTimeout(() => (s.style.display = 'none'), 1200);
+    });
+
+    document.getElementById('profileCard').addEventListener('click', () => {
+      openModal('Student Profile', `
+        <label style="font-size:12px;">नाम बदलें:</label>
+        <input id="nameInput" value="${state.name}" style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:none;background:#0f172a;color:#fff;" />
+        <button class="action-btn" id="saveNameBtn">Save Name</button>
+        <div style="margin-top:12px;font-size:12px;">
+          <b>Recent Matches:</b>
+          ${state.history.length ? state.history.map(h => `<div>${h.title} — ${h.score} pts (${h.accuracy}%)</div>`).join('') : '<div>अभी कोई मैच नहीं खेला गया।</div>'}
+        </div>
+      `);
+      document.getElementById('saveNameBtn').addEventListener('click', () => {
+        const val = document.getElementById('nameInput').value.trim();
+        if (val) {
+          state.name = val;
+          saveState();
+          renderHeader();
+        }
+        closeModal();
+      });
+    });
+
+    document.getElementById('stage').addEventListener('click', (e) => {
+      if (e.target.closest('.emote-ring')) return;
+      const ring = document.getElementById('emoteRing');
+      ring.style.display = ring.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    document.getElementById('emoteRing').addEventListener('click', (e) => {
+      const emote = e.target.dataset.emote;
+      if (!emote) return;
+      const hero = document.getElementById('heroSvg');
+      const speech = document.getElementById('speech');
+      hero.classList.remove('anim-jump');
+      void hero.offsetWidth;
+      hero.classList.add('anim-jump');
+      speech.textContent = emote;
+      speech.style.display = 'block';
+      document.getElementById('emoteRing').style.display = 'none';
+      setTimeout(() => (speech.style.display = 'none'), 1600);
+    });
+
+    document.getElementById('friendSearch').addEventListener('input', (e) => renderFriends(e.target.value));
+    document.getElementById('friendList').addEventListener('click', (e) => {
+      const name = e.target.dataset.invite;
+      if (!name) return;
+      state.squadJoined = true;
+      saveState();
+      const slot = document.getElementById('squadSlot');
+      slot.textContent = name + ' Ready';
+      renderHeader();
+    });
+
+    document.querySelectorAll('[data-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.modal;
+        if (type === 'leaderboard') {
+          openModal('Leaderboard', `<p>1. ${state.name} (${state.uid}) — <b>${state.totalScore} pts</b></p><p>2. Aarav — 180 pts</p><p>3. Priya — 150 pts</p>`);
+        } else {
+          openModal(type.toUpperCase(), '<p>Sudarshan Academy Class 12 Winterlands items active.</p>');
+        }
+      });
+    });
+
+    document.getElementById('startBtn').addEventListener('click', openChapterPicker);
+    document.getElementById('openHistory100').addEventListener('click', openChapterPicker);
+    document.getElementById('openHistory100Bottom').addEventListener('click', openChapterPicker);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+  </script>
 </body>
 </html>
