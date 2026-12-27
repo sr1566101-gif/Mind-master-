@@ -59,11 +59,21 @@
       height: 100%;
       border-radius: 50%;
       background: #0f172a;
+      color: #f8fafc;
+      font-weight: 900;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 2px solid #091022;
       overflow: hidden;
+    }
+
+    .mm-logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .mm-title {
@@ -500,11 +510,11 @@
       <div class="mm-brand">
         <div class="mm-logo-ring">
           <div class="mm-logo-inner">
-            <svg viewBox="0 0 64 64" width="100%" height="100%" aria-label="Mind Master">
-              <circle cx="32" cy="32" r="30" fill="#0f172a" />
-              <path d="M16 42V22l10 12 10-12v20" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M38 22h10l-7 10 7 10H38" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <img
+              src="logo.png?v=2"
+              alt="Mind Master Logo"
+              onerror="this.remove(); this.parentNode.textContent='MM';"
+            />
           </div>
         </div>
         <div>
@@ -710,7 +720,6 @@
       });
     }
 
-    // Live countdown (37d 13h 20m 09s from load)
     let remainingSec = ((37 * 24 + 13) * 60 + 20) * 60 + 9;
     const timerEl = document.getElementById("countdownTimer");
     setInterval(() => {
