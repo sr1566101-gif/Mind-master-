@@ -1,12 +1,25 @@
 {
-  "name": "Mini Master",
-  "short_name": "Mini Master",
+  "name": "Mind Master - Class 12 Arts",
+  "short_name": "Mind Master",
+  "description": "Bihar Board Class 12 Arts Study App",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#070b16",
-  "theme_color": "#070b16",
+  "background_color": "#060b17",
+  "theme_color": "#091022",
+  "orientation": "portrait",
   "icons": [
-    { "src": "./logo.png?v=131", "sizes": "192x192", "type": "image/png" },
-    { "src": "./logo.png?v=131", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
