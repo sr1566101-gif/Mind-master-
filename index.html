@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mind Master • Class 12 Arts • Bihar Board</title>
+  <link rel="manifest" href="./manifest.json?v=3" />
+  <meta name="theme-color" content="#091022" />
   <style>
     * {
       box-sizing: border-box;
@@ -29,7 +31,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 12px 14px;
       background: #091022;
       border-bottom: 1px solid #162238;
@@ -46,8 +48,8 @@
     }
 
     .mm-logo-ring {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       padding: 2.5px;
       background: conic-gradient(from 180deg, #38bdf8, #0f172a, #f59e0b, #38bdf8);
@@ -77,7 +79,7 @@
     }
 
     .mm-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       line-height: 1.1;
       white-space: nowrap;
@@ -88,7 +90,7 @@
     }
 
     .mm-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #94a3b8;
       margin-top: 2px;
       white-space: nowrap;
@@ -97,18 +99,38 @@
     .mm-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
+    .mm-install {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 1px solid #38bdf8;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mm-install:active {
+      transform: scale(0.96);
+    }
+
     .mm-refresh {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #101b33;
       border: 1px solid #263554;
       color: #f8fafc;
-      font-size: 19px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -116,8 +138,8 @@
     }
 
     .mm-avatar {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       padding: 2px;
       background: linear-gradient(135deg, #6366f1, #8b5cf6);
@@ -134,7 +156,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 20px;
     }
 
     /* TOP STATS STRIP */
@@ -235,17 +257,10 @@
     }
 
     /* VIEWS */
-    .view {
-      display: none;
-    }
+    .view { display: none; }
+    .view.active { display: block; }
 
-    .view.active {
-      display: block;
-    }
-
-    .section-block {
-      padding: 0 14px 14px;
-    }
+    .section-block { padding: 0 14px 14px; }
 
     .sec-head {
       display: flex;
@@ -288,9 +303,7 @@
       transition: transform 0.15s ease;
     }
 
-    .subject-btn:active {
-      transform: scale(0.97);
-    }
+    .subject-btn:active { transform: scale(0.97); }
 
     .sub-ico {
       width: 40px;
@@ -323,12 +336,7 @@
       cursor: pointer;
     }
 
-    .card-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
     .card-ico {
       width: 44px;
@@ -342,18 +350,8 @@
       flex-shrink: 0;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.25;
-    }
-
-    .card-sub {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
+    .card-title { font-size: 16px; font-weight: 700; color: #f8fafc; line-height: 1.25; }
+    .card-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
 
     .card-badge {
       padding: 7px 12px;
@@ -364,16 +362,10 @@
       flex-shrink: 0;
     }
 
-    .card-wrong {
-      background: linear-gradient(135deg, #2d1223, #171226);
-      border: 1px solid #9f1239;
-    }
+    .card-wrong { background: linear-gradient(135deg, #2d1223, #171226); border: 1px solid #9f1239; }
     .card-wrong .card-badge { background: #e11d48; color: #fff; }
 
-    .card-model {
-      background: linear-gradient(135deg, #1d285c, #0f1b3d);
-      border: 1px solid #4f46e5;
-    }
+    .card-model { background: linear-gradient(135deg, #1d285c, #0f1b3d); border: 1px solid #4f46e5; }
     .card-model .card-badge { background: #0284c7; color: #fff; }
 
     .card-doubt {
@@ -389,10 +381,7 @@
       cursor: pointer;
     }
 
-    .card-perf {
-      background: linear-gradient(135deg, #0a2e36, #0d1b2a);
-      border: 1px solid #0d9488;
-    }
+    .card-perf { background: linear-gradient(135deg, #0a2e36, #0d1b2a); border: 1px solid #0d9488; }
     .card-perf .card-badge { background: #10b981; color: #052e16; }
 
     /* STUDY / OTHER PANELS */
@@ -433,15 +422,7 @@
       cursor: pointer;
     }
 
-    .chap-btn:active {
-      border-color: #f59e0b;
-    }
-
-    .status-note {
-      margin-top: 12px;
-      font-size: 13px;
-      color: #94a3b8;
-    }
+    .status-note { margin-top: 12px; font-size: 13px; color: #94a3b8; }
 
     /* BOTTOM NAV BAR */
     .nav {
@@ -511,7 +492,7 @@
         <div class="mm-logo-ring">
           <div class="mm-logo-inner">
             <img
-              src="logo.png?v=2"
+              src="logo.png?v=3"
               alt="Mind Master Logo"
               onerror="this.remove(); this.parentNode.textContent='MM';"
             />
@@ -523,6 +504,10 @@
         </div>
       </div>
       <div class="mm-actions">
+        <button type="button" class="mm-install" id="installBtn" title="Install App">
+          <span>⬇️</span>
+          <span>Install</span>
+        </button>
         <button type="button" class="mm-refresh" id="refreshBtn" title="Refresh">↻</button>
         <div class="mm-avatar" title="Profile">
           <div class="mm-avatar-inner">🧑</div>
@@ -678,9 +663,7 @@
         btn.classList.toggle("active", btn.dataset.tab === tab && tab !== "power");
       });
 
-      if (tab === "study") {
-        renderChapters(activeSubject);
-      }
+      if (tab === "study") renderChapters(activeSubject);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -695,8 +678,7 @@
 
       grid.querySelectorAll(".subject-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const picked = SUBJECTS.find((item) => item.key === btn.dataset.subject) || SUBJECTS[0];
-          activeSubject = picked;
+          activeSubject = SUBJECTS.find((item) => item.key === btn.dataset.subject) || SUBJECTS[0];
           setTab("study");
         });
       });
@@ -732,6 +714,37 @@
       const pad = (n) => String(n).padStart(2, "0");
       timerEl.textContent = `⏳ ${d}d : ${pad(h)}h : ${pad(m)}m : ${pad(s)}s`;
     }, 1000);
+
+    // PWA Install Button
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-flex";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("Chrome ke ⋮ menu se 'Install app' ya 'Add to Home screen' dabao.");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     document.querySelectorAll(".nav button").forEach((btn) => {
       btn.addEventListener("click", () => setTab(btn.dataset.tab));
